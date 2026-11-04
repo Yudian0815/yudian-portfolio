@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Slack Redesign &mdash; Yu Dian Dong</title>
+  <title>Slack Redesign · Yu Dian Dong</title>
   <meta name="description" content="End-to-end UX research and validation for Slack. Identified key friction points and confirmed redesigns fixed both severity-4 issues.">
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -87,18 +87,16 @@
       <!-- Hero image (full width, first after nav) -->
       <div class="case-study__hero-img">
         <picture>
-  <source type="image/avif" srcset="images/opt/slackthumbanil-400w.avif 400w, images/opt/slackthumbanil-600w.avif 600w, images/opt/slackthumbanil-800w.avif 800w" sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw">
-  <source type="image/webp" srcset="images/opt/slackthumbanil-400w.webp 400w, images/opt/slackthumbanil-600w.webp 600w, images/opt/slackthumbanil-800w.webp 800w" sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw">
-  <img src="images/opt/slackthumbanil-400w.webp" width="1200" height="auto" alt="Slack Redesign, product overview" loading="lazy" decoding="async">
+  <source type="image/avif" srcset="images/opt/slackthumbanil-800w.avif 800w, images/opt/slackthumbanil-1200w.avif 1200w, images/opt/slackthumbanil-1600w.avif 1600w, images/opt/slackthumbanil-1920w.avif 1920w" sizes="100vw">
+  <source type="image/webp" srcset="images/opt/slackthumbanil-800w.webp 800w, images/opt/slackthumbanil-1200w.webp 1200w, images/opt/slackthumbanil-1600w.webp 1600w, images/opt/slackthumbanil-1920w.webp 1920w" sizes="100vw">
+  <img src="images/opt/slackthumbanil-1600w.webp" width="1920" height="1080" alt="Slack Redesign, product overview" loading="eager" decoding="async">
 </picture>
       </div>
 
-      <!-- Section 1: Overview -->
+      <!-- Overview -->
       <section id="overview" class="case-study__section">
         <p class="case-study__eyebrow case-study-slack__eyebrow">Slack · UX Research · 2026</p>
-        <h1 class="case-study__hero-title">
-          Studying what happens when work, messages, and 67 unread notifications collide.
-        </h1>
+        <h1 class="case-study__hero-title">Making Slack’s hidden state&nbsp;visible.</h1>
 
         <div class="case-study__meta-grid reveal">
           <div class="case-study__meta-cell">
@@ -114,162 +112,102 @@
             <span class="case-study__meta-value">10 Weeks</span>
           </div>
           <div class="case-study__meta-cell">
-            <span class="case-study__meta-label">YEAR</span>
-            <span class="case-study__meta-value">2026</span>
+            <span class="case-study__meta-label">METHODS</span>
+            <span class="case-study__meta-value">Heuristic · Moderated · Unmoderated</span>
           </div>
+        </div>
+
+        <div class="slack-my-role reveal">
+          <h2 class="slack-my-role__heading">My Role</h2>
+          <p class="slack-lede">
+            I contributed to research synthesis, usability testing, and turning high severity failures into clear redesign concepts. After validation with a fresh cohort, message retrieval and notification management both went from near-failure to <strong>8/8</strong> success.
+          </p>
         </div>
       </section>
 
-      <!-- Section 2: The Project -->
-      <section id="the-project" class="case-study__section slack-project">
-        <p class="slack-project__eyebrow reveal">— The Project</p>
-        <h2 class="slack-project__title reveal">Making workplace communication<br>easier to understand.</h2>
-
-        <div class="slack-project__grid reveal">
-          <div class="slack-project__main">
-            <p class="slack-project__body">
-              Slack is one of the most widely used workplace communication tools, but many of its most important features are hidden behind unclear terminology, fragmented navigation, and invisible system states. This project evaluated Slack through heuristic analysis, moderated usability testing, redesign, and validation testing to uncover where users struggle and how targeted design changes could improve task success.
-            </p>
-            <ul class="slack-project__pills" aria-label="Project methods">
-              <li>Heuristic Evaluation</li>
-              <li>Moderated Testing</li>
-              <li>Unmoderated Testing</li>
-              <li>Interaction Design</li>
-              <li>UX Research</li>
-            </ul>
-          </div>
-
-          <aside class="slack-project__role">
-            <p class="slack-project__role-label">My Role</p>
-            <p class="slack-project__role-body">
-              I played a key role in research synthesis, usability testing, and participant analysis. I contributed to identifying high-severity usability issues, turning findings into redesign concepts, and validating solutions through a second round of testing.
-            </p>
-          </aside>
-        </div>
-      </section>
-
-      <!-- Section 3: The Problem -->
+      <!-- The Problem -->
       <section id="the-problem" class="case-study__section slack-problem">
         <p class="slack-problem__eyebrow reveal">
           <span class="slack-problem__rule" aria-hidden="true"></span>
           The Problem
         </p>
-        <h2 class="slack-problem__title reveal">Slack hides its own state.</h2>
+        <h2 class="slack-problem__title reveal">Two everyday tasks were quietly&nbsp;failing.</h2>
         <p class="slack-problem__body reveal">
-          When users need to find saved information, understand why they are receiving notifications, or navigate a new workspace, they often believe they completed tasks successfully when they actually failed. Slack frequently failed to communicate where information lived, what actions did, and whether a task was completed.
+          Getting around Slack was fine. Finding a saved message and managing notifications were not. Most people thought they had finished those tasks when they hadn’t.
         </p>
-        <p class="slack-problem__callout reveal">
-          The result was false confidence, confusion, and wasted time. Users were finishing tasks wrong and had no idea.
-        </p>
+
+        <ul class="slack-friction reveal" aria-label="Key friction themes">
+          <li>
+            <strong>Hidden state</strong>
+            People couldn’t tell what was saved, pinned, or switched on.
+          </li>
+          <li>
+            <strong>Look-alike labels</strong>
+            Saved, Pinned, and Later all sounded the same.
+          </li>
+          <li>
+            <strong>Scattered controls</strong>
+            Notification settings lived across several menus.
+          </li>
+        </ul>
+
+        <div class="slack-fail-metrics reveal">
+          <article class="slack-fail-metric">
+            <p class="slack-fail-metric__value">3/8</p>
+            <p class="slack-fail-metric__label">found a saved message</p>
+          </article>
+          <article class="slack-fail-metric">
+            <p class="slack-fail-metric__value">2/8</p>
+            <p class="slack-fail-metric__label">managed their notifications</p>
+          </article>
+        </div>
       </section>
 
-      <!-- Section 4: Process -->
+      <!-- Process -->
       <section id="process" class="case-study__section slack-process">
         <p class="slack-process__eyebrow reveal">
           <span class="slack-process__rule" aria-hidden="true"></span>
           Process
         </p>
-        <h2 class="slack-process__title reveal">Four stages from evaluation to validation.</h2>
-        <p class="slack-process__intro reveal">
-          We followed a full research-to-validation loop. Heuristic findings shaped what we tested in moderated sessions. Moderated failures shaped what we redesigned. Redesigns were validated with a fresh cohort through UserTesting.com.
-        </p>
+        <h2 class="slack-process__title reveal">Research first.<br>Then fix what people actually failed.</h2>
 
-        <ol class="slack-process__list reveal">
-          <li class="slack-process__step">
-            <span class="slack-process__num" aria-hidden="true">01</span>
-            <div class="slack-process__content">
-              <h3 class="slack-process__step-title">Heuristic Evaluation</h3>
-              <p class="slack-process__step-body">
-                Reviewed 12 Slack workflows against Nielsen's 10 heuristics to identify usability issues before involving any participants
-              </p>
-            </div>
+        <ol class="slack-process__strip reveal">
+          <li>
+            <span class="slack-process__strip-num">01</span>
+            <span class="slack-process__strip-title">Heuristic review</span>
+            <span class="slack-process__strip-meta">12 workflows</span>
           </li>
-          <li class="slack-process__step">
-            <span class="slack-process__num" aria-hidden="true">02</span>
-            <div class="slack-process__content">
-              <h3 class="slack-process__step-title">Moderated Testing</h3>
-              <p class="slack-process__step-body">
-                Defined test scenarios based on heuristic findings, then ran 8 participants through structured tasks on the current Slack interface with a facilitator present
-              </p>
-            </div>
+          <li>
+            <span class="slack-process__strip-num">02</span>
+            <span class="slack-process__strip-title">Moderated testing</span>
+            <span class="slack-process__strip-meta">8 participants</span>
           </li>
-          <li class="slack-process__step">
-            <span class="slack-process__num" aria-hidden="true">03</span>
-            <div class="slack-process__content">
-              <h3 class="slack-process__step-title">Designing Changes</h3>
-              <p class="slack-process__step-body">
-                Used moderated session failures to create targeted prototypes addressing the two highest-severity issues found in testing
-              </p>
-            </div>
+          <li>
+            <span class="slack-process__strip-num">03</span>
+            <span class="slack-process__strip-title">Targeted redesigns</span>
+            <span class="slack-process__strip-meta">2 severity-4 fixes</span>
           </li>
-          <li class="slack-process__step">
-            <span class="slack-process__num" aria-hidden="true">04</span>
-            <div class="slack-process__content">
-              <h3 class="slack-process__step-title">Unmoderated Validation</h3>
-              <p class="slack-process__step-body">
-                Deployed redesigns to 8 new participants via UserTesting.com to confirm improvements held up without a facilitator present
-              </p>
-            </div>
+          <li>
+            <span class="slack-process__strip-num">04</span>
+            <span class="slack-process__strip-title">Unmoderated validation</span>
+            <span class="slack-process__strip-meta">8 new users</span>
           </li>
         </ol>
       </section>
 
-      <!-- Section 5: Heuristic Evaluation -->
-      <section id="heuristic-evaluation" class="case-study__section slack-heuristic">
-        <p class="slack-heuristic__eyebrow reveal">
-          <span class="slack-heuristic__rule" aria-hidden="true"></span>
-          Heuristic Evaluation
-        </p>
-        <h2 class="slack-heuristic__title reveal">12 workflows. Four recurring themes.</h2>
-        <p class="slack-heuristic__intro reveal">
-          Before running any user tests, we evaluated 12 Slack workflows against Nielsen's 10 usability heuristics. Four themes emerged consistently across almost every workflow.
-        </p>
-
-        <div class="slack-heuristic__grid reveal">
-          <article class="slack-heuristic__card">
-            <span class="slack-heuristic__badge">01</span>
-            <h3 class="slack-heuristic__card-title">Visibility Breaks Down</h3>
-            <p class="slack-heuristic__card-body">
-              Critical system state was hidden or absent at the moments users needed it most
-            </p>
-          </article>
-          <article class="slack-heuristic__card">
-            <span class="slack-heuristic__badge">02</span>
-            <h3 class="slack-heuristic__card-title">Weak or Missing Feedback</h3>
-            <p class="slack-heuristic__card-body">
-              Actions completed without confirmation, leaving users uncertain whether anything happened
-            </p>
-          </article>
-          <article class="slack-heuristic__card">
-            <span class="slack-heuristic__badge">03</span>
-            <h3 class="slack-heuristic__card-title">Fragmented Navigation</h3>
-            <p class="slack-heuristic__card-body">
-              Related settings were split across multiple menus with no clear path between them
-            </p>
-          </article>
-          <article class="slack-heuristic__card">
-            <span class="slack-heuristic__badge">04</span>
-            <h3 class="slack-heuristic__card-title">Workflow Friction</h3>
-            <p class="slack-heuristic__card-body">
-              Simple tasks required more steps than expected, creating consistent drop-off patterns
-            </p>
-          </article>
-        </div>
-
-        <p class="slack-heuristic__callout reveal">
-          This is a more dangerous failure mode than simple confusion. When the interface gives users false confidence, they stop looking for the right answer.
-        </p>
-      </section>
-
-      <!-- Section 6: Moderated Testing -->
+      <!-- Research -->
       <section id="moderated-testing" class="case-study__section slack-moderated">
         <p class="slack-moderated__eyebrow reveal">
           <span class="slack-moderated__rule" aria-hidden="true"></span>
-          Moderated Testing
+          Research
         </p>
-        <h2 class="slack-moderated__title reveal">Three tasks. Two major failures. One root cause.</h2>
+        <h2 class="slack-moderated__title reveal">Watch people before deciding what&nbsp;to&nbsp;fix.</h2>
         <p class="slack-moderated__intro reveal">
-          Eight participants completed three structured tasks with the original Slack interface. Task 1 passed. Tasks 2 and 3 revealed the core issues that would drive the redesign.
+          A heuristic pass across 12 workflows told us where to look: weak visibility, missing feedback, and fragmented settings. Moderated testing with 8 participants showed us <em>why</em>, and which failures mattered enough to redesign.
+        </p>
+
+        <p class="slack-note reveal">
+          Task 1 (orientation) passed <strong>8/8</strong>. Tasks 2 and 3 failed at severity 4. Those drove the redesign.
         </p>
 
         <figure class="slack-moderated__table-wrap reveal">
@@ -280,38 +218,9 @@
 </picture>
         </figure>
 
-        <!-- Finding 01 -->
         <article class="slack-finding reveal">
           <header class="slack-finding__header">
-            <span class="slack-finding__num slack-finding__num--pass">01</span>
-            <div class="slack-finding__heading">
-              <h3 class="slack-finding__title">Navigation and Orientation</h3>
-              <p class="slack-finding__goal"><em>“Find where your team is communicating and introduce yourself.”</em></p>
-            </div>
-          </header>
-
-          <div class="slack-finding__stats">
-            <div class="slack-finding__stat">
-              <span class="slack-finding__stat-label">Moderated</span>
-              <span class="slack-finding__stat-value slack-finding__stat-value--pass">8/8</span>
-            </div>
-          </div>
-
-          <p class="slack-finding__body">
-            Users immediately understood Slack's channel structure and knew exactly where to go to introduce themselves to the team.
-          </p>
-          <blockquote class="slack-finding__quote">
-            <p><em>“Ohhh Slack. I feel comfy here.”</em></p>
-          </blockquote>
-          <p class="slack-finding__body">
-            Navigation worked because it met expectations. Users recognized familiar patterns and completed the task without hesitation.
-          </p>
-        </article>
-
-        <!-- Finding 02 -->
-        <article class="slack-finding reveal">
-          <header class="slack-finding__header">
-            <span class="slack-finding__num slack-finding__num--fail">02</span>
+            <span class="slack-finding__num slack-finding__num--fail">01</span>
             <div class="slack-finding__heading">
               <h3 class="slack-finding__title">Message Retrieval</h3>
               <p class="slack-finding__goal"><em>“Find the message your manager saved for you.”</em></p>
@@ -320,7 +229,7 @@
 
           <div class="slack-finding__stats">
             <div class="slack-finding__stat">
-              <span class="slack-finding__stat-label">Moderated</span>
+              <span class="slack-finding__stat-label">Success</span>
               <span class="slack-finding__stat-value slack-finding__stat-value--fail">3/8</span>
             </div>
             <div class="slack-finding__stat slack-finding__stat--severity">
@@ -330,20 +239,16 @@
           </div>
 
           <p class="slack-finding__body">
-            Users could not distinguish between Saved, Pinned, and Later. The labels competed with each other and none clearly signaled where a manager's saved message would live.
+            Users could not distinguish Saved, Pinned, and Later. The labels competed, and none clearly said who could see what, so most never found the message.
           </p>
           <blockquote class="slack-finding__quote">
             <p><em>“There is usually a saved button here. This is terribly confusing.”</em></p>
           </blockquote>
-          <p class="slack-finding__body">
-            Users understood saving as a concept, but Slack's implementation did not match their mental model—so most never found the message.
-          </p>
         </article>
 
-        <!-- Finding 03 -->
         <article class="slack-finding reveal">
           <header class="slack-finding__header">
-            <span class="slack-finding__num slack-finding__num--fail">03</span>
+            <span class="slack-finding__num slack-finding__num--fail">02</span>
             <div class="slack-finding__heading">
               <h3 class="slack-finding__title">Notification Prioritization</h3>
               <p class="slack-finding__goal"><em>“Figure out why you are receiving notifications and update your settings.”</em></p>
@@ -352,7 +257,7 @@
 
           <div class="slack-finding__stats">
             <div class="slack-finding__stat">
-              <span class="slack-finding__stat-label">Moderated</span>
+              <span class="slack-finding__stat-label">Success</span>
               <span class="slack-finding__stat-value slack-finding__stat-value--fail">2/8</span>
             </div>
             <div class="slack-finding__stat slack-finding__stat--severity">
@@ -362,33 +267,30 @@
           </div>
 
           <p class="slack-finding__body">
-            Notification settings were spread across at least three separate menus. Users could not determine what settings were active, why notifications appeared, or where the controls lived.
+            Notification settings were spread across at least three menus. Users couldn’t see what was active, why alerts appeared, or where to change them.
           </p>
           <blockquote class="slack-finding__quote">
             <p><em>“I have no idea where to even start with this.”</em></p>
           </blockquote>
-          <p class="slack-finding__body">
-            Critical system state was hidden. Users needed to know what was happening before they could change it, and Slack never told them.
-          </p>
         </article>
       </section>
 
-      <!-- Section 7: Designing Changes -->
+      <!-- Solutions -->
       <section id="designing-changes" class="case-study__section slack-design">
         <p class="slack-design__eyebrow reveal">
           <span class="slack-design__rule" aria-hidden="true"></span>
-          Designing Changes
+          Solutions
         </p>
-        <h2 class="slack-design__title reveal">Two targeted solutions built from testing failures.</h2>
+        <h2 class="slack-design__title reveal">Fix the words and the visibility,<br>not the feature set.</h2>
         <p class="slack-design__intro reveal">
-          Both redesigns targeted the same underlying problem: Slack was not communicating what it was doing. Click any image to expand it.
+          Both problems could have been answered with another panel or menu. We kept Slack’s features and changed what they say and show. Click any image to expand it.
         </p>
 
         <div class="slack-design__block reveal">
-          <p class="slack-design__label">Redesign 01</p>
-          <h3 class="slack-design__subtitle">Save For Me and Pin For Everyone</h3>
+          <p class="slack-design__label">Solution 01</p>
+          <h3 class="slack-design__subtitle">The concept wasn’t the problem.<br>The language was.</h3>
           <p class="slack-design__body">
-            We modified the UX writing of the pin and save options to use clearer, action-oriented language: Save for Me for personal content, and Pin for All for channel-wide visibility.
+            Saved, Pinned, and Later all sounded alike, and none said who could see what. We renamed the actions around ownership: <strong>Save for Me</strong> and <strong>Pin for All</strong>.
           </p>
 
           <div class="slack-design__compare">
@@ -440,17 +342,23 @@
                 </span>
               </button>
               <figcaption class="slack-design__caption">
-                Save for Me and Pin for All make the action personal vs. shared at a glance
+                Save for Me and Pin for All make personal vs. shared clear at a glance
               </figcaption>
             </figure>
           </div>
+          <p class="slack-design__result">
+            <span class="slack-design__result-from">3/8</span>
+            <span aria-hidden="true">→</span>
+            <span class="slack-design__result-to">8/8</span>
+            <span class="slack-design__result-note">in unmoderated validation</span>
+          </p>
         </div>
 
         <div class="slack-design__block reveal">
-          <p class="slack-design__label">Redesign 02</p>
-          <h3 class="slack-design__subtitle">Unified Notification Center</h3>
+          <p class="slack-design__label">Solution 02</p>
+          <h3 class="slack-design__subtitle">Show people what Slack will<br>notify them about.</h3>
           <p class="slack-design__body">
-            A persistent notification status bubble and centralized settings panel replaced three separate menus. Users can now see what is active and change it from one place.
+            Notification controls were spread across menus, with no sign of what was already on. We added a persistent status and put every control in one place.
           </p>
 
           <div class="slack-design__compare">
@@ -502,23 +410,48 @@
                 </span>
               </button>
               <figcaption class="slack-design__caption">
-                Persistent status bubble per channel, global controls centralized
+                Persistent status per channel, with global controls in one place
               </figcaption>
             </figure>
           </div>
+          <p class="slack-design__result">
+            <span class="slack-design__result-from">2/8</span>
+            <span aria-hidden="true">→</span>
+            <span class="slack-design__result-to">8/8</span>
+            <span class="slack-design__result-note">in unmoderated validation</span>
+          </p>
         </div>
       </section>
 
-      <!-- Section 8: Unmoderated Validation -->
+      <!-- Validation -->
       <section id="unmoderated-validation" class="case-study__section slack-validate">
         <p class="slack-validate__eyebrow reveal">
           <span class="slack-validate__rule" aria-hidden="true"></span>
-          Unmoderated Validation
+          Validation
         </p>
-        <h2 class="slack-validate__title reveal">Same tasks. New cohort. Completely different results.</h2>
+        <h2 class="slack-validate__title reveal">Same tasks. New cohort.<br>The failures didn’t come back.</h2>
         <p class="slack-validate__intro reveal">
-          8 new participants tested the redesigned prototypes via UserTesting.com. The same tasks that produced major failures in the moderated session achieved 100% success.
+          Eight new people tested the redesigned prototypes on UserTesting.com, with no researcher in the room. Both severity-4 tasks hit 100% success.
         </p>
+
+        <div class="slack-validate__metrics reveal">
+          <article class="slack-validate__metric">
+            <p class="slack-validate__metric-value">
+              <span class="slack-validate__old"><s>3/8</s></span>
+              <span class="slack-validate__arrow" aria-hidden="true">→</span>
+              <span class="slack-validate__new">8/8</span>
+            </p>
+            <p class="slack-validate__metric-label">Found a saved message</p>
+          </article>
+          <article class="slack-validate__metric">
+            <p class="slack-validate__metric-value">
+              <span class="slack-validate__old"><s>2/8</s></span>
+              <span class="slack-validate__arrow" aria-hidden="true">→</span>
+              <span class="slack-validate__new">8/8</span>
+            </p>
+            <p class="slack-validate__metric-label">Managed notifications</p>
+          </article>
+        </div>
 
         <figure class="slack-validate__table-wrap reveal">
           <picture>
@@ -527,103 +460,35 @@
   <img src="images/opt/usertesting-com-480w.webp" class="slack-validate__table-img" width="1200" height="auto" alt="Unmoderated Results table after redesign via UserTesting.com" loading="lazy" decoding="async">
 </picture>
         </figure>
-
-        <div class="slack-validate__metrics reveal">
-          <article class="slack-validate__metric">
-            <p class="slack-validate__metric-value">
-              <span class="slack-validate__old"><s>37.5%</s></span>
-              <span class="slack-validate__arrow" aria-hidden="true">→</span>
-              <span class="slack-validate__new">100%</span>
-            </p>
-            <p class="slack-validate__metric-label">Message retrieval success after redesign</p>
-          </article>
-          <article class="slack-validate__metric">
-            <p class="slack-validate__metric-value">
-              <span class="slack-validate__old"><s>25%</s></span>
-              <span class="slack-validate__arrow" aria-hidden="true">→</span>
-              <span class="slack-validate__new">100%</span>
-            </p>
-            <p class="slack-validate__metric-label">Notification management success after redesign</p>
-          </article>
-        </div>
       </section>
 
-      <!-- Section 9: Business Value -->
-      <section id="business-value" class="case-study__section slack-value">
-        <p class="slack-value__eyebrow reveal">
-          <span class="slack-value__rule" aria-hidden="true"></span>
-          Business Value
+      <!-- Takeaways -->
+      <section id="takeaways" class="case-study__section slack-takeaways">
+        <p class="slack-takeaways__eyebrow reveal">
+          <span class="slack-takeaways__rule" aria-hidden="true"></span>
+          Takeaways
         </p>
-        <h2 class="slack-value__title reveal">Why this matters beyond the test session.</h2>
-        <p class="slack-value__intro reveal">
-          Slack is used hundreds of times per day. When core features are too confusing to use correctly, the cost is not one failed task in a lab. It is every employee, every day, slightly less productive than they should be.
-        </p>
+        <h2 class="slack-takeaways__title reveal">Most of the fix was wording and visibility,<br>not&nbsp;new&nbsp;features.</h2>
 
-        <div class="slack-value__grid reveal">
-          <article class="slack-value__card">
-            <h3 class="slack-value__card-title">Productivity up</h3>
-            <p class="slack-value__card-body">
-              When users can find information and trust system feedback, they spend less time searching and more time doing actual work.
+        <div class="slack-takeaways__grid reveal">
+          <article class="slack-takeaways__card">
+            <h3 class="slack-takeaways__card-title">Watch people first</h3>
+            <p class="slack-takeaways__card-body">
+              Heuristics told us where to look. Only watching people get stuck showed us why, and every change came from something we saw in a session.
             </p>
           </article>
-          <article class="slack-value__card">
-            <h3 class="slack-value__card-title">Support load down</h3>
-            <p class="slack-value__card-body">
-              Confused users become support tickets. Clear interfaces reduce the volume of questions that reach IT and operations teams.
+          <article class="slack-takeaways__card">
+            <h3 class="slack-takeaways__card-title">Language is UI</h3>
+            <p class="slack-takeaways__card-body">
+              Renaming actions around ownership fixed a severity-4 failure without adding screens. Clear words can outperform new chrome.
             </p>
           </article>
-          <article class="slack-value__card">
-            <h3 class="slack-value__card-title">Feature adoption up</h3>
-            <p class="slack-value__card-body">
-              Features users cannot find are features that do not exist for them. Better visibility drives genuine usage across the organization.
+          <article class="slack-takeaways__card">
+            <h3 class="slack-takeaways__card-title">Show the state</h3>
+            <p class="slack-takeaways__card-body">
+              Users can’t change what they can’t see. Making notification state persistent removed the “where do I even start?” moment.
             </p>
           </article>
-          <article class="slack-value__card">
-            <h3 class="slack-value__card-title">Onboarding faster</h3>
-            <p class="slack-value__card-body">
-              New team members get productive faster when the tool communicates clearly. Every week of confusion has a measurable cost.
-            </p>
-          </article>
-        </div>
-
-        <p class="slack-value__callout reveal">
-          Good communication tools should not make users guess. Visibility creates confidence, and confidence creates efficiency.
-        </p>
-      </section>
-
-      <!-- Section 10: The Outcome -->
-      <section id="the-outcome" class="case-study__section slack-outcome">
-        <p class="slack-outcome__eyebrow reveal">
-          <span class="slack-outcome__rule" aria-hidden="true"></span>
-          The Outcome
-        </p>
-
-        <div class="slack-outcome__grid reveal">
-          <div class="slack-outcome__copy">
-            <h2 class="slack-outcome__title">Clear systems create confident users.</h2>
-            <p class="slack-outcome__body">
-              Before the redesigns, users regularly believed they completed tasks when they had not. After: users could locate saved information, understand notification settings, and complete tasks without confusion. Both severity-4 issues went from near-complete failure to 100% task success.
-            </p>
-          </div>
-
-          <div class="slack-outcome__metrics">
-            <article class="slack-outcome__metric">
-              <p class="slack-outcome__metric-value">
-                <span class="slack-outcome__old"><s>37.5%</s></span>
-                <span class="slack-outcome__arrow" aria-hidden="true">→</span>
-                <span class="slack-outcome__new">100%</span>
-              </p>
-              <p class="slack-outcome__metric-label">Message retrieval success</p>
-            </article>
-            <article class="slack-outcome__metric">
-              <p class="slack-outcome__metric-value">
-                <span class="slack-outcome__old"><s>25%</s></span>
-                <span class="slack-outcome__arrow" aria-hidden="true">→</span>
-                <span class="slack-outcome__new">100%</span>
-              </p>
-              <p class="slack-outcome__metric-label">Notification management success</p>
-            </article>
-          </div>
         </div>
       </section>
 
@@ -662,9 +527,6 @@
             </li>
             <li>
               <a href="https://www.linkedin.com/in/yu-dian-dong/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            </li>
-            <li>
-              <a href="https://www.instagram.com/yudian.dong/" target="_blank" rel="noopener noreferrer">Instagram</a>
             </li>
           </ul>
         </div>

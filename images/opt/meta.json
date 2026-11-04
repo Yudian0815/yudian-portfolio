@@ -97,24 +97,33 @@
   "images/Slackthumbanil.png": {
     "source": "images/Slackthumbanil.png",
     "slug": "slackthumbanil",
-    "sizes": "(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw",
-    "lazy": true,
+    "sizes": "100vw",
+    "lazy": false,
     "widths": [
       400,
       600,
-      800
+      800,
+      1200,
+      1600,
+      1920
     ],
     "webp": {
       "400": "images/opt/slackthumbanil-400w.webp",
       "600": "images/opt/slackthumbanil-600w.webp",
-      "800": "images/opt/slackthumbanil-800w.webp"
+      "800": "images/opt/slackthumbanil-800w.webp",
+      "1200": "images/opt/slackthumbanil-1200w.webp",
+      "1600": "images/opt/slackthumbanil-1600w.webp",
+      "1920": "images/opt/slackthumbanil-1920w.webp"
     },
     "avif": {
       "400": "images/opt/slackthumbanil-400w.avif",
       "600": "images/opt/slackthumbanil-600w.avif",
-      "800": "images/opt/slackthumbanil-800w.avif"
+      "800": "images/opt/slackthumbanil-800w.avif",
+      "1200": "images/opt/slackthumbanil-1200w.avif",
+      "1600": "images/opt/slackthumbanil-1600w.avif",
+      "1920": "images/opt/slackthumbanil-1920w.avif"
     },
-    "fallback": "images/opt/slackthumbanil-800w.webp"
+    "fallback": "images/opt/slackthumbanil-400w.webp"
   },
   "images/inshorteshaylad.png": {
     "source": "images/inshorteshaylad.png",
@@ -795,5 +804,30 @@
       "1200": "images/opt/usertesting-com-1200w.avif"
     },
     "fallback": "images/opt/usertesting-com-800w.webp"
+  },
+  "images/granteating.png": {
+    "source": "images/granteating.png",
+    "slug": "granteating",
+    "sizes": "(min-width: 768px) 50vw, 100vw",
+    "lazy": true,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "webp": {
+      "480": "images/opt/granteating-480w.webp",
+      "800": "images/opt/granteating-800w.webp",
+      "1200": "images/opt/granteating-1200w.webp",
+      "1600": "images/opt/granteating-1600w.webp"
+    },
+    "avif": {
+      "480": "images/opt/granteating-480w.avif",
+      "800": "images/opt/granteating-800w.avif",
+      "1200": "images/opt/granteating-1200w.avif",
+      "1600": "images/opt/granteating-1600w.avif"
+    },
+    "fallback": "images/opt/granteating-800w.webp"
   }
 }

@@ -21,9 +21,9 @@
     "lazy": true
   },
   "images/Slackthumbanil.png": {
-    "widths": [400, 600, 800],
-    "sizes": "(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw",
-    "lazy": true
+    "widths": [800, 1200, 1600, 1920],
+    "sizes": "100vw",
+    "lazy": false
   },
   "images/inshorteshaylad.png": {
     "widths": [480, 800, 1200],
@@ -144,6 +144,11 @@
   },
   "images/CollaborationFinra.jpg": {
     "widths": [480, 800, 1200],
+    "sizes": "(min-width: 768px) 50vw, 100vw",
+    "lazy": true
+  },
+  "images/granteating.png": {
+    "widths": [480, 800, 1200, 1600],
     "sizes": "(min-width: 768px) 50vw, 100vw",
     "lazy": true
   },

@@ -870,15 +870,15 @@ body.nav-open {
 
 .case-card__media--slack img {
   object-fit: cover;
-  object-position: 58% 42%;
+  object-position: center center;
   padding: 0;
-  transform: scale(1.55);
+  transform: scale(1.08);
   transform-origin: center;
 }
 
 .case-card--link:hover .case-card__media--slack img,
 .case-card--link:focus-visible .case-card__media--slack img {
-  transform: scale(1.62);
+  transform: scale(1.12);
 }
 
 .case-card__status {
@@ -1094,6 +1094,17 @@ body.case-study-page {
   background: #0D0D0D;
 }
 
+/* Case study headings: Inter across all case studies */
+.case-study-page h1,
+.case-study-page h2,
+.case-study-page h3,
+.case-study h1,
+.case-study h2,
+.case-study h3 {
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+
 .case-study {
   max-width: 1200px;
   margin: 0 auto;
@@ -1158,7 +1169,7 @@ body.case-study-page {
 }
 
 .case-study__hero-title {
-  font-family: 'Fraunces', 'Times New Roman', serif;
+  font-family: 'Inter', system-ui, sans-serif;
   font-weight: 600;
   font-size: clamp(2.2rem, 5vw, 3.5rem);
   color: var(--color-text);
@@ -1208,7 +1219,7 @@ body.case-study-page {
 }
 
 .case-study__heading {
-  font-family: 'Fraunces', 'Times New Roman', serif;
+  font-family: 'Inter', system-ui, sans-serif;
   font-weight: 600;
   font-size: var(--font-h2);
   color: var(--color-text);
@@ -1228,7 +1239,7 @@ body.case-study-page {
 }
 
 .case-study__problem-heading {
-  font-family: 'Fraunces', 'Times New Roman', serif;
+  font-family: 'Inter', system-ui, sans-serif;
   font-weight: 600;
   font-size: var(--font-h2);
   color: #00AA55;
@@ -1791,7 +1802,7 @@ body.nest-expand-open {
 }
 
 .thanks-heading {
-  font-family: 'Fraunces', 'Times New Roman', serif;
+  font-family: 'Inter', system-ui, sans-serif;
   font-weight: 600;
   font-size: clamp(2rem, 5vw, 3.5rem);
   color: white;
@@ -1868,7 +1879,7 @@ body.nest-expand-open {
 }
 
 .case-study-deloitte .deloitte-title {
-  font-family: 'Fraunces', 'Times New Roman', serif;
+  font-family: 'Inter', system-ui, sans-serif;
   font-weight: 600;
   font-size: clamp(2.2rem, 5vw, 3.5rem);
   color: white;
@@ -1921,7 +1932,7 @@ body.nest-expand-open {
 }
 
 .case-study-deloitte .deloitte-heading {
-  font-family: 'Fraunces', 'Times New Roman', serif;
+  font-family: 'Inter', system-ui, sans-serif;
   font-weight: 600;
   font-size: var(--font-h2);
   color: white;
@@ -1933,9 +1944,9 @@ body.nest-expand-open {
 }
 
 .case-study-deloitte .deloitte-overview-title {
-  font-family: 'Fraunces', 'Times New Roman', serif;
+  font-family: 'Inter', system-ui, sans-serif;
   font-weight: 600;
-  font-size: clamp(3rem, 7vw, 6rem);
+  font-size: clamp(2.5rem, 5.5vw, 4.5rem);
   color: #00AA55;
   text-align: center;
   margin-bottom: var(--space-32);
@@ -2230,9 +2241,9 @@ body.nest-expand-open {
 }
 
 .case-study-finra .deloitte-overview-title {
-  font-family: 'Fraunces', 'Times New Roman', serif;
+  font-family: 'Inter', system-ui, sans-serif;
   font-weight: 600;
-  font-size: clamp(3rem, 7vw, 6rem);
+  font-size: clamp(2.5rem, 5.5vw, 4.5rem);
   color: #007FFF;
   text-align: center;
   margin-bottom: var(--space-32);
@@ -2265,7 +2276,7 @@ body.nest-expand-open {
 }
 
 .case-study-finra .deloitte-heading {
-  font-family: 'Fraunces', 'Times New Roman', serif;
+  font-family: 'Inter', system-ui, sans-serif;
   font-weight: 600;
   font-size: var(--font-h2);
   color: white;
@@ -2420,6 +2431,67 @@ body.nest-expand-open {
   padding-bottom: var(--space-48);
 }
 
+.case-study-slack .case-study__hero-title {
+  max-width: none;
+  margin-bottom: var(--space-24);
+  letter-spacing: -0.02em;
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+}
+
+.case-study-slack .slack-process__title,
+.case-study-slack .slack-design__title,
+.case-study-slack .slack-design__subtitle,
+.case-study-slack .slack-validate__title,
+.case-study-slack .slack-value__title,
+.case-study-slack .slack-outcome__title,
+.case-study-slack .slack-project__title,
+.case-study-slack .thanks-heading {
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  max-width: 18em;
+}
+
+.case-study-slack .slack-problem__title,
+.case-study-slack .slack-moderated__title {
+  letter-spacing: -0.02em;
+  max-width: none;
+}
+
+.case-study-slack .slack-takeaways__title {
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  max-width: 22em;
+}
+
+.case-study-slack .case-study__meta-grid {
+  margin-top: var(--space-40);
+  margin-bottom: var(--space-40);
+}
+
+.slack-my-role__heading {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: clamp(1.15rem, 2vw, 1.35rem);
+  font-weight: 600;
+  color: #FFFFFF;
+  letter-spacing: -0.01em;
+  margin: 0 0 var(--space-12);
+}
+
+.slack-lede {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: clamp(1.05rem, 1.8vw, 1.2rem);
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.72);
+  line-height: 1.7;
+  margin: 0;
+  max-width: 40rem;
+}
+
+.slack-lede strong {
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
 .case-study-slack__eyebrow,
 .case-study-slack .case-study__eyebrow {
   color: var(--slack-accent);
@@ -2441,7 +2513,7 @@ body.nest-expand-open {
 }
 
 .slack-project__title {
-  font-family: 'Fraunces', 'Times New Roman', serif;
+  font-family: 'Inter', system-ui, sans-serif;
   font-weight: 600;
   font-size: clamp(1.85rem, 3.6vw, 2.6rem);
   color: #FFFFFF;
@@ -2577,7 +2649,7 @@ body.nest-expand-open {
 }
 
 .slack-problem__title {
-  font-family: 'Fraunces', 'Times New Roman', serif;
+  font-family: 'Inter', system-ui, sans-serif;
   font-weight: 600;
   font-size: clamp(2rem, 4vw, 2.85rem);
   color: #FFFFFF;
@@ -2608,6 +2680,144 @@ body.nest-expand-open {
   border-left: 4px solid var(--slack-accent);
 }
 
+.slack-friction {
+  list-style: none;
+  margin: 0 0 var(--space-48);
+  padding: 0;
+  display: grid;
+  gap: var(--space-16);
+}
+
+@media (min-width: 768px) {
+  .slack-friction {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-24);
+  }
+}
+
+.slack-friction li {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.98rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.68);
+  line-height: 1.6;
+  margin: 0;
+  padding: var(--space-20);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.slack-friction strong {
+  display: block;
+  color: #FFFFFF;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.slack-fail-metrics {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-16);
+}
+
+@media (min-width: 640px) {
+  .slack-fail-metrics {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-24);
+  }
+}
+
+.slack-fail-metric {
+  padding: var(--space-28) var(--space-24);
+  border-radius: 16px;
+  border: 1px solid var(--slack-fail-border);
+  background: var(--slack-fail-soft);
+}
+
+.slack-fail-metric__value {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: clamp(2.4rem, 5vw, 3.25rem);
+  font-weight: 700;
+  color: var(--slack-fail);
+  line-height: 1;
+  margin: 0 0 var(--space-12);
+}
+
+.slack-fail-metric__label {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.72);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.slack-process__strip {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-12);
+}
+
+@media (min-width: 768px) {
+  .slack-process__strip {
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-16);
+  }
+}
+
+.slack-process__strip li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: var(--space-20);
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.slack-process__strip-num {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--slack-accent);
+}
+
+.slack-process__strip-title {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  line-height: 1.3;
+}
+
+.slack-process__strip-meta {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.88rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.slack-note {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.78);
+  line-height: 1.65;
+  margin: 0 0 var(--space-32);
+  padding: var(--space-16) var(--space-20);
+  border-left: 3px solid var(--slack-accent);
+  background: rgba(0, 127, 255, 0.08);
+  border-radius: 0 10px 10px 0;
+}
+
+.slack-note strong {
+  color: #FFFFFF;
+}
+
 /* Slack — Process */
 .slack-process.case-study__section {
   border-top: none;
@@ -2636,7 +2846,7 @@ body.nest-expand-open {
 }
 
 .slack-process__title {
-  font-family: 'Fraunces', 'Times New Roman', serif;
+  font-family: 'Inter', system-ui, sans-serif;
   font-weight: 600;
   font-size: clamp(2rem, 4vw, 2.85rem);
   color: #FFFFFF;
@@ -2756,7 +2966,7 @@ body.nest-expand-open {
 }
 
 .slack-heuristic__title {
-  font-family: 'Fraunces', 'Times New Roman', serif;
+  font-family: 'Inter', system-ui, sans-serif;
   font-weight: 600;
   font-size: clamp(1.65rem, 3.2vw, 2.25rem);
   color: #FFFFFF;
@@ -2879,7 +3089,7 @@ body.nest-expand-open {
 }
 
 .slack-moderated__title {
-  font-family: 'Fraunces', 'Times New Roman', serif;
+  font-family: 'Inter', system-ui, sans-serif;
   font-weight: 600;
   font-size: clamp(1.85rem, 3.8vw, 2.7rem);
   color: #FFFFFF;
@@ -3101,7 +3311,7 @@ body.nest-expand-open {
 }
 
 .slack-design__title {
-  font-family: 'Fraunces', 'Times New Roman', serif;
+  font-family: 'Inter', system-ui, sans-serif;
   font-weight: 600;
   font-size: clamp(1.75rem, 3.5vw, 2.5rem);
   color: #FFFFFF;
@@ -3154,6 +3364,41 @@ body.nest-expand-open {
   line-height: 1.75;
   margin: 0 0 var(--space-32);
   max-width: none;
+}
+
+.slack-design__body strong {
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.slack-design__result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.55rem;
+  margin: var(--space-28) 0 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.slack-design__result-from {
+  color: var(--slack-fail);
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+.slack-design__result-to {
+  color: var(--slack-pass);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.slack-design__result-note {
+  font-size: 0.92rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.55);
 }
 
 .slack-design__compare {
@@ -3352,7 +3597,7 @@ body.slack-expand-open {
 }
 
 .slack-validate__title {
-  font-family: 'Fraunces', 'Times New Roman', serif;
+  font-family: 'Inter', system-ui, sans-serif;
   font-weight: 600;
   font-size: clamp(1.75rem, 3.5vw, 2.5rem);
   color: #FFFFFF;
@@ -3475,7 +3720,7 @@ body.slack-expand-open {
 }
 
 .slack-value__title {
-  font-family: 'Fraunces', 'Times New Roman', serif;
+  font-family: 'Inter', system-ui, sans-serif;
   font-weight: 600;
   font-size: clamp(1.75rem, 3.5vw, 2.5rem);
   color: #FFFFFF;
@@ -3600,7 +3845,7 @@ body.slack-expand-open {
 }
 
 .slack-outcome__title {
-  font-family: 'Fraunces', 'Times New Roman', serif;
+  font-family: 'Inter', system-ui, sans-serif;
   font-weight: 600;
   font-size: clamp(1.75rem, 3.5vw, 2.5rem);
   color: #FFFFFF;
@@ -3686,6 +3931,91 @@ body.slack-expand-open {
   line-height: 1.4;
   margin: 0;
   max-width: none;
+}
+
+.slack-takeaways.case-study__section {
+  border-top: none;
+  padding: var(--space-48) 0 var(--space-64);
+}
+
+.slack-takeaways__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: var(--font-tiny);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--slack-accent);
+  margin: 0 0 var(--space-24);
+}
+
+.slack-takeaways__rule {
+  display: block;
+  width: 1.75rem;
+  height: 2px;
+  background: var(--slack-accent);
+  flex-shrink: 0;
+}
+
+.slack-takeaways__title {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 600;
+  font-size: clamp(1.85rem, 3.6vw, 2.6rem);
+  color: #FFFFFF;
+  line-height: 1.2;
+  margin: 0 0 var(--space-40);
+  max-width: 22em;
+}
+
+.slack-takeaways__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-16);
+}
+
+@media (min-width: 768px) {
+  .slack-takeaways__grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-20);
+  }
+}
+
+.slack-takeaways__card {
+  padding: var(--space-24);
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.slack-takeaways__card-title {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  margin: 0 0 var(--space-12);
+}
+
+.slack-takeaways__card-body {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.68);
+  line-height: 1.65;
+  margin: 0;
+}
+
+.case-study-slack .slack-validate__metrics {
+  margin-bottom: var(--space-40);
+}
+
+.case-study-slack .slack-process__title {
+  margin-bottom: var(--space-40);
+}
+
+.case-study-slack .slack-problem__body {
+  margin-bottom: var(--space-32);
 }
 
 /* About page: bounce cards (Life at SCAD) */

@@ -765,10 +765,10 @@ body.nav-open {
 
 .work__title {
   font-family: 'Inter', system-ui, sans-serif;
-  font-size: var(--font-h1);
+  font-size: clamp(1.75rem, 3.4vw, 2.85rem);
   font-weight: 600;
   color: var(--color-text);
-  margin-bottom: var(--space-64);
+  margin-bottom: var(--space-40);
 }
 
 .work__grid {
@@ -2576,11 +2576,63 @@ body.nest-expand-open {
   margin-bottom: 0;
 }
 
+.case-study-finra .finra-closing__side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-20);
+  margin: var(--space-28) 0 var(--space-32);
+  width: min(100%, 28rem);
+}
+
+.case-study-finra .finra-closing__photo {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.case-study-finra .finra-closing__photo picture,
+.case-study-finra .finra-closing__photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+}
+
+@media (min-width: 1100px) {
+  .case-study-finra .finra-closing {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(20rem, 26rem);
+    column-gap: clamp(1.5rem, 3vw, 2.75rem);
+    align-items: start;
+  }
+
+  .case-study-finra .finra-closing__copy {
+    grid-column: 1;
+  }
+
+  .case-study-finra .finra-closing__copy + .finra-closing__copy {
+    padding-top: var(--space-32);
+  }
+
+  .case-study-finra .finra-closing__side {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    justify-self: end;
+    align-self: start;
+    width: 100%;
+    margin: calc(var(--space-48) + 8.25rem) 0 0;
+  }
+}
+
 .case-study-finra .finra-prototype-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.45rem;
-  margin-top: var(--space-24);
+  margin-top: 0;
   padding: 0.75rem 1.35rem;
   border-radius: 999px;
   background: #007FFF;
@@ -2590,15 +2642,39 @@ body.nest-expand-open {
   font-weight: 600;
   line-height: 1;
   text-decoration: none;
+  box-shadow: 0 0 0 0 rgba(0, 127, 255, 0.45);
+  animation: finra-prototype-pulse 2.4s ease-in-out infinite;
 }
 
 .case-study-finra .finra-prototype-btn:hover {
   background: #1a8cff;
+  animation: none;
+  box-shadow: 0 8px 24px rgba(0, 127, 255, 0.35);
 }
 
 .case-study-finra .finra-prototype-btn:focus-visible {
   outline: 2px solid #FFFFFF;
   outline-offset: 3px;
+  animation: none;
+}
+
+@keyframes finra-prototype-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(0, 127, 255, 0.4);
+  }
+  50% {
+    transform: scale(1.035);
+    box-shadow: 0 0 0 12px rgba(0, 127, 255, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-study-finra .finra-prototype-btn {
+    animation: none;
+    box-shadow: none;
+  }
 }
 
 .case-study-finra .finra-chapter__prose strong {
@@ -2613,7 +2689,7 @@ body.nest-expand-open {
   margin-top: var(--space-32);
   margin-bottom: var(--space-32);
   max-width: none;
-  width: min(100%, 56rem);
+  width: 100%;
 }
 
 .case-study-finra .finra-media-stack + .finra-chapter__prose {
@@ -2628,6 +2704,127 @@ body.nest-expand-open {
   margin: 0;
   padding: 0;
   width: 100%;
+}
+
+.case-study-finra .finra-shot > picture {
+  display: block;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.case-study-finra .finra-change {
+  margin: var(--space-40) 0 var(--space-48);
+}
+
+.case-study-finra .finra-change__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 var(--space-16);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #007FFF;
+}
+
+.case-study-finra .finra-change__num {
+  opacity: 0.9;
+}
+
+.case-study-finra .finra-change__num::after {
+  content: ' ·';
+  margin-left: 0.35rem;
+  opacity: 0.7;
+}
+
+.case-study-finra .finra-change__title {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  font-weight: 600;
+  color: #FFFFFF;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  margin: 0 0 var(--space-12);
+}
+
+.case-study-finra .finra-change__body {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.72);
+  line-height: 1.65;
+  margin: 0 0 var(--space-28);
+  max-width: 42rem;
+}
+
+.case-study-finra .finra-change__compare {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-28);
+}
+
+@media (min-width: 800px) {
+  .case-study-finra .finra-change__compare {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.25rem, 2.5vw, 2rem);
+  }
+
+  .case-study-finra .finra-change__compare--quad {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.case-study-finra .finra-change__shot {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.case-study-finra .finra-change__label {
+  display: inline-flex;
+  align-self: flex-start;
+  margin: 0;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.case-study-finra .finra-change__label--after {
+  background: rgba(0, 127, 255, 0.18);
+  color: #7CBCFF;
+}
+
+.case-study-finra .finra-change__shot .nest-expand {
+  border-radius: 0;
+  overflow: hidden;
+  background: #0a0f18;
+}
+
+.case-study-finra .finra-change__shot .nest-expand img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top left;
+}
+
+.case-study-finra .finra-change__caption {
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.58);
 }
 
 .case-study-finra .finra-shot .nest-expand {

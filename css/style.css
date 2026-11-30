@@ -932,7 +932,7 @@ body.nav-open {
   font-size: var(--font-small);
   color: rgba(255, 255, 255, 0.65);
   line-height: 1.7;
-  margin-top: var(--space-8);
+  margin-top: 0;
   max-width: none;
 }
 
@@ -1837,12 +1837,14 @@ body.nest-expand-open {
   margin-bottom: var(--space-16);
 }
 
-.thanks-heading {
-  font-family: 'Inter', system-ui, sans-serif;
+.thanks-heading,
+.case-study-page .thanks-heading,
+.case-study .thanks-heading {
+  font-family: 'Fraunces', 'Times New Roman', serif;
   font-weight: 600;
   font-size: clamp(2rem, 5vw, 3.5rem);
   color: white;
-  line-height: 1.1;
+  line-height: 1.22;
   margin-bottom: var(--space-16);
 }
 

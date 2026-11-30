@@ -980,7 +980,7 @@ body.nav-open {
 .contact-footer__left {
   display: flex;
   flex-direction: column;
-  gap: var(--space-16);
+  gap: var(--space-12);
 }
 
 .contact-footer__monogram {
@@ -1007,7 +1007,7 @@ body.nav-open {
 }
 
 .contact-footer__copyright {
-  margin-top: var(--space-16);
+  margin-top: 0;
   font-family: 'Inter', system-ui, sans-serif;
   font-size: var(--font-tiny);
   color: rgba(255, 255, 255, 0.55);
@@ -5648,11 +5648,14 @@ body.tennis-lightbox-open {
 
 .case-study-slack .slack-problem__title,
 .case-study-slack .slack-process__title,
-.case-study-slack .slack-moderated__title,
+.case-study-slack .slack-moderated__title {
+  max-width: 18ch;
+}
+
 .case-study-slack .slack-design__title,
 .case-study-slack .slack-validate__title,
 .case-study-slack .slack-takeaways__title {
-  max-width: 18ch;
+  max-width: 22em;
 }
 
 .case-study-slack .slack-design__intro,

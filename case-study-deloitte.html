@@ -82,6 +82,20 @@
     </div>
   </div>
 
+  <nav class="case-toc" aria-label="Case study sections">
+    <ol class="case-toc__list">
+      <li>
+        <a href="#overview" class="case-toc__link" data-toc-link>Overview</a>
+      </li>
+      <li>
+        <a href="#nda-restriction" class="case-toc__link" data-toc-link>NDA Restriction</a>
+      </li>
+      <li>
+        <a href="#behind-the-scenes" class="case-toc__link" data-toc-link>Behind the Scenes</a>
+      </li>
+    </ol>
+  </nav>
+
   <main class="case-study">
     <div class="case-study__inner">
       <!-- Hero image -->
@@ -200,7 +214,7 @@
       </section>
 
       <!-- Section 2: NDA Restriction -->
-      <section class="deloitte-nda">
+      <section id="nda-restriction" class="deloitte-nda">
         <p class="deloitte-eyebrow deloitte-nda-eyebrow">NDA RESTRICTION</p>
         <div class="reveal">
           <h2 class="deloitte-heading deloitte-nda-heading">That's all for now.</h2>
@@ -208,48 +222,35 @@
         </div>
       </section>
 
-      <!-- Section 4: Behind the Scenes -->
-      <section class="deloitte-behind">
+      <!-- Section 3: Behind the Scenes -->
+      <section id="behind-the-scenes" class="deloitte-behind">
         <p class="deloitte-eyebrow">BEHIND THE SCENES</p>
         <h2 class="deloitte-heading">The Work in Action</h2>
         <p class="deloitte-subtext">A glimpse into the real moments from research, collaboration, and the final client presentation.</p>
 
-        <div class="deloitte-two-img reveal">
-          <figure class="deloitte-fig">
+        <div class="deloitte-action-grid reveal">
+          <div class="deloitte-action-stack">
+            <figure class="deloitte-fig">
+              <picture>
+                <source type="image/avif" srcset="images/opt/presentation-photo-480w.avif 480w, images/opt/presentation-photo-800w.avif 800w, images/opt/presentation-photo-1200w.avif 1200w" sizes="(min-width: 900px) 42vw, 100vw">
+                <source type="image/webp" srcset="images/opt/presentation-photo-480w.webp 480w, images/opt/presentation-photo-800w.webp 800w, images/opt/presentation-photo-1200w.webp 1200w" sizes="(min-width: 900px) 42vw, 100vw">
+                <img src="images/opt/presentation-photo-800w.webp" width="800" height="500" alt="Presenting to Deloitte clients" loading="lazy" decoding="async">
+              </picture>
+            </figure>
+            <figure class="deloitte-fig">
+              <picture>
+                <source type="image/avif" srcset="images/opt/team-photo-480w.avif 480w, images/opt/team-photo-800w.avif 800w, images/opt/team-photo-1200w.avif 1200w" sizes="(min-width: 900px) 42vw, 100vw">
+                <source type="image/webp" srcset="images/opt/team-photo-480w.webp 480w, images/opt/team-photo-800w.webp 800w, images/opt/team-photo-1200w.webp 1200w" sizes="(min-width: 900px) 42vw, 100vw">
+                <img src="images/opt/team-photo-800w.webp" width="800" height="500" alt="The SCADpro UX team" loading="lazy" decoding="async">
+              </picture>
+            </figure>
+          </div>
+          <figure class="deloitte-fig deloitte-fig--portrait">
             <picture>
-  <source type="image/avif" srcset="images/opt/presentation-photo-480w.avif 480w, images/opt/presentation-photo-800w.avif 800w, images/opt/presentation-photo-1200w.avif 1200w" sizes="(min-width: 768px) 50vw, 100vw">
-  <source type="image/webp" srcset="images/opt/presentation-photo-480w.webp 480w, images/opt/presentation-photo-800w.webp 800w, images/opt/presentation-photo-1200w.webp 1200w" sizes="(min-width: 768px) 50vw, 100vw">
-  <img src="images/opt/presentation-photo-480w.webp" width="800" height="500" alt="Presenting to Deloitte clients" loading="lazy" decoding="async">
-</picture>
+              <source type="image/webp" srcset="images/opt/life-at-scad-working-480w.webp 480w, images/opt/life-at-scad-working-800w.webp 800w, images/opt/life-at-scad-working-1200w.webp 1200w" sizes="(min-width: 900px) 28vw, 100vw">
+              <img src="images/opt/life-at-scad-working-800w.webp" width="800" height="1067" alt="Working at SCAD" loading="lazy" decoding="async">
+            </picture>
           </figure>
-          <figure class="deloitte-fig">
-            <picture>
-  <source type="image/avif" srcset="images/opt/team-photo-480w.avif 480w, images/opt/team-photo-800w.avif 800w, images/opt/team-photo-1200w.avif 1200w" sizes="(min-width: 768px) 50vw, 100vw">
-  <source type="image/webp" srcset="images/opt/team-photo-480w.webp 480w, images/opt/team-photo-800w.webp 800w, images/opt/team-photo-1200w.webp 1200w" sizes="(min-width: 768px) 50vw, 100vw">
-  <img src="images/opt/team-photo-480w.webp" width="800" height="500" alt="The SCADpro UX team" loading="lazy" decoding="async">
-</picture>
-          </figure>
-        </div>
-      </section>
-
-      <!-- Section 5: Reflection -->
-      <section class="deloitte-reflection">
-        <p class="deloitte-eyebrow">REFLECTION</p>
-        <h2 class="deloitte-heading">What I Took Away</h2>
-
-        <div class="deloitte-cards">
-          <div class="deloitte-card reveal">
-            <h3 class="deloitte-card-title">Research Changes Everything</h3>
-            <p class="deloitte-card-body">Spending time with real users and watching them navigate complex government platforms was the most valuable part of this project. No assumption survives contact with actual people.</p>
-          </div>
-          <div class="deloitte-card reveal reveal--delay-1">
-            <h3 class="deloitte-card-title">Accessibility is a Right</h3>
-            <p class="deloitte-card-body">Designing for aging populations reframed how I think about inclusive design. Accessibility is not a feature. It is the foundation that determines who gets access and who doesn't.</p>
-          </div>
-          <div class="deloitte-card reveal reveal--delay-2">
-            <h3 class="deloitte-card-title">Communicating to Stakeholders</h3>
-            <p class="deloitte-card-body">Translating design decisions for a business audience taught me to lead with impact first. Stakeholders think in outcomes, not pixels.</p>
-          </div>
         </div>
       </section>
 

@@ -2118,16 +2118,48 @@ body.nest-expand-open {
   text-align: center !important;
 }
 
-.case-study-deloitte .deloitte-two-img {
+.case-study-deloitte .deloitte-two-img,
+.case-study-deloitte .deloitte-action-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--space-16);
   margin-bottom: 0;
 }
 
+.case-study-deloitte .deloitte-action-stack {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-16);
+}
+
 @media (min-width: 768px) {
   .case-study-deloitte .deloitte-two-img {
     grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 900px) {
+  .case-study-deloitte .deloitte-action-grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .case-study-deloitte .deloitte-action-stack {
+    height: 100%;
+  }
+
+  .case-study-deloitte .deloitte-fig--portrait {
+    height: 100%;
+  }
+
+  .case-study-deloitte .deloitte-fig--portrait picture,
+  .case-study-deloitte .deloitte-fig--portrait img {
+    height: 100%;
+  }
+
+  .case-study-deloitte .deloitte-fig--portrait img {
+    aspect-ratio: auto;
+    min-height: 100%;
   }
 }
 
@@ -2141,6 +2173,11 @@ body.nest-expand-open {
   object-fit: cover;
   border-radius: 12px;
   display: block;
+}
+
+.case-study-deloitte .deloitte-fig--portrait img {
+  aspect-ratio: 3 / 4;
+  object-position: 12% 22%;
 }
 
 .case-study-deloitte .deloitte-caption {
@@ -2355,6 +2392,105 @@ body.nest-expand-open {
 .case-study-finra .finra-chapter__kicker,
 .case-study-finra .finra-chapter__prose {
   max-width: 38rem;
+}
+
+.case-study-finra .finra-research__logos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-20);
+  margin: var(--space-8) 0 0;
+  width: min(100%, 18rem);
+}
+
+.case-study-finra .finra-research__logo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 1100px) {
+  .case-study-finra .finra-research {
+    display: grid;
+    grid-template-columns: minmax(0, 38rem) minmax(16rem, 1fr);
+    column-gap: var(--space-32);
+    align-items: start;
+  }
+
+  .case-study-finra .finra-research .finra-chapter__kicker,
+  .case-study-finra .finra-research .finra-chapter__title,
+  .case-study-finra .finra-research .finra-chapter__prose {
+    grid-column: 1;
+    max-width: none;
+  }
+
+  .case-study-finra .finra-research__logos {
+    grid-column: 2;
+    grid-row: 3;
+    align-self: stretch;
+    justify-self: end;
+    width: min(100%, 18rem);
+    height: 100%;
+    margin: 0;
+    justify-content: space-between;
+    gap: 0;
+  }
+}
+
+.case-study-finra .finra-week7__photo {
+  margin: var(--space-28) 0 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  width: min(100%, 28rem);
+}
+
+.case-study-finra .finra-week7__photo picture,
+.case-study-finra .finra-week7__photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.case-study-finra .finra-week7__photo img {
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+@media (min-width: 1100px) {
+  .case-study-finra .finra-week7 {
+    display: grid;
+    grid-template-columns: minmax(0, 38rem) minmax(16rem, 1fr);
+    column-gap: var(--space-32);
+    align-items: start;
+  }
+
+  .case-study-finra .finra-week7 .finra-chapter__kicker,
+  .case-study-finra .finra-week7 .finra-chapter__title,
+  .case-study-finra .finra-week7 .finra-chapter__prose {
+    grid-column: 1;
+    max-width: none;
+  }
+
+  .case-study-finra .finra-week7__photo {
+    grid-column: 2;
+    grid-row: 2 / 4;
+    align-self: stretch;
+    justify-self: end;
+    width: min(100%, 22rem);
+    height: 100%;
+    margin: 0;
+  }
+
+  .case-study-finra .finra-week7__photo picture,
+  .case-study-finra .finra-week7__photo img {
+    height: 100%;
+  }
+
+  .case-study-finra .finra-week7__photo img {
+    aspect-ratio: auto;
+    min-height: 100%;
+  }
 }
 
 .case-study-finra .finra-landed .finra-chapter__prose {
@@ -4932,7 +5068,10 @@ body.tennis-lightbox-open {
 .case-study-nest .case-study__section,
 .case-study-nest .case-study__before-after,
 .case-study-slack .case-study__section,
-.case-study-finra .finra-chapter {
+.case-study-finra .finra-chapter,
+.case-study-deloitte .deloitte-overview,
+.case-study-deloitte .deloitte-nda,
+.case-study-deloitte .deloitte-behind {
   scroll-margin-top: 6.5rem;
 }
 

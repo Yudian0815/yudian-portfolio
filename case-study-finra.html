@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SCADpro: FINRA · Yu Dian Dong</title>
+  <title>FINRA x SCADpro · Yu Dian Dong</title>
   <meta name="description" content="Unifying the FINRA digital ecosystem into a cohesive, role and task-based workflow for financial professionals.">
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -82,17 +82,48 @@
     </div>
   </div>
 
+  <nav class="case-toc" aria-label="Case study sections">
+    <ol class="case-toc__list">
+      <li>
+        <a href="#research" class="case-toc__link" data-toc-link>Research</a>
+      </li>
+      <li>
+        <a href="#the-finding" class="case-toc__link" data-toc-link>The Finding</a>
+      </li>
+      <li>
+        <a href="#testing" class="case-toc__link" data-toc-link>Testing</a>
+      </li>
+      <li>
+        <a href="#week-7" class="case-toc__link" data-toc-link>Week 7</a>
+      </li>
+      <li>
+        <a href="#what-we-changed" class="case-toc__link" data-toc-link>What We Changed</a>
+      </li>
+      <li>
+        <a href="#building-it" class="case-toc__link" data-toc-link>Building It</a>
+      </li>
+      <li>
+        <a href="#how-it-landed" class="case-toc__link" data-toc-link>How It Landed</a>
+      </li>
+      <li>
+        <a href="#what-id-do-differently" class="case-toc__link" data-toc-link>What I’d Do Differently</a>
+      </li>
+      <li>
+        <a href="#try-it" class="case-toc__link" data-toc-link>Try It</a>
+      </li>
+    </ol>
+  </nav>
+
+  <section class="finra-hero" aria-label="FINRA × SCADpro">
+    <picture>
+      <source type="image/avif" srcset="images/opt/finra-header-640w.avif 640w, images/opt/finra-header-960w.avif 960w, images/opt/finra-header-1200w.avif 1200w, images/opt/finra-header-1600w.avif 1600w" sizes="100vw">
+      <source type="image/webp" srcset="images/opt/finra-header-640w.webp 640w, images/opt/finra-header-960w.webp 960w, images/opt/finra-header-1200w.webp 1200w, images/opt/finra-header-1600w.webp 1600w" sizes="100vw">
+      <img src="images/opt/finra-header-1600w.webp" width="1600" height="825" alt="FINRA × SCADpro" loading="eager" decoding="async" fetchpriority="high">
+    </picture>
+  </section>
+
   <main class="case-study">
     <div class="case-study__inner">
-      <!-- Hero image (reuse Deloitte hero styling) -->
-      <div class="deloitte-hero">
-        <picture>
-  <source type="image/avif" srcset="images/opt/finraheader-640w.avif 640w, images/opt/finraheader-960w.avif 960w, images/opt/finraheader-1200w.avif 1200w, images/opt/finraheader-1600w.avif 1600w" sizes="100vw">
-  <source type="image/webp" srcset="images/opt/finraheader-640w.webp 640w, images/opt/finraheader-960w.webp 960w, images/opt/finraheader-1200w.webp 1200w, images/opt/finraheader-1600w.webp 1600w" sizes="100vw">
-  <img src="images/opt/finraheader-640w.webp" width="1200" height="auto" alt="SCADpro: FINRA team" loading="eager" decoding="async">
-</picture>
-      </div>
-
       <!-- Meta (title left; Year + Duration right) -->
       <div
         class="deloitte-meta-simple reveal"
@@ -108,24 +139,26 @@
           <p
             style="
               font-family: 'Inter', system-ui, sans-serif;
-              font-size: 2rem;
+              font-size: 1.5rem;
               font-weight: 600;
               color: white;
+              line-height: 1.15;
               margin: 0;
             "
           >
-            SCADpro: FINRA
+            FINRA x SCADpro
           </p>
           <p
             style="
               font-family: 'Inter', system-ui, sans-serif;
-              font-size: 1.125rem;
+              font-size: 0.9375rem;
               font-weight: 400;
               color: var(--color-text-muted);
-              margin: 0.05em 0 0;
+              line-height: 1.2;
+              margin: 0.2em 0 0;
             "
           >
-            Client Project
+            Industry Collaboration
           </p>
         </div>
         <div
@@ -141,7 +174,7 @@
                 font-family: 'Inter', system-ui, sans-serif;
                 font-size: 1rem;
                 font-weight: 400;
-                color: white;
+                color: var(--color-text-muted);
                 margin: 0;
               "
             >
@@ -151,8 +184,8 @@
               style="
                 font-family: 'Inter', system-ui, sans-serif;
                 font-size: 1rem;
-                font-weight: 400;
-                color: var(--color-text-muted);
+                font-weight: 600;
+                color: white;
                 margin: 0;
               "
             >
@@ -165,7 +198,7 @@
                 font-family: 'Inter', system-ui, sans-serif;
                 font-size: 1rem;
                 font-weight: 400;
-                color: white;
+                color: var(--color-text-muted);
                 margin: 0;
               "
             >
@@ -175,8 +208,8 @@
               style="
                 font-family: 'Inter', system-ui, sans-serif;
                 font-size: 1rem;
-                font-weight: 400;
-                color: var(--color-text-muted);
+                font-weight: 600;
+                color: white;
                 margin: 0;
               "
             >
@@ -188,72 +221,336 @@
 
       <hr class="deloitte-rule">
 
-      <!-- Section 1: Overview -->
-      <section id="overview" class="deloitte-overview">
-        <div class="deloitte-overview-block reveal">
-          <h2 class="deloitte-overview-title">Overview</h2>
-          <p class="deloitte-body deloitte-overview-p1">
-            In collaboration with FINRA, I worked with a multidisciplinary team to reimagine the digital ecosystem for financial professionals. Our goal was to transform a fragmented landscape of 15+ disparate systems into a unified, role-based experience that prioritizes trust, security, and seamless navigation.
+      <!-- Overview + My Role -->
+      <section id="overview" class="finra-intro reveal">
+        <div class="finra-intro__col">
+          <h2 class="finra-intro__title">Overview</h2>
+          <p class="finra-intro__body">
+            FINRA regulates brokers and brokerage firms in the United States, and the people who deal with it do not all want the same things. Broker dealer staff, investors and regulators each arrive with different work to do, and they arrive across a set of logged in platforms that were never designed to sit together.
           </p>
-          <p class="deloitte-body deloitte-overview-p2">
-            
+          <p class="finra-intro__body">
+            SCADpro brought our class in for a ten week collaboration to look at the logged in experience. The goal was one login and one dashboard, with access shaped by permissions, across platforms that had never been designed to sit together.
+          </p>
+        </div>
+        <div class="finra-intro__col">
+          <h2 class="finra-intro__title">My Role</h2>
+          <p class="finra-intro__body">
+            I ran the comparator research with one teammate, which was our portion of the first phase. Later I helped design screens in Figma with most of the team, then did the bulk of the work turning those screens into a working high fidelity prototype alongside two others. The prototype is the part I own most clearly.
+          </p>
+          <p class="finra-intro__body">
+            Everything shown here is our team’s own work, running on invented data. FINRA’s own screens and internal figures are not published.
           </p>
         </div>
       </section>
 
-      <!-- Section 2: NDA Restriction -->
-      <section class="deloitte-nda">
-        <p class="deloitte-eyebrow deloitte-nda-eyebrow">NDA RESTRICTION</p>
-        <div class="reveal">
-          <h2 class="deloitte-heading deloitte-nda-heading">That's all for now.</h2>
-          <p class="deloitte-body deloitte-nda-body">
-            Due to NDA restrictions with FINRA, I can only share a high-level overview of this project. That said, I would love to walk you through my process and learnings in a conversation or interview setting.
+      <figure class="finra-intro-media reveal">
+        <picture>
+          <source type="image/avif" srcset="images/opt/finraheader-640w.avif 640w, images/opt/finraheader-960w.avif 960w, images/opt/finraheader-1200w.avif 1200w, images/opt/finraheader-1600w.avif 1600w" sizes="(min-width: 1200px) 1200px, 100vw">
+          <source type="image/webp" srcset="images/opt/finraheader-640w.webp 640w, images/opt/finraheader-960w.webp 960w, images/opt/finraheader-1200w.webp 1200w, images/opt/finraheader-1600w.webp 1600w" sizes="(min-width: 1200px) 1200px, 100vw">
+          <img src="images/opt/finraheader-1600w.webp" width="1600" height="1200" alt="FINRA × SCADpro collaboration" loading="lazy" decoding="async">
+        </picture>
+      </figure>
+
+      <section id="research" class="finra-chapter">
+        <p class="finra-chapter__kicker reveal">Research</p>
+        <h2 class="finra-chapter__title reveal">We started with banks, and the answer turned out to be&nbsp;Discord.</h2>
+        <div class="finra-chapter__prose reveal">
+          <p>
+            A teammate and I ran the comparator study. We began with financial institutions, since that was the obvious place to look, and widened once we understood what we were actually solving. Four sets, each with a question we wanted answered: how high trust organizations help people act in regulated environments (Chase, Rocket Money, Plaid), how one system changes what it shows depending on who signed in (Discord, Microsoft Teams, Notion), how services shape a screen around intent (Netflix, Amazon, Spotify), and how assistants work against private company data instead of the open web (AWS, Dropbox Dash, Notion AI).
+          </p>
+          <p>
+            Two of them shaped what we built. The first was Discord, which is nowhere near finance and was the most useful thing we looked at. Everyone enters through the same door, and then the sidebar and tools reorganize completely around your role in that particular server. Destructive actions like deleting a channel sit in a separate admin view, so ordinary members never trip over them. Teams and Notion do quieter versions of the same idea.
+          </p>
+          <p>
+            The second was Plaid, for how it manages access rather than how it looks. Data sharing is explicit, limited, and revocable. Access is token based and scoped to a permission rather than to a person. Trust comes from governance rather than from anything on screen, which is close to a specification for what a FINRA login has to do.
+          </p>
+          <p>
+            Between them: one front door, everything behind it reshaped by what you are permitted to do, and permissions treated as the structure rather than as a setting.
           </p>
         </div>
       </section>
 
-      <!-- Behind the Scenes -->
-      <section class="deloitte-behind">
-        <p class="deloitte-eyebrow">BEHIND THE SCENES</p>
-        <h2 class="deloitte-heading">The Work in Action</h2>
+      <section id="the-finding" class="finra-chapter">
+        <p class="finra-chapter__kicker reveal">The Finding</p>
+        <h2 class="finra-chapter__title reveal">Job titles turned out to be the wrong way to organize the&nbsp;system.</h2>
+        <div class="finra-chapter__prose reveal">
+          <p>
+            The obvious way to build permissions is around who somebody is. Give a title, get a dashboard. It is how most enterprise software works and it is what we assumed we would be designing.
+          </p>
+          <p>
+            Our research pointed somewhere else. People do not arrive at a system like this thinking about their title. They arrive with a thing they need to get done, and the same person can need very different things depending on which hat they are wearing that morning. Once we sorted by work rather than by role, the sprawl collapsed into four kinds of task: compliance maintenance, rule interpretation, investment guidance, and data access.
+          </p>
+          <p>
+            That produced the idea we built everything else on, which we called the lobby. One entry point that reads your entitlements when you authenticate, then assembles the space around what you are allowed and expected to do. You should not have to know which of several systems happens to hold your answer.
+          </p>
+        </div>
 
-        <div class="finra-behind-grid finra-behind-grid--two reveal">
-          <figure class="deloitte-fig">
-            <picture>
-  <source type="image/avif" srcset="images/opt/granteating-480w.avif 480w, images/opt/granteating-800w.avif 800w, images/opt/granteating-1200w.avif 1200w, images/opt/granteating-1600w.avif 1600w" sizes="(min-width: 768px) 50vw, 100vw">
-  <source type="image/webp" srcset="images/opt/granteating-480w.webp 480w, images/opt/granteating-800w.webp 800w, images/opt/granteating-1200w.webp 1200w, images/opt/granteating-1600w.webp 1600w" sizes="(min-width: 768px) 50vw, 100vw">
-  <img src="images/opt/granteating-800w.webp" width="800" height="322" alt="Team collaboration on FINRA project" loading="lazy" decoding="async">
-</picture>
+        <div class="finra-media-stack reveal">
+          <figure class="finra-shot">
+            <button
+              type="button"
+              class="nest-expand"
+              data-expand-src="images/opt/finrafinding-lightbox.webp"
+              data-expand-alt="FINRA lobby prototype showing the account switcher"
+              aria-label="Expand FINRA finding screenshot"
+            >
+              <picture>
+                <source type="image/webp" srcset="images/opt/finrafinding-640w.webp 640w, images/opt/finrafinding-960w.webp 960w, images/opt/finrafinding-1200w.webp 1200w, images/opt/finrafinding-1600w.webp 1600w" sizes="(min-width: 1200px) 1200px, 100vw">
+                <img src="images/opt/finrafinding-1600w.webp" width="1600" height="861" alt="FINRA lobby prototype showing the account switcher" loading="lazy" decoding="async">
+              </picture>
+              <span class="nest-expand__chip" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Expand
+              </span>
+            </button>
+            <figcaption class="finra-shot__caption">
+              The account switcher. One person, several firms, one individual registration, and a flag on whichever ones need attention. Everything runs on invented data.
+            </figcaption>
           </figure>
-          <figure class="deloitte-fig finra-fig-presentchase">
-            <picture>
-  <source type="image/avif" srcset="images/opt/presentchase-480w.avif 480w, images/opt/presentchase-800w.avif 800w, images/opt/presentchase-1200w.avif 1200w" sizes="(min-width: 768px) 50vw, 100vw">
-  <source type="image/webp" srcset="images/opt/presentchase-480w.webp 480w, images/opt/presentchase-800w.webp 800w, images/opt/presentchase-1200w.webp 1200w" sizes="(min-width: 768px) 50vw, 100vw">
-  <img src="images/opt/presentchase-480w.webp" width="800" height="500" alt="Client presentation" loading="lazy" decoding="async">
-</picture>
-          </figure>
         </div>
       </section>
 
-      <!-- Reflection -->
-      <section class="deloitte-reflection">
-        <p class="deloitte-eyebrow">REFLECTION</p>
-        <h2 class="deloitte-heading">What I Took Away</h2>
+      <section id="testing" class="finra-chapter">
+        <p class="finra-chapter__kicker reveal">Testing</p>
+        <h2 class="finra-chapter__title reveal">Everyone finished every task, which was not a good&nbsp;result.</h2>
+        <div class="finra-chapter__prose reveal">
+          <p>
+            We tested a mid fidelity prototype with 18 people, ages 18 to 40. Five tasks across two versions with different visual treatments so we could compare:
+          </p>
+          <ol class="finra-chapter__list">
+            <li>Log in with a firm account.</li>
+            <li>Use the assistant to learn how to complete Form U4.</li>
+            <li>Find where to submit Form U4.</li>
+            <li>Read notifications.</li>
+            <li>Switch between accounts.</li>
+          </ol>
+          <p>Completion was 100% on every task. Almost nothing else was.</p>
+        </div>
 
-        <div class="deloitte-cards">
-          <div class="deloitte-card reveal">
-            <h3 class="deloitte-card-title">Intent over Identity</h3>
-            <p class="deloitte-card-body">Moving beyond static personas to a goal-oriented framework ensures long-term scalability. Prioritizing user intent over job titles allows a single system to serve a diverse range of professional needs seamlessly.</p>
+        <div class="finra-table-wrap reveal">
+          <table class="finra-table">
+            <thead>
+              <tr>
+                <th scope="col">Task</th>
+                <th scope="col">Errors</th>
+                <th scope="col">Confusion</th>
+                <th scope="col">What we saw</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Logging in</th>
+                <td>0%</td>
+                <td>30% low trust</td>
+                <td>No errors at all, and 30% still reported low trust while doing it. The confusion that did show up clustered on one thing: account status and account selection were not obvious.</td>
+              </tr>
+              <tr>
+                <th scope="row">The assistant</th>
+                <td>–</td>
+                <td>44% medium or high</td>
+                <td>The most friction of any task. 44% hit medium or high confusion, and the cause was discoverability rather than the answers. People could not tell where the assistant began.</td>
+              </tr>
+              <tr>
+                <th scope="row">Finding the submission portal</th>
+                <td>0%</td>
+                <td>–</td>
+                <td>Clean on paper, 0% errors. But several people did not recognize text as clickable, so they found it slowly and by accident.</td>
+              </tr>
+              <tr>
+                <th scope="row">Notifications</th>
+                <td>30%</td>
+                <td>22% high</td>
+                <td>The gap between the numbers and reality was widest here. 100% completion, 30% logged errors, and 22% high confusion among people who had just succeeded. They could not tell which account a notification had come from.</td>
+              </tr>
+              <tr>
+                <th scope="row">Switching accounts</th>
+                <td>–</td>
+                <td>–</td>
+                <td>Multiple people said it felt sudden, or disconnected from the rest of the experience. The most common failure across the whole study was feedback: the system doing something without saying so.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="finra-chapter__prose reveal">
+          <p>
+            A completion rate is the easiest number to report and it would have told us the design was finished. The way our team put it afterwards was that trust drops before usability does, and that account switching failed at feedback rather than at function. Nothing was broken. People just could not tell what had happened. That gap became the thing we designed against for the rest of the project.
+          </p>
+        </div>
+      </section>
+
+      <section id="week-7" class="finra-chapter">
+        <p class="finra-chapter__kicker reveal">Week 7</p>
+        <h2 class="finra-chapter__title reveal">The client moved the target with a week and a half&nbsp;left.</h2>
+        <div class="finra-chapter__prose reveal">
+          <p>
+            Our week 7 presentation was meant to confirm the usability improvements. The client took us somewhere else instead. They wanted FINRA.org content pulled into the task workflow rather than sitting next to it, which turned a login redesign into a portal that had to hold together across FinPro, Gateway, and Arbitration.
+          </p>
+          <p>
+            I was disappointed for about a day. It was substantially more work, and we had roughly a week and a half left. It was also the right call, and we went back to the drawing board with a much clearer sense of what they actually wanted.
+          </p>
+        </div>
+      </section>
+
+      <section id="what-we-changed" class="finra-chapter">
+        <p class="finra-chapter__kicker reveal">What We Changed</p>
+        <h2 class="finra-chapter__title reveal">Three of the fixes came straight off the testing&nbsp;sheet.</h2>
+        <div class="finra-chapter__prose reveal">
+          <p>
+            Testing is only useful if it changes the product. Three of ours did.
+          </p>
+          <p>
+            <strong>The assistant moved out of the search bar.</strong> People could not tell where the assistant began, which is where the 44% confusion came from, so it became its own control instead of living inside search.
+          </p>
+          <p>
+            <strong>Account switching became a page instead of a panel.</strong> A panel felt sudden and covered the work underneath. A page lets you see every profile at once without burying what you were doing.
+          </p>
+          <p>
+            <strong>Filings and the sidebar got progress bars and status tags.</strong> The most common failure in the whole study was feedback, so the system started saying what state things were in instead of leaving people to work it out.
+          </p>
+          <p>
+            <strong>Two more came out of the client’s redirect.</strong> The assistant now also lives on FINRA.org itself, with a route back into the dashboard, so the public site and the logged in system stop behaving like separate places. And signing in with a username skips account selection altogether and lands you on the dashboard attached to it.
+          </p>
+          <p>
+            One came from the forum research, where people described losing work to being signed out partway through a filing. The system now asks whether you want to stay.
+          </p>
+        </div>
+      </section>
+
+      <section id="building-it" class="finra-chapter">
+        <p class="finra-chapter__kicker reveal">Building It</p>
+        <h2 class="finra-chapter__title reveal">A flow can read perfectly on an artboard and still fall&nbsp;apart.</h2>
+        <div class="finra-chapter__prose reveal">
+          <p>
+            Most of what our team designed only became real once someone built it. That was mostly me, working with two others, turning the Figma screens into something you could actually sign into and move through.
+          </p>
+        </div>
+
+        <div class="finra-media-stack reveal">
+          <figure class="finra-shot">
+            <button
+              type="button"
+              class="nest-expand"
+              data-expand-src="images/opt/buildingitfinra1-lightbox.webp"
+              data-expand-alt="FINRA lobby dashboard prototype"
+              aria-label="Expand FINRA dashboard screenshot"
+            >
+              <picture>
+                <source type="image/webp" srcset="images/opt/buildingitfinra1-640w.webp 640w, images/opt/buildingitfinra1-960w.webp 960w, images/opt/buildingitfinra1-1200w.webp 1200w, images/opt/buildingitfinra1-1600w.webp 1600w" sizes="(min-width: 1200px) 1200px, 100vw">
+                <img src="images/opt/buildingitfinra1-1600w.webp" width="1600" height="864" alt="FINRA lobby dashboard prototype" loading="lazy" decoding="async">
+              </picture>
+              <span class="nest-expand__chip" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Expand
+              </span>
+            </button>
+            <figcaption class="finra-shot__caption">
+              The dashboard groups work by state rather than by which system it came from.
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="finra-chapter__prose reveal">
+          <p>
+            That included the account switcher, which other people on the team designed and I implemented. It is the piece I would point at first, because it answers the research directly. One person, several firms, one individual registration, and a system that tells you which of those you are currently acting inside. The assistant went in the same way, scoped to filings, compliance and reports rather than being a general chatbot.
+          </p>
+        </div>
+
+        <div class="finra-media-stack reveal">
+          <figure class="finra-shot">
+            <button
+              type="button"
+              class="nest-expand"
+              data-expand-src="images/opt/buildingitfinra2-lightbox.webp"
+              data-expand-alt="FINRA lobby dashboard with AI assistant open"
+              aria-label="Expand FINRA assistant screenshot"
+            >
+              <picture>
+                <source type="image/webp" srcset="images/opt/buildingitfinra2-640w.webp 640w, images/opt/buildingitfinra2-960w.webp 960w, images/opt/buildingitfinra2-1200w.webp 1200w, images/opt/buildingitfinra2-1600w.webp 1600w" sizes="(min-width: 1200px) 1200px, 100vw">
+                <img src="images/opt/buildingitfinra2-1600w.webp" width="1600" height="862" alt="FINRA lobby dashboard with AI assistant open" loading="lazy" decoding="async">
+              </picture>
+              <span class="nest-expand__chip" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Expand
+              </span>
+            </button>
+            <figcaption class="finra-shot__caption">
+              The assistant opens on the things people actually come here to do, rather than an empty box.
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="finra-chapter__prose reveal">
+          <p>
+            The login flow is where the gap showed up. It made sense on the artboards. Coded, clickable, and carrying real state between steps, it did not hold, and the client did not like our first couple of iterations either. We rebuilt it more than once.
+          </p>
+          <p>
+            That is most of what I took from this project. A flow can read perfectly as a sequence of screens and still fall apart the moment someone can move through it at their own pace, in the wrong order, with a decision already made two steps back. I would rather find that out in a prototype than in a handoff.
+          </p>
+        </div>
+      </section>
+
+      <section id="how-it-landed" class="finra-chapter">
+        <p class="finra-chapter__kicker reveal">How It Landed</p>
+        <h2 class="finra-chapter__title reveal">They told us they planned to implement&nbsp;it.</h2>
+        <div class="finra-landed reveal">
+          <div class="finra-chapter__prose">
+            <p>
+              As one of the final presenters in Week 10, I pitched our work directly to FINRA. The client told us they liked the direction and planned to implement the changes. Reaching that final room and having our recommendations greenlit was a massive milestone after weeks of research and iteration, even if I don’t know yet what has shipped since.
+            </p>
+            <p>
+              The most useful part of their feedback was not the praise. The trust gap we had found around the AI, where it plainly made things easier and people still hesitated to lean on it, was the part they engaged with most closely. Having a finding land with people who know the domain far better than you do is a different kind of confirmation than a good testing score.
+            </p>
+            <p>
+              They pushed back too. They were worried the assistant would end up covering the content it was meant to help with, and they asked how we would keep features from duplicating each other as the system grew. Both are fair, and both are the kind of question you only get from someone who has to live with the thing after you leave.
+            </p>
           </div>
-          <div class="deloitte-card reveal reveal--delay-1">
-            <h3 class="deloitte-card-title">Functional Simplicity</h3>
-            <p class="deloitte-card-body">Unified navigation streamlines complex, high-stakes workflows. Success is found in simplifying the expert experience while maintaining the deep functionality professional users require.</p>
-          </div>
-          <div class="deloitte-card reveal reveal--delay-2">
-            <h3 class="deloitte-card-title">Measurable Validation</h3>
-            <p class="deloitte-card-body">Bridging the gap between creative vision and business goals requires grounding every decision in large-scale evidence. Using quantitative insights ensures that design updates deliver tangible, measurable value.</p>
+          <div class="finra-landed__photos">
+            <figure class="finra-landed__shot finra-landed__shot--presentchase">
+              <picture>
+                <source type="image/avif" srcset="images/opt/presentchase-480w.avif 480w, images/opt/presentchase-800w.avif 800w, images/opt/presentchase-1200w.avif 1200w" sizes="(min-width: 900px) 34vw, 100vw">
+                <source type="image/webp" srcset="images/opt/presentchase-480w.webp 480w, images/opt/presentchase-800w.webp 800w, images/opt/presentchase-1200w.webp 1200w" sizes="(min-width: 900px) 34vw, 100vw">
+                <img src="images/opt/presentchase-800w.webp" width="800" height="500" alt="Client presentation" loading="lazy" decoding="async">
+              </picture>
+            </figure>
           </div>
         </div>
+      </section>
+
+      <section id="what-id-do-differently" class="finra-chapter">
+        <p class="finra-chapter__kicker reveal">What I’d Do Differently</p>
+        <h2 class="finra-chapter__title reveal">I would have asked the embarrassing questions in week&nbsp;one.</h2>
+        <div class="finra-chapter__prose reveal">
+          <p>
+            None of us had worked in this industry, and the vocabulary alone took weeks to get comfortable with. That was the biggest drag on the project and it was the most fixable. I would spend the first week asking basic questions I was slightly embarrassed to ask, instead of picking it up as I went.
+          </p>
+          <p>
+            Beyond that, I am proud of how the team worked and of what we handed over.
+          </p>
+        </div>
+      </section>
+
+      <section id="try-it" class="finra-chapter">
+        <p class="finra-chapter__kicker reveal">Try It</p>
+        <h2 class="finra-chapter__title reveal">The prototype is live. Sign in with&nbsp;anything.</h2>
+        <div class="finra-chapter__prose reveal">
+          <p>
+            This is the working build, not a video of one. Any email and password get you in, the two factor code accepts any four digits, and everything after that is the design we handed over. The account switcher is the piece I would look at first: it is the research from the top of this page turned into a screen.
+          </p>
+          <p>
+            It runs on invented data. The firms, filings and people in it are made up.
+          </p>
+        </div>
+        <a class="finra-prototype-btn reveal" href="https://finra-dashboard-final.replit.app/" target="_blank" rel="noopener noreferrer">
+          Open the prototype
+          <span aria-hidden="true">↗</span>
+        </a>
       </section>
 
       <section class="thanks-section">
@@ -305,6 +602,30 @@
       </div>
     </div>
   </footer>
+
+  <div
+    id="nest-expand-lightbox"
+    class="nest-expand-lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-label="Expanded screenshot"
+  >
+    <div class="nest-expand-lightbox__backdrop" data-expand-close tabindex="-1"></div>
+    <button
+      type="button"
+      class="nest-expand-lightbox__close"
+      id="nest-expand-close"
+      data-expand-close
+      aria-label="Tap to close"
+    >Tap to close</button>
+    <div class="nest-expand-lightbox__stage">
+      <div class="nest-expand-lightbox__frame">
+        <img id="nest-expand-img" src="" alt="" class="nest-expand-lightbox__img" decoding="async" />
+        <p id="nest-expand-caption" class="nest-expand-lightbox__caption" hidden></p>
+      </div>
+    </div>
+  </div>
 
   <script src="js/main.js"></script>
 </body>

@@ -829,5 +829,55 @@
       "1600": "images/opt/granteating-1600w.avif"
     },
     "fallback": "images/opt/granteating-800w.webp"
+  },
+  "images/finra-header-source.png": {
+    "source": "images/finra-header-source.png",
+    "slug": "finra-header-source",
+    "sizes": "100vw",
+    "lazy": false,
+    "widths": [
+      640,
+      960,
+      1200,
+      1600
+    ],
+    "webp": {
+      "640": "images/opt/finra-header-source-640w.webp",
+      "960": "images/opt/finra-header-source-960w.webp",
+      "1200": "images/opt/finra-header-source-1200w.webp",
+      "1600": "images/opt/finra-header-source-1600w.webp"
+    },
+    "avif": {
+      "640": "images/opt/finra-header-source-640w.avif",
+      "960": "images/opt/finra-header-source-960w.avif",
+      "1200": "images/opt/finra-header-source-1200w.avif",
+      "1600": "images/opt/finra-header-source-1600w.avif"
+    },
+    "fallback": "images/opt/finra-header-source-640w.webp"
+  },
+  "images/finra-header.png": {
+    "source": "images/finra-header.png",
+    "slug": "finra-header",
+    "sizes": "100vw",
+    "lazy": false,
+    "widths": [
+      640,
+      960,
+      1200,
+      1600
+    ],
+    "webp": {
+      "640": "images/opt/finra-header-640w.webp",
+      "960": "images/opt/finra-header-960w.webp",
+      "1200": "images/opt/finra-header-1200w.webp",
+      "1600": "images/opt/finra-header-1600w.webp"
+    },
+    "avif": {
+      "640": "images/opt/finra-header-640w.avif",
+      "960": "images/opt/finra-header-960w.avif",
+      "1200": "images/opt/finra-header-1200w.avif",
+      "1600": "images/opt/finra-header-1600w.avif"
+    },
+    "fallback": "images/opt/finra-header-640w.webp"
   }
 }

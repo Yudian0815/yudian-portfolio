@@ -408,20 +408,30 @@
     );
   }
 
-  /* Nest mid-fi expand lightbox */
+  /* Nest / FINRA expand lightbox */
   var nestExpandLightbox = document.getElementById('nest-expand-lightbox');
   var nestExpandImg = document.getElementById('nest-expand-img');
+  var nestExpandCaption = document.getElementById('nest-expand-caption');
   var nestExpandClose = document.getElementById('nest-expand-close');
   var nestExpandTriggers = document.querySelectorAll('.nest-expand');
 
   if (nestExpandLightbox && nestExpandImg && nestExpandTriggers.length) {
     var nestExpandFocusBefore = null;
 
-    function openNestExpand(src, alt) {
+    function openNestExpand(src, alt, caption) {
       if (!src) return;
       nestExpandFocusBefore = document.activeElement;
       nestExpandImg.setAttribute('src', src);
       nestExpandImg.setAttribute('alt', alt || '');
+      if (nestExpandCaption) {
+        if (caption) {
+          nestExpandCaption.textContent = caption;
+          nestExpandCaption.hidden = false;
+        } else {
+          nestExpandCaption.textContent = '';
+          nestExpandCaption.hidden = true;
+        }
+      }
       nestExpandLightbox.classList.add('is-open');
       nestExpandLightbox.setAttribute('aria-hidden', 'false');
       document.body.classList.add('nest-expand-open');
@@ -433,6 +443,10 @@
       nestExpandLightbox.setAttribute('aria-hidden', 'true');
       document.body.classList.remove('nest-expand-open');
       nestExpandImg.removeAttribute('src');
+      if (nestExpandCaption) {
+        nestExpandCaption.textContent = '';
+        nestExpandCaption.hidden = true;
+      }
       if (nestExpandFocusBefore && typeof nestExpandFocusBefore.focus === 'function') {
         nestExpandFocusBefore.focus();
       }
@@ -441,9 +455,13 @@
 
     nestExpandTriggers.forEach(function (btn) {
       btn.addEventListener('click', function () {
+        var captionEl = btn.parentElement
+          ? btn.parentElement.querySelector('.finra-shot__caption')
+          : null;
         openNestExpand(
           btn.getAttribute('data-expand-src'),
-          btn.getAttribute('data-expand-alt')
+          btn.getAttribute('data-expand-alt'),
+          captionEl ? captionEl.textContent.trim() : ''
         );
       });
     });
@@ -531,6 +549,133 @@
       },
       true
     );
+  }
+
+  /* FINRA: solid nav + reveal TOC after hero */
+  if (document.body.classList.contains('case-study-finra')) {
+    var finraNav = document.querySelector('.site-nav');
+    var finraToc = document.querySelector('.case-toc');
+    var finraHero = document.querySelector('.finra-hero');
+    var finraChromeTicking = false;
+
+    function updateFinraChrome() {
+      var pastHero = false;
+      if (finraHero) {
+        pastHero = finraHero.getBoundingClientRect().bottom <= 72;
+      } else {
+        pastHero = window.scrollY > 24;
+      }
+
+      if (finraNav) {
+        finraNav.classList.toggle('is-solid', window.scrollY > 24 || pastHero);
+      }
+      if (finraToc) {
+        finraToc.classList.toggle('is-revealed', pastHero);
+      }
+      finraChromeTicking = false;
+    }
+
+    function onFinraChromeScroll() {
+      if (!finraChromeTicking) {
+        window.requestAnimationFrame(updateFinraChrome);
+        finraChromeTicking = true;
+      }
+    }
+
+    window.addEventListener('scroll', onFinraChromeScroll, { passive: true });
+    window.addEventListener('resize', onFinraChromeScroll);
+    updateFinraChrome();
+  }
+
+  /* Case study sticky TOC + scrollspy */
+  var tocRoot = document.querySelector('.case-toc');
+  if (tocRoot) {
+    var tocLinks = Array.prototype.slice.call(
+      tocRoot.querySelectorAll('[data-toc-link]')
+    );
+    var tocSections = tocLinks
+      .map(function (link) {
+        var id = link.getAttribute('href');
+        if (!id || id.charAt(0) !== '#') return null;
+        var section = document.querySelector(id);
+        return section ? { id: id.slice(1), link: link, section: section } : null;
+      })
+      .filter(Boolean);
+
+    function getNavOffset() {
+      var nav = document.querySelector('.site-nav');
+      var navHeight = nav ? nav.offsetHeight : 72;
+      return navHeight + 16;
+    }
+
+    function setActiveToc(id) {
+      tocLinks.forEach(function (link) {
+        var isActive = !!id && link.getAttribute('href') === '#' + id;
+        link.classList.toggle('is-active', isActive);
+        if (isActive) {
+          link.setAttribute('aria-current', 'true');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+    }
+
+    function updateActiveFromScroll() {
+      if (!tocSections.length) return;
+      var offset = getNavOffset() + 8;
+      var activeId = null;
+
+      for (var i = 0; i < tocSections.length; i++) {
+        var top = tocSections[i].section.getBoundingClientRect().top;
+        if (top - offset <= 0) {
+          activeId = tocSections[i].id;
+        } else {
+          break;
+        }
+      }
+
+      /* Near bottom of page: keep last section active */
+      var doc = document.documentElement;
+      if (
+        activeId &&
+        window.innerHeight + window.scrollY >= doc.scrollHeight - 4
+      ) {
+        activeId = tocSections[tocSections.length - 1].id;
+      }
+
+      setActiveToc(activeId);
+    }
+
+    var tocTicking = false;
+    function onTocScroll() {
+      if (!tocTicking) {
+        window.requestAnimationFrame(function () {
+          updateActiveFromScroll();
+          tocTicking = false;
+        });
+        tocTicking = true;
+      }
+    }
+
+    tocLinks.forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        var href = link.getAttribute('href');
+        var target = href ? document.querySelector(href) : null;
+        if (!target) return;
+        e.preventDefault();
+        var top =
+          target.getBoundingClientRect().top + window.scrollY - getNavOffset();
+        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+        setActiveToc(href.slice(1));
+        if (history.replaceState) {
+          history.replaceState(null, '', href);
+        }
+      });
+    });
+
+    window.addEventListener('scroll', onTocScroll, { passive: true });
+    window.addEventListener('resize', onTocScroll);
+    updateActiveFromScroll();
   }
 
 })();

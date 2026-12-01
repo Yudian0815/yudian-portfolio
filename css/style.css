@@ -5133,19 +5133,28 @@ body.tennis-lightbox-open {
   margin-top: 18px;
 }
 
-.about-hero__mcap {
+.about-hero__mcap,
+.about-mcap {
   display: flex;
-  white-space: nowrap;
   align-items: center;
   gap: 10px;
-  font: 500 12px/1 ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  margin: var(--space-12) 0 0;
+  font: 500 12px/1.4 ui-monospace, 'SFMono-Regular', Menlo, monospace;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #9a9a9a;
 }
 
-.about-hero__mcap::before {
+.about-hero__foot .about-hero__mcap {
+  margin: 0;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.about-hero__mcap::before,
+.about-mcap::before {
   content: '';
+  flex-shrink: 0;
   width: 6px;
   height: 6px;
   border-radius: 50%;

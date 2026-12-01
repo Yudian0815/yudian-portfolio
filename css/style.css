@@ -2358,6 +2358,8 @@ body.nest-expand-open {
   .finra-hero {
     height: auto;
     min-height: 0;
+    /* Clear the fixed nav so FINRA × SCADpro isn’t tight under the header */
+    padding-top: calc(60px + 0.75rem);
   }
 
   .finra-hero picture,

@@ -580,7 +580,7 @@ body.nav-open {
 }
 
 .hero.is-settle .hero__title {
-  animation: hero-settle-down 0.8s var(--hero-ease) forwards;
+  animation: hero-settle-down 0.62s var(--hero-ease) forwards;
 }
 
 .hero-thread {
@@ -612,7 +612,7 @@ body.nav-open {
 }
 
 .hero-thread.is-flash .hero-thread__glint {
-  animation: hero-thread-glint 0.8s var(--hero-ease) forwards;
+  animation: hero-thread-glint 0.62s var(--hero-ease) forwards;
 }
 
 @keyframes hero-thread-glint {
@@ -640,7 +640,7 @@ body.nav-open {
 }
 
 .hero.is-settle .hero-say {
-  animation: hero-settle-up 0.8s var(--hero-ease) forwards;
+  animation: hero-settle-up 0.62s var(--hero-ease) forwards;
 }
 
 .hero-say .w {
@@ -710,7 +710,7 @@ body.nav-open {
     transform: translateY(0);
   }
   to {
-    transform: translateY(14px);
+    transform: translateY(28px);
   }
 }
 

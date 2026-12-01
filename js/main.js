@@ -101,23 +101,24 @@
     }
 
     var t0 = null;
-    var finished = false;
+    var flashStarted = false;
 
     function loop(ms) {
       if (t0 === null) t0 = ms;
       var P = inOut(clamp((ms - t0 - HOLD) / PULL));
       render(P, ms / 1000);
       syncWords(P);
-      if (P >= 1 && !finished) {
-        finished = true;
+      /* Flash/settle kick in just before the pull fully finishes */
+      if (P >= 0.92 && !flashStarted) {
+        flashStarted = true;
         svg.classList.add('is-flash');
         var hero = document.getElementById('hero');
         if (hero) hero.classList.add('is-settle');
         setTimeout(function () {
           if (key) key.classList.add('lit');
-        }, 600);
-        return;
+        }, 480);
       }
+      if (P >= 1) return;
       requestAnimationFrame(loop);
     }
 

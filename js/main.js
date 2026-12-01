@@ -268,7 +268,7 @@
 
   /* Copy Email */
   var copyBtn = document.getElementById('copy-email');
-  var email = 'yudian_dong15@yahoo.co.nz';
+  var email = 'yudiandong15@gmail.com';
 
   if (copyBtn) {
     copyBtn.addEventListener('click', function () {

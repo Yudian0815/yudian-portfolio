@@ -15,12 +15,12 @@
 
     var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var W = 1000;
-    var MID = 70;
+    var MID = 90;
     var N = 900;
     var TAU = Math.PI * 2;
-    var HOLD = 450;
-    var PULL = 1500;
-    var SPREAD = 0.5;
+    var HOLD = 120;
+    var PULL = 2100;
+    var SPREAD = 1.05;
 
     function clamp(v) {
       return Math.min(1, Math.max(0, v));
@@ -46,15 +46,21 @@
       var d = '';
       for (var i = 0; i < N; i++) {
         var t = i / (N - 1);
-        var env = Math.pow(Math.sin(Math.PI * t), 0.55);
-        var r = env * (35 + 12 * Math.sin(TAU * 1.4 * t + 0.6));
-        var th = TAU * 17 * t;
-        var cx = t * W + r * Math.cos(th) + env * 22 * Math.cos(TAU * 2.6 * t + 1);
+        /* Broader envelope + denser loops so the start reads as a real knot */
+        var env = Math.pow(Math.sin(Math.PI * t), 0.42);
+        var r = env * (52 + 20 * Math.sin(TAU * 1.7 * t + 0.6) + 10 * Math.sin(TAU * 4.1 * t));
+        var th = TAU * 26 * t;
+        var cx =
+          t * W +
+          r * Math.cos(th) +
+          env * 34 * Math.cos(TAU * 3.2 * t + 1) +
+          env * 14 * Math.cos(TAU * 7.5 * t + 0.4);
         var cy =
           MID +
-          r * Math.sin(th) * 0.9 +
-          env * 20 * Math.sin(TAU * 2.6 * t + 0.2) +
-          1.5 * Math.sin(time * 1.6 + t * 9);
+          r * Math.sin(th) * 0.95 +
+          env * 30 * Math.sin(TAU * 3.2 * t + 0.2) +
+          env * 12 * Math.sin(TAU * 7.5 * t + 1.1) +
+          2 * Math.sin(time * 1.6 + t * 9);
         var e = smooth(clamp(P * (1 + SPREAD) - t * SPREAD));
         var k = 1 - e;
         var x = t * W * e + cx * k;
@@ -73,6 +79,18 @@
       glint.setAttribute('d', d);
     }
 
+    /* Same left-to-right pull wave as the thread, so words unlock with the untangle tip */
+    function syncWords(P) {
+      var n = words.length;
+      for (var i = 0; i < n; i++) {
+        var t = n === 1 ? 0 : i / (n - 1);
+        var e = smooth(clamp(P * (1 + SPREAD) - t * SPREAD));
+        if (e > 0.18) {
+          words[i].classList.add('on');
+        }
+      }
+    }
+
     if (reduced) {
       render(1, 0);
       words.forEach(function (w) {
@@ -84,18 +102,12 @@
 
     var t0 = null;
     var finished = false;
-    var revealed = false;
 
     function loop(ms) {
       if (t0 === null) t0 = ms;
       var P = inOut(clamp((ms - t0 - HOLD) / PULL));
       render(P, ms / 1000);
-      if (!revealed && P > 0.1) {
-        revealed = true;
-        words.forEach(function (w) {
-          w.classList.add('on');
-        });
-      }
+      syncWords(P);
       if (P >= 1 && !finished) {
         finished = true;
         svg.classList.add('is-flash');

@@ -1,32 +1,114 @@
 'use strict';
 
 (function () {
-  /* Hero entrance animation */
-  var heroTitle = document.getElementById('hero-heading');
-  var heroSubtext = document.querySelector('.hero__subtext');
-  var heroActions = document.querySelector('.hero__actions');
-  var heroMedia = document.querySelector('.hero__media');
+  /* Homepage hero: tangled thread untangles + tagline reveal */
+  (function initHeroThread() {
+    var svg = document.getElementById('hero-thread');
+    var say = document.getElementById('hero-say');
+    if (!svg || !say) return;
 
-  if (heroTitle) {
-    setTimeout(function () {
-      heroTitle.classList.add('hero__title--visible');
-    }, 0);
-  }
-  if (heroSubtext) {
-    setTimeout(function () {
-      heroSubtext.classList.add('hero__subtext--visible');
-    }, 100);
-  }
-  if (heroActions) {
-    setTimeout(function () {
-      heroActions.classList.add('hero__actions--visible');
-    }, 200);
-  }
-  if (heroMedia) {
-    setTimeout(function () {
-      heroMedia.classList.add('hero__media--visible');
-    }, 150);
-  }
+    var main = svg.querySelector('.hero-thread__main');
+    var glint = svg.querySelector('.hero-thread__glint');
+    var A = svg.querySelector('.hero-thread__a');
+    var B = svg.querySelector('.hero-thread__b');
+    if (!main || !glint || !A || !B) return;
+
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var W = 1000;
+    var MID = 70;
+    var N = 900;
+    var TAU = Math.PI * 2;
+    var HOLD = 450;
+    var PULL = 1500;
+    var SPREAD = 0.5;
+
+    function clamp(v) {
+      return Math.min(1, Math.max(0, v));
+    }
+    function inOut(x) {
+      return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    }
+    function smooth(x) {
+      return x * x * (3 - 2 * x);
+    }
+
+    var parts = say.textContent.trim().split(/\s+/);
+    say.innerHTML = parts
+      .map(function (w, i) {
+        var cls = i === parts.length - 1 ? 'w key' : 'w';
+        return '<span class="' + cls + '" style="--i:' + i + '">' + w + '</span>';
+      })
+      .join(' ');
+    var words = Array.prototype.slice.call(say.children);
+    var key = words[words.length - 1];
+
+    function render(P, time) {
+      var d = '';
+      for (var i = 0; i < N; i++) {
+        var t = i / (N - 1);
+        var env = Math.pow(Math.sin(Math.PI * t), 0.55);
+        var r = env * (35 + 12 * Math.sin(TAU * 1.4 * t + 0.6));
+        var th = TAU * 17 * t;
+        var cx = t * W + r * Math.cos(th) + env * 22 * Math.cos(TAU * 2.6 * t + 1);
+        var cy =
+          MID +
+          r * Math.sin(th) * 0.9 +
+          env * 20 * Math.sin(TAU * 2.6 * t + 0.2) +
+          1.5 * Math.sin(time * 1.6 + t * 9);
+        var e = smooth(clamp(P * (1 + SPREAD) - t * SPREAD));
+        var k = 1 - e;
+        var x = t * W * e + cx * k;
+        var y = MID * e + cy * k;
+        d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
+        if (i === 0) {
+          A.setAttribute('cx', x);
+          A.setAttribute('cy', y);
+        }
+        if (i === N - 1) {
+          B.setAttribute('cx', x);
+          B.setAttribute('cy', y);
+        }
+      }
+      main.setAttribute('d', d);
+      glint.setAttribute('d', d);
+    }
+
+    if (reduced) {
+      render(1, 0);
+      words.forEach(function (w) {
+        w.classList.add('on');
+      });
+      if (key) key.classList.add('lit');
+      return;
+    }
+
+    var t0 = null;
+    var finished = false;
+    var revealed = false;
+
+    function loop(ms) {
+      if (t0 === null) t0 = ms;
+      var P = inOut(clamp((ms - t0 - HOLD) / PULL));
+      render(P, ms / 1000);
+      if (!revealed && P > 0.1) {
+        revealed = true;
+        words.forEach(function (w) {
+          w.classList.add('on');
+        });
+      }
+      if (P >= 1 && !finished) {
+        finished = true;
+        svg.classList.add('is-flash');
+        setTimeout(function () {
+          if (key) key.classList.add('lit');
+        }, 600);
+        return;
+      }
+      requestAnimationFrame(loop);
+    }
+
+    requestAnimationFrame(loop);
+  })();
 
   /* Smooth scroll for anchor links */
   document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
@@ -37,14 +119,6 @@
       if (target) {
         e.preventDefault();
         target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        /* View Work button scale pulse */
-        var el = this;
-        if (el.classList.contains('hero__btn--primary')) {
-          el.classList.add('hero__btn--pulse');
-          setTimeout(function () {
-            el.classList.remove('hero__btn--pulse');
-          }, 100);
-        }
       }
     });
   });

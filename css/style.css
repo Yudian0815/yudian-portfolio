@@ -579,6 +579,10 @@ body.nav-open {
   animation: hero-rise 0.6s var(--hero-ease) both;
 }
 
+.hero.is-settle .hero__title {
+  animation: hero-settle-down 0.8s var(--hero-ease) forwards;
+}
+
 .hero-thread {
   display: block;
   width: min(920px, 100%, 100vh);
@@ -633,6 +637,10 @@ body.nav-open {
   max-width: 760px;
   margin: clamp(12px, 2.4vh, 22px) 0 clamp(22px, 3.8vh, 34px);
   color: var(--color-text);
+}
+
+.hero.is-settle .hero-say {
+  animation: hero-settle-up 0.8s var(--hero-ease) forwards;
 }
 
 .hero-say .w {
@@ -697,10 +705,30 @@ body.nav-open {
   }
 }
 
+@keyframes hero-settle-down {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(14px);
+  }
+}
+
+@keyframes hero-settle-up {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-14px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero__title,
   .hero-thread,
-  .hero-pill {
+  .hero-pill,
+  .hero.is-settle .hero__title,
+  .hero.is-settle .hero-say {
     animation: none;
   }
 

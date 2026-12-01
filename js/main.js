@@ -111,6 +111,8 @@
       if (P >= 1 && !finished) {
         finished = true;
         svg.classList.add('is-flash');
+        var hero = document.getElementById('hero');
+        if (hero) hero.classList.add('is-settle');
         setTimeout(function () {
           if (key) key.classList.add('lit');
         }, 600);

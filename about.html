@@ -38,7 +38,7 @@
         <div class="site-nav__links">
           <a href="index.html" class="site-nav__link">Home</a>
           <a href="index.html#work" class="site-nav__link">Work</a>
-          <a href="about.html" class="site-nav__link">About</a>
+          <a href="about.html" class="site-nav__link" aria-current="page">About</a>
         </div>
 
         <div class="site-nav__actions">
@@ -84,33 +84,44 @@
 
   <main class="case-study">
     <div class="case-study__inner">
-    <!-- Section 1: In short (landing) -->
+    <!-- Section 1: About hero (departure board) -->
     <section
       id="in-short"
-      class="about-landing reveal"
+      class="about-hero"
       aria-labelledby="about-landing-heading"
     >
-      <div class="about-landing__row">
-        <div class="about-landing__copy">
-          <p id="about-landing-heading" class="about-landing__heading">A little bit about me</p>
-          <p class="about-landing__body">
+      <div class="about-hero__grid">
+        <div class="about-hero__left">
+          <h1 class="about-hero__title" id="about-landing-heading" aria-label="A little bit about me">
+            <span class="about-hero__title-line">A little bit</span>
+            <em class="about-hero__title-em">about me</em>
+          </h1>
+          <p class="about-hero__bio">
             Born and raised in New Zealand, I am currently a student-athlete pursuing my BFA in User Experience Design at the Savannah College of Art and Design.
           </p>
+          <dl class="about-board" aria-label="New Zealand to Savannah">
+            <dt>From</dt>
+            <dd data-flap="NEW ZEALAND"></dd>
+            <dt>To</dt>
+            <dd data-flap="SAVANNAH"></dd>
+            <dt>Status</dt>
+            <dd data-flap="OPEN FOR WORK" data-go></dd>
+          </dl>
         </div>
-        <div class="about-landing__media">
-          <picture>
-  <source type="image/avif" srcset="images/opt/inshorteshaylad-480w.avif 480w, images/opt/inshorteshaylad-800w.avif 800w, images/opt/inshorteshaylad-1200w.avif 1200w" sizes="(min-width: 768px) 50vw, 100vw">
-  <source type="image/webp" srcset="images/opt/inshorteshaylad-480w.webp 480w, images/opt/inshorteshaylad-800w.webp 800w, images/opt/inshorteshaylad-1200w.webp 1200w" sizes="(min-width: 768px) 50vw, 100vw">
-  <img src="images/opt/inshorteshaylad-480w.webp" width="800" height="500" alt="Yu Dian at a waterfall" loading="eager" decoding="async">
-</picture>
-          <p class="about-landing__caption">Exploring nature</p>
+        <div class="about-hero__photo">
+          <figure class="about-hero__frame">
+            <picture>
+              <source type="image/avif" srcset="images/opt/inshorteshaylad-480w.avif 480w, images/opt/inshorteshaylad-800w.avif 800w, images/opt/inshorteshaylad-1200w.avif 1200w" sizes="(min-width: 861px) 380px, 100vw">
+              <source type="image/webp" srcset="images/opt/inshorteshaylad-480w.webp 480w, images/opt/inshorteshaylad-800w.webp 800w, images/opt/inshorteshaylad-1200w.webp 1200w" sizes="(min-width: 861px) 380px, 100vw">
+              <img src="images/opt/inshorteshaylad-800w.webp" width="800" height="1000" alt="Yu Dian at a waterfall" loading="eager" decoding="async">
+            </picture>
+          </figure>
+          <div class="about-hero__foot">
+            <span class="about-hero__mcap">Exploring nature</span>
+            <a class="about-hero__pill" href="#why-ux">View more <i aria-hidden="true">↓</i></a>
+          </div>
         </div>
       </div>
-
-      <a href="#why-ux" class="about-view-more" aria-label="View more about me">
-        <span>View more</span>
-        <span class="about-view-more__arrow" aria-hidden="true">↓</span>
-      </a>
     </section>
 
     <!-- Section 2: Why UX? -->
@@ -128,17 +139,19 @@
       "
     >
       <div style="flex: 0 1 40%; min-width: 260px;">
-        <p
+        <h2
           style="
-            font-family: 'Inter', system-ui, sans-serif;
-            font-size: 1.25rem;
+            font-family: 'Fraunces', 'Times New Roman', serif;
+            font-size: clamp(2.15rem, 4.2vw, 3.1rem);
             font-weight: 600;
-            color: var(--color-text);
-            margin: 0 0 var(--space-16);
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+            color: #FFFFFF;
+            margin: 0 0 var(--space-24);
           "
         >
           Why UX?
-        </p>
+        </h2>
         <p
           style="
             font-family: 'Inter', system-ui, sans-serif;
@@ -208,17 +221,19 @@
       "
     >
       <div style="flex: 0 1 40%; min-width: 260px;">
-        <p
+        <h2
           style="
-            font-family: 'Inter', system-ui, sans-serif;
-            font-size: 1.25rem;
+            font-family: 'Fraunces', 'Times New Roman', serif;
+            font-size: clamp(2.15rem, 4.2vw, 3.1rem);
             font-weight: 600;
-            color: var(--color-text);
-            margin: 0 0 var(--space-16);
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+            color: #FFFFFF;
+            margin: 0 0 var(--space-24);
           "
         >
           Life at SCAD
-        </p>
+        </h2>
         <p
           style="
             font-family: 'Inter', system-ui, sans-serif;

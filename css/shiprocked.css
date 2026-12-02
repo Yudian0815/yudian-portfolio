@@ -58,7 +58,7 @@ p.body{color:var(--soft);line-height:1.65}
 .hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
 .hero:after{content:"";position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(to bottom,transparent,var(--bg))}
 .hero .copy{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px 40px}
-.hero .logo{width:min(480px,88vw);height:auto;margin-bottom:24px}
+.hero .logo{width:min(520px,90vw);height:auto;margin:0 auto 24px;display:block}
 .hero .amount{font-family:Inter,sans-serif;font-weight:700;font-size:clamp(64px,8.4vw,120px);line-height:1;letter-spacing:-.045em;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.62)}
 .hero .count{color:inherit;transition:color .35s ease}
 .hero .count.is-max{color:#fff}
@@ -354,16 +354,14 @@ p.body{color:var(--soft);line-height:1.65}
 .reveal.in{opacity:1;transform:none}
 
 /* lightbox */
-.lightbox{position:fixed;inset:0;z-index:200;background:rgba(5,5,5,.985);display:flex;align-items:center;justify-content:center;padding:64px 72px;opacity:0;pointer-events:none;transition:opacity .25s}
+.lightbox{position:fixed;inset:0;z-index:200;background:rgba(5,5,5,.985);display:flex;align-items:center;justify-content:center;padding:52px 24px 28px;opacity:0;pointer-events:none;transition:opacity .25s}
 .lightbox.open{opacity:1;pointer-events:auto}
 .lightbox [hidden]{display:none!important}
-.lightbox figure{max-width:100%;max-height:100%;display:flex;flex-direction:column;align-items:center;gap:14px}
-.lightbox .frame{max-width:100%;max-height:calc(100vh - 150px);overflow:auto;border-radius:10px}
-.lightbox .frame.tall{overflow-y:auto}
-.lightbox img{max-width:min(1400px,100%);max-height:calc(100vh - 150px);width:auto;height:auto;transform:scale(.97);transition:transform .3s var(--ease)}
-.lightbox .frame.tall img{max-height:none;max-width:min(1000px,100%)}
+.lightbox figure{width:100%;max-width:100%;max-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.lightbox .frame{max-width:100%;max-height:calc(100vh - 120px);overflow:hidden;border-radius:10px;display:flex;align-items:center;justify-content:center}
+.lightbox img{max-width:min(96vw,1600px);max-height:calc(100vh - 130px);width:auto;height:auto;object-fit:contain;transform:scale(.97);transition:transform .3s var(--ease)}
 .lightbox.open img{transform:none}
-.lightbox figcaption{font-size:14px;color:var(--muted);text-align:center;max-width:720px}
+.lightbox figcaption{font-size:14px;color:var(--muted);text-align:center;max-width:min(720px,92vw);flex:none}
 .lb-btn[hidden],.lb-count[hidden]{display:none}
 .lb-btn{position:absolute;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid var(--border-mid);display:grid;place-items:center;font-size:18px;transition:background .2s}
 .lb-btn:hover{background:rgba(255,255,255,.18)}
@@ -398,7 +396,7 @@ p.body{color:var(--soft);line-height:1.65}
   .pill-nav{display:none}
   .chapter,.intro{padding:56px 0}
   .hero{min-height:100svh;height:100svh}
-  .hero .logo{width:min(340px,82vw);margin-bottom:18px}
+  .hero .logo{width:min(360px,86vw);margin:0 auto 18px}
   .hero .amount{font-size:60px}
   .stats b{font-size:32px}
   .results b{font-size:30px}

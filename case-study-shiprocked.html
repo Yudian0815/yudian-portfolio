@@ -6,7 +6,7 @@
   <title>The Story of ShipRocked · Yu Dian Dong</title>
   <meta name="description" content="Case study: the crowdfunding website that raised $83,193 in 30 days for The Story of ShipRocked, a SCAD documentary.">
   <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/shiprocked.css">
+  <link rel="stylesheet" href="css/shiprocked.css?v=lb2">
 </head>
 <body class="sr-page">
 <header class="site-header">
@@ -90,7 +90,10 @@
   <section class="hero" aria-label="Result">
     <img class="bg" src="images/SHIPROCKED/hero-bg-clean.jpg" alt="">
     <div class="copy">
-      <img class="logo" src="images/SHIPROCKED/story-of-shiprocked-logo.webp" alt="The Story of ShipRocked">
+      <picture>
+        <source type="image/webp" srcset="images/SHIPROCKED/story-of-shiprocked-logo-hq.webp">
+        <img class="logo" src="images/SHIPROCKED/story-of-shiprocked-logo.png" width="1020" height="397" alt="The Story of ShipRocked" decoding="async" fetchpriority="high">
+      </picture>
       <p class="amount"><span class="count" data-to="83193">$83,193</span></p>
       <p class="sub">raised in 30 days for a student documentary</p>
     </div>
@@ -315,7 +318,7 @@
           <ul><li>Skully rides an animated progress bar</li><li>Deadline banner and Pledge Now on every page</li></ul>
         </article>
         <article class="card decision reveal">
-          <div class="zoom" tabindex="0" role="button" aria-label="Expand image"><img src="images/SHIPROCKED/decision-4-mobile.jpg" alt="Three iPhone mockups of the mobile site" data-caption="Home, Support and campaign progress on mobile."></div>
+          <div class="zoom" tabindex="0" role="button" aria-label="Expand image"><img src="images/SHIPROCKED/decision-4-mobile.jpg" alt="Three iPhone mockups of the mobile site" data-caption="Most fans arrived on a phone: Home, Support, and campaign progress on mobile." data-full="images/SHIPROCKED/mobile-hi-fi.png"></div>
           <span class="tag">04 / Mobile first</span>
           <h3>Most fans arrived on a phone.</h3>
           <ul><li>53% of visitors on mobile</li><li>Stacked cards, muted autoplay with a sound toggle</li></ul>
@@ -382,7 +385,7 @@
       <p class="data-note">Vercel Analytics and Seed &amp; Spark data, Sep to Nov 2026. Account details hidden.</p>
       <blockquote class="quote reveal">
         <p>"Thank you both! Huge part of this. Absolutely killed it."</p>
-        <cite>The Producer, The Story of ShipRocked</cite>
+        <cite>Silas Grasse, Producer · The Story of ShipRocked</cite>
       </blockquote>
     </div>
   </section>
@@ -646,7 +649,7 @@
     curSet=null; lbSingle.hidden=false; lbSet.hidden=true; navVisible(false);
     lbSetImg.removeAttribute('src'); lbSetImg.alt=''; lbSetCap.textContent=''; lbTabs.innerHTML='';
     lbImg.src=im.dataset.full||im.currentSrc||im.src; lbImg.alt=im.alt; lbCap.textContent=im.dataset.caption||im.alt;
-    lbFrame.classList.toggle('tall', im.hasAttribute('data-tall')); lbFrame.scrollTop=0;
+    lbFrame.classList.remove('tall'); lbFrame.scrollTop=0;
   }
   function next(){ if(curSet) showSetFrame(setIdx+1); }
   function prev(){ if(curSet) showSetFrame(setIdx-1); }

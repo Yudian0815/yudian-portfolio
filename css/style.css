@@ -403,16 +403,15 @@ body.portrait-lightbox-open {
   letter-spacing: 0.02em;
 }
 
-/* Center zone - nav links (pill cluster) */
+/* Center zone - nav links */
 .site-nav__links {
   display: none;
   align-items: center;
   justify-content: center;
   gap: 0.2rem;
-  padding: 0.35rem 0.4rem;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 0;
+  border: none;
+  background: transparent;
 }
 
 @media (min-width: 768px) {
@@ -1880,7 +1879,7 @@ body.nest-expand-open {
 
 .case-study__next-link:hover,
 .case-study__next-link:focus-visible {
-  color: #00AA55;
+  color: #007FFF;
 }
 
 /* Thanks for reading */
@@ -2322,7 +2321,7 @@ body.nest-expand-open {
 
 .case-study-deloitte .case-study__next-link:hover,
 .case-study-deloitte .case-study__next-link:focus-visible {
-  color: #00AA55;
+  color: #007FFF;
 }
 
 /* Deloitte: tighten spacing above nav and footer */
@@ -4017,7 +4016,7 @@ body.nest-expand-open {
 
 .case-study-slack .case-study__next-link:hover,
 .case-study-slack .case-study__next-link:focus-visible {
-  color: var(--slack-accent);
+  color: #007FFF;
 }
 
 /* Slack - Designing Changes */

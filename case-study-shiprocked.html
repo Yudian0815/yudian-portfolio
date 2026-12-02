@@ -106,7 +106,7 @@
         <dl class="meta">
           <div><dt>Year</dt><dd>2026</dd></div>
           <div><dt>Duration</dt><dd>5 months</dd></div>
-          <div><dt>Team</dt><dd>2 designers</dd></div>
+          <div><dt>Team</dt><dd class="meta-team">Yu Dian Dong<br><a href="https://www.grantleslie.com/" target="_blank" rel="noopener noreferrer">Grant Leslie</a></dd></div>
         </dl>
       </div>
 
@@ -637,6 +637,7 @@
   }
   function openSet(name,atEnd){
     curSet=name; lbSingle.hidden=true; lbSet.hidden=false; navVisible(true);
+    lbImg.removeAttribute('src'); lbImg.alt=''; lbCap.textContent='';
     document.getElementById('lb-set-tag').textContent=META[name].tag; document.getElementById('lb-set-title').textContent=META[name].title; lbStage.style.background=META[name].bg;
     lbTabs.innerHTML=SETS[name].map(function(f,k){return '<button type="button" role="tab"><span>0'+(k+1)+'</span>'+f.t+'</button>'}).join('');
     [].forEach.call(lbTabs.children,function(b,k){b.addEventListener('click',function(){showSetFrame(k)})});
@@ -648,6 +649,7 @@
     idx=(i+imgs.length)%imgs.length; var im=imgs[idx];
     if(im.dataset.set){openSet(im.dataset.set,atEnd);return;}
     curSet=null; lbSingle.hidden=false; lbSet.hidden=true; navVisible(false);
+    lbSetImg.removeAttribute('src'); lbSetImg.alt=''; lbSetCap.textContent=''; lbTabs.innerHTML='';
     lbImg.src=im.currentSrc||im.src; lbImg.alt=im.alt; lbCap.textContent=im.dataset.caption||im.alt;
     lbFrame.classList.toggle('tall', im.hasAttribute('data-tall')); lbFrame.scrollTop=0;
   }

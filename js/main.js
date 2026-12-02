@@ -745,6 +745,14 @@
       });
     }
 
+    var thanksSection = document.querySelector('.thanks-section');
+
+    function updateTocEndVisibility() {
+      if (!thanksSection) return;
+      var hide = thanksSection.getBoundingClientRect().top < window.innerHeight * 0.72;
+      tocRoot.classList.toggle('is-ended', hide);
+    }
+
     function updateActiveFromScroll() {
       if (!tocSections.length) return;
       var offset = getNavOffset() + 8;
@@ -759,16 +767,19 @@
         }
       }
 
-      /* Near bottom of page: keep last section active */
-      var doc = document.documentElement;
-      if (
-        activeId &&
-        window.innerHeight + window.scrollY >= doc.scrollHeight - 4
-      ) {
-        activeId = tocSections[tocSections.length - 1].id;
+      /*
+       * Short last sections (e.g. FINRA Try It) often never pin under the
+       * nav before thanks/footer. Light the last TOC item once that section
+       * enters the upper reading zone.
+       */
+      var last = tocSections[tocSections.length - 1];
+      var lastTop = last.section.getBoundingClientRect().top;
+      if (lastTop - offset <= window.innerHeight * 0.35) {
+        activeId = last.id;
       }
 
       setActiveToc(activeId);
+      updateTocEndVisibility();
     }
 
     var tocTicking = false;

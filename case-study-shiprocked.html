@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Story of ShipRocked · Yu Dian Dong</title>
+  <meta name="description" content="Case study: the crowdfunding website that raised $83,193 in 30 days for The Story of ShipRocked, a SCAD documentary.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/shiprocked.css">
+</head>
+<body class="sr-page">
+<header class="site-header">
+    <nav class="site-nav" aria-label="Primary navigation">
+      <div class="site-nav__inner">
+        <div class="site-nav__brand">
+          <button
+            type="button"
+            class="site-nav__avatar-btn"
+            data-portrait-src="images/opt/hero-portrait-960w-lightbox.webp"
+            aria-label="View profile photo"
+          >
+            <span class="site-nav__avatar-wrap">
+              <picture>
+  <source type="image/avif" srcset="images/opt/hero-portrait-80w.avif 80w, images/opt/hero-portrait-160w.avif 160w, images/opt/hero-portrait-320w.avif 320w, images/opt/hero-portrait-640w.avif 640w, images/opt/hero-portrait-960w.avif 960w" sizes="40px">
+  <source type="image/webp" srcset="images/opt/hero-portrait-80w.webp 80w, images/opt/hero-portrait-160w.webp 160w, images/opt/hero-portrait-320w.webp 320w, images/opt/hero-portrait-640w.webp 640w, images/opt/hero-portrait-960w.webp 960w" sizes="40px">
+  <img src="images/opt/hero-portrait-80w.webp" class="site-nav__avatar" width="40" height="40" alt="" loading="eager" decoding="async" fetchpriority="high" data-lightbox-src="images/opt/hero-portrait-960w-lightbox.webp">
+</picture>
+              <span class="site-nav__pulse" aria-hidden="true"></span>
+            </span>
+          </button>
+          <a href="index.html" class="site-nav__brand-link">
+            <span class="site-nav__brand-text">
+              <span class="site-nav__brand-name">Yu Dian Dong</span>
+              <span class="site-nav__brand-status">Open for work</span>
+            </span>
+          </a>
+        </div>
+
+        <div class="site-nav__links">
+          <a href="index.html" class="site-nav__link">Home</a>
+          <a href="work.html" class="site-nav__link" aria-current="page">Work</a>
+          <a href="about.html" class="site-nav__link">About</a>
+        </div>
+
+        <div class="site-nav__actions">
+          <a
+            href="https://drive.google.com/file/d/1kiobH4x5Cl2rX7z3iEvS0YN4FEhfI2Ea/view?usp=sharing"
+            class="site-nav__resume"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Resume<span class="site-nav__resume-arrow"> ↗</span></a>
+        </div>
+
+        <button class="site-nav__toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+          <span class="site-nav__toggle-line"></span>
+          <span class="site-nav__toggle-line"></span>
+          <span class="site-nav__toggle-line"></span>
+        </button>
+      </div>
+    </nav>
+
+    <div class="site-nav__overlay" aria-hidden="true">
+      <nav class="site-nav__overlay-menu" aria-label="Mobile navigation">
+        <a href="index.html" class="site-nav__overlay-link" data-nav-link>Home</a>
+        <a href="work.html" class="site-nav__overlay-link" data-nav-link>Work</a>
+        <a href="about.html" class="site-nav__overlay-link" data-nav-link>About</a>
+        <a
+          href="https://drive.google.com/file/d/1kiobH4x5Cl2rX7z3iEvS0YN4FEhfI2Ea/view?usp=sharing"
+          class="site-nav__overlay-link"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-nav-link
+        >Resume</a>
+      </nav>
+    </div>
+  </header>
+
+<div class="sr-case">
+<nav class="case-toc" aria-label="Case study chapters">
+  <a href="#overview">Overview</a>
+  <a href="#live">See it live</a>
+  <a href="#research">Research</a>
+  <a href="#audience">Audience</a>
+  <a href="#structure">Structure</a>
+  <a href="#process">Process</a>
+  <a href="#decisions">Key decisions</a>
+  <a href="#launch">Launch</a>
+  <a href="#outcome">Outcome</a>
+  <a href="#reflection">Reflection</a>
+</nav>
+
+<main>
+  <section class="hero" aria-label="Result">
+    <img class="bg" src="images/SHIPROCKED/hero-bg-clean.jpg" alt="">
+    <div class="copy">
+      <img class="logo" src="images/SHIPROCKED/storyshipcorkced%20logo.webp" alt="The Story of ShipRocked">
+      <p class="amount"><span class="count" data-to="83193">$83,193</span></p>
+      <p class="sub">raised in 30 days for a student documentary</p>
+    </div>
+  </section>
+
+  <section class="intro" id="overview">
+    <div class="container">
+      <div class="title-row reveal">
+        <div>
+          <h1>The Story of ShipRocked</h1>
+          <p class="kind">Crowdfunding Website</p>
+        </div>
+        <dl class="meta">
+          <div><dt>Year</dt><dd>2026</dd></div>
+          <div><dt>Duration</dt><dd>5 months</dd></div>
+          <div><dt>Team</dt><dd>2 designers</dd></div>
+        </dl>
+      </div>
+
+      <div class="two-col reveal">
+        <div>
+          <h2>Overview</h2>
+          <p class="body">ShipRocked is a rock festival on a cruise ship, sixteen years and thousands of fans deep. A group of SCAD film students set out to make a documentary about it, and to finish production they needed to raise money from the people who love it most.</p>
+          <p class="body">The campaign ran for 30 days on Seed &amp; Spark. Our job was the website around it: the place fans landed from social media, learned what the film was, picked a reward and clicked through to pledge.</p>
+        </div>
+        <div>
+          <h2>My Role</h2>
+          <p class="body">My teammate and I were the whole web team, and we did everything together: the donation research, information architecture, wireframes, visual design, the front-end build and every update after launch.</p>
+          <p class="body">We worked directly with the film's producer and director. Pledges happened on Seed &amp; Spark, so the site's job was to send people there ready to give.</p>
+        </div>
+      </div>
+
+      <div class="stats reveal">
+        <div><b>194</b><span>supporters backed the film</span></div>
+        <div><b>&lt; 24 hrs</b><span>to hit the original $35K goal</span></div>
+        <div><b>238%</b><span>of the original goal raised</span></div>
+        <div><b>1,523</b><span>visitors to the campaign site</span></div>
+      </div>
+
+      <figure class="hero-mock reveal">
+        <div class="zoom plain" tabindex="0" role="button" aria-label="Expand image">
+          <img src="images/SHIPROCKED/mockup.webp" alt="The live site on a laptop and two phones: the Support page with six reward tiers, and the homepage on mobile" data-caption="The live site on desktop and mobile: the Support page with six reward tiers, and the homepage on phones.">
+          <span class="hint" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+        </div>
+      </figure>
+
+      <div id="live" class="cta-row reveal">
+        <a class="btn btn-primary" href="https://www.storyofshiprocked.com/" target="_blank" rel="noopener">View live site <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <a class="btn btn-ghost" href="https://seedandspark.com/fund/shiprocked" target="_blank" rel="noopener">View Seed &amp; Spark campaign <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="research">
+    <div class="container">
+      <span class="label reveal">Research</span>
+      <h2 class="title reveal">Before any screens, we studied why people give.</h2>
+      <div class="split reveal">
+        <div class="text">
+          <p class="body">The producer came to us with a hunch: the word "donate" was making people feel like they were being asked for charity. That became a research brief. We looked at what converts on donation and crowdfunding pages across five areas: language, tier design, urgency, mobile and platform trust.</p>
+          <p class="body">Each finding became a rule we could design against. "Donate" became "Support" and "Pledge" everywhere. Rewards had to be tangible and easy to compare. The deadline and progress had to be visible on every page. And because Seed &amp; Spark is less familiar than Kickstarter, every pledge button pointed to one clear link.</p>
+        </div>
+        <div class="zoom plain doc" tabindex="0" role="button" aria-label="Expand image">
+          <img src="images/SHIPROCKED/research-doc.webp" alt="Our donation page research brief covering language, page order, tiers, urgency and social proof" data-caption="Our donation research brief: language, page order, tiers, urgency and social proof.">
+          <span class="hint" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+        </div>
+      </div>
+      <div class="strip strip-5 reveal">
+        <div><span class="tag">Language</span><p>"Donate" became Support and Pledge</p></div>
+        <div><span class="tag">Tiers</span><p>Merch cards from $25 to $6,000</p></div>
+        <div><span class="tag">Urgency</span><p>Deadline banner and live progress</p></div>
+        <div><span class="tag">Mobile</span><p>Pledge button always in the header</p></div>
+        <div><span class="tag">Trust</span><p>One link, "Powered by Seed &amp; Spark"</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="audience">
+    <div class="container">
+      <span class="label reveal">Audience</span>
+      <h2 class="title reveal">The people most likely to pledge already knew the festival.</h2>
+      <div class="lead reveal">
+        <p class="body">We designed for two groups. The first was ShipRockers: fans who have sailed before, know the bands and the crew, and would see the campaign on Facebook or Instagram, on their phone. The second was everyone around the filmmakers, friends, family and film people who had never heard of the festival and needed the story fast.</p>
+        <p class="body">Fans needed a reason to pledge and a reward worth having. Newcomers needed context first and a low-cost way in. Traffic later backed this up: 84% of visitors were in the US, 53% were on mobile, and Facebook was the top referrer by a wide margin.</p>
+      </div>
+      <div class="personas reveal">
+        <div class="card persona">
+          <div class="photo zoomable"><img src="images/SHIPROCKED/persona-shiprocker.webp" alt="ShipRocked fans in costume" data-caption="Primary audience: The ShipRocker."></div>
+          <div><span class="tag">Primary</span><h3>The ShipRocker</h3><p>Has sailed before and knows the crew. Finds the campaign on Facebook, on a phone.</p><p class="want">Wants exclusive merch and their community honored</p></div>
+        </div>
+        <div class="card persona">
+          <div class="photo zoomable"><img src="images/SHIPROCKED/persona-supporter.webp" alt="The student film crew filming on the cruise" data-caption="Secondary audience: The Curious Supporter."></div>
+          <div><span class="tag">Secondary</span><h3>The Curious Supporter</h3><p>Friends, family and film fans. Has never heard of the festival.</p><p class="want">Wants the story fast and a $25 way in</p></div>
+        </div>
+      </div>
+      <div class="strip journey reveal">
+        <div><span class="tag">Step 1</span><b>Discover</b><small>Sees a social post</small></div>
+        <div><span class="tag">Step 2</span><b>Land</b><small>Opens it on a phone</small></div>
+        <div><span class="tag">Step 3</span><b>Believe</b><small>Meets the crew and cast</small></div>
+        <div><span class="tag">Step 4</span><b>Choose</b><small>Compares reward tiers</small></div>
+        <div><span class="tag">Step 5</span><b>Pledge</b><small>Clicks through to Seed &amp; Spark</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="structure">
+    <div class="container">
+      <span class="label reveal">Structure</span>
+      <h2 class="title reveal">Every page had one job: get people to Support.</h2>
+      <div class="lead reveal">
+        <p class="body">The site has four pages and one destination. Home tells the story and plays the trailer. About introduces the crew and the characters. Contact handles press. All of them point to Support, where the reward tiers live.</p>
+        <p class="body">A Pledge Now button sits in the header on every page, so nobody is ever more than one tap from Seed &amp; Spark.</p>
+      </div>
+      <div class="structure reveal">
+        <div class="card">
+          <span class="tag">Sitemap</span>
+          <div class="chips"><span>Home</span><span>About</span><span class="on">Support</span><span>Contact</span></div>
+          <p class="note">On every page: Pledge Now, deadline banner, socials</p>
+        </div>
+        <div class="card">
+          <span class="tag">Core flow</span>
+          <div class="chips flow"><span>Social post</span><i>→</i><span>Home</span><i>→</i><span>Support</span><i>→</i><span>Flip a tier</span><i>→</i><span class="on">Pledge</span></div>
+          <p class="note">Any page to Seed &amp; Spark in one tap</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="process">
+    <div class="container">
+      <span class="label reveal">Process</span>
+      <h2 class="title reveal">We agreed on structure in grayscale before touching the brand.</h2>
+      <div class="cols reveal">
+        <p class="body">We started with modular lo-fi wireframes so sections could be swapped as the film team's assets came in. Once the producer and director signed off on hierarchy, we moved to hi-fi with the ShipRocked brand, the Skully mascot and the team's samurai illustration style.</p>
+        <p class="body">We met with the film team every week and tracked every request in a shared doc and in Figma comments. Then we built the site ourselves in Cursor and deployed on Vercel, so changes shipped exactly as designed, usually the same day.</p>
+      </div>
+      <div class="process reveal">
+        <div>
+          <div class="zoom" tabindex="0" role="button" aria-label="Expand image"><img src="images/SHIPROCKED/step-1.jpg" alt="Lo-fi wireframes" data-caption="Step 1 · Lo-fi wireframes." data-set="lofi"></div>
+          <span class="tag">Step 1</span><h3>Lo-fi wireframes</h3>
+        </div>
+        <div>
+          <div class="zoom" tabindex="0" role="button" aria-label="Expand image"><img src="images/SHIPROCKED/step-2.jpg" alt="Hi-fi designs in Figma" data-caption="Step 2 · Hi-fi in Figma." data-set="hifi"></div>
+          <span class="tag">Step 2</span><h3>Hi-fi in Figma</h3>
+        </div>
+        <div>
+          <div class="zoom" tabindex="0" role="button" aria-label="Expand image"><img src="images/SHIPROCKED/step-3.jpg" alt="Early Donate page design with seven tiers" data-caption="Step 3 · The early Donate page with seven tiers, before stakeholder rounds turned it into Support with six."></div>
+          <span class="tag">Step 3</span><h3>Stakeholder rounds</h3>
+        </div>
+        <div>
+          <div class="zoom" tabindex="0" role="button" aria-label="Expand image"><img src="images/SHIPROCKED/step-4.jpg" alt="Vercel deployment history" data-caption="Step 4 · Part of the Vercel deployment history: same-day updates during the campaign."></div>
+          <span class="tag">Step 4</span><h3>Built in code</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="decisions">
+    <div class="container">
+      <span class="label reveal">What we designed</span>
+      <h2 class="title reveal">Four decisions that moved the number.</h2>
+      <div class="decisions">
+        <article class="card decision reveal">
+          <div class="zoom" tabindex="0" role="button" aria-label="Expand image">
+            <img src="images/SHIPROCKED/decision-1-two-phase.png" alt="Phase 1 teaser Support page next to Phase 2 fundraising Support page" data-caption="Phase 1, the teaser in September, next to Phase 2, the fundraising page from October 14.">
+          </div>
+          <span class="tag">01 / Two-phase launch</span>
+          <h3>Build hype first, open the doors second.</h3>
+          <ul><li>Teaser: locked tiers, blurred merch, "Free Entry Until Oct 14"</li><li>Fundraising build staged, switched live at noon</li></ul>
+        </article>
+        <article class="card decision reveal">
+          <div class="sr-flip" aria-label="Ronin tier card, front and back">
+            <figure class="sr-flip__side">
+              <img src="images/SHIPROCKED/decision-2-ronin-front.png" alt="Ronin tier card front with skeletal samurai illustration" loading="lazy" decoding="async">
+              <figcaption>Front</figcaption>
+            </figure>
+            <span class="sr-flip__arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+            </span>
+            <figure class="sr-flip__side">
+              <div class="sr-flip__back">
+                <p class="sr-flip__tier">Tier 4 · $500</p>
+                <p class="sr-flip__name">Ronin</p>
+                <ul class="sr-flip__rewards">
+                  <li>SOS Mug</li>
+                  <li>SOS Canvas Tote</li>
+                  <li>Inner Circle Hat</li>
+                  <li>SOS Hoodie</li>
+                  <li>10 Years Setlist (first 65)</li>
+                  <li>Previous tier rewards</li>
+                </ul>
+                <span class="sr-flip__back-label">Back</span>
+              </div>
+              <figcaption>Back</figcaption>
+            </figure>
+          </div>
+          <span class="tag">02 / Tier flip cards</span>
+          <h3>Lead with the merch, not the price.</h3>
+          <ul><li>6 tiers, from $25 to $6,000</li><li>Tap to flip and see every reward</li></ul>
+        </article>
+        <article class="card decision reveal">
+          <div class="sr-urgency" data-urgency data-raised="27500" data-goal="75000" aria-label="Live campaign progress demo from the ShipRocked site">
+            <div class="sr-urgency__banner" aria-hidden="true">
+              <div class="sr-urgency__marquee">
+                <span>Crowdfunding is Live Now! Ends Nov. 14th<span class="sr-urgency__sep">◆</span></span>
+                <span>Crowdfunding is Live Now! Ends Nov. 14th<span class="sr-urgency__sep">◆</span></span>
+                <span>Crowdfunding is Live Now! Ends Nov. 14th<span class="sr-urgency__sep">◆</span></span>
+                <span>Crowdfunding is Live Now! Ends Nov. 14th<span class="sr-urgency__sep">◆</span></span>
+              </div>
+            </div>
+            <div class="sr-urgency__body">
+              <p class="sr-urgency__title">Help us finish the voyage.</p>
+              <div class="sr-urgency__meter">
+                <div class="sr-urgency__rider" data-urgency-rider>
+                  <img src="images/SHIPROCKED/skully-riding-cruise.png" alt="" width="2388" height="1668" decoding="async">
+                </div>
+                <div class="sr-urgency__bar">
+                  <div class="sr-urgency__fill" data-urgency-fill>
+                    <span class="sr-urgency__wave"></span>
+                    <svg class="sr-urgency__wave-motion" viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true">
+                      <path d="M0 6 C 16 1 34 1 50 6 S 84 11 100 6 S 134 1 150 6 S 184 11 200 6 S 234 1 250 6 S 284 11 300 6 S 334 1 350 6 S 384 11 400 6" fill="none" stroke="rgba(255,255,255,0.62)" stroke-width="1.35"></path>
+                      <path d="M0 13 C 16 9 34 9 50 13 S 84 17 100 13 S 134 9 150 13 S 184 17 200 13 S 234 9 250 13 S 284 17 300 13 S 334 9 350 13 S 384 17 400 13" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.1"></path>
+                    </svg>
+                  </div>
+                  <div class="sr-urgency__goal" data-urgency-goal aria-hidden="true"></div>
+                </div>
+              </div>
+              <div class="sr-urgency__stats">
+                <span>$27,500 raised</span>
+                <span>Goal: $75,000</span>
+              </div>
+              <a class="sr-urgency__cta" href="https://www.storyofshiprocked.com/" target="_blank" rel="noopener">Support the film</a>
+            </div>
+          </div>
+          <span class="tag">03 / Urgency cues</span>
+          <h3>Show the campaign is alive.</h3>
+          <ul><li>Skully rides an animated progress bar</li><li>Deadline banner and Pledge Now on every page</li></ul>
+        </article>
+        <article class="card decision reveal">
+          <div class="zoom" tabindex="0" role="button" aria-label="Expand image"><img src="images/SHIPROCKED/decision-4-mobile.jpg" alt="Three iPhone mockups of the mobile site" data-caption="Home, Support and campaign progress on mobile."></div>
+          <span class="tag">04 / Mobile first</span>
+          <h3>Most fans arrived on a phone.</h3>
+          <ul><li>53% of visitors on mobile</li><li>Stacked cards, muted autoplay with a sound toggle</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="launch">
+    <div class="container">
+      <span class="label reveal">Launch</span>
+      <h2 class="title reveal">Launch day was the start of the work, not the end.</h2>
+      <div class="cols reveal">
+        <p class="body">The site went public on September 29 and pulled 210 visitors that day. Fundraising opened at noon on October 14, and the original $35K goal was met in under 24 hours.</p>
+        <p class="body">The film team raised the goal to $75K, and we kept the site in step: new tiers, new prices, new banners, and a progress bar updated as the total climbed. Over the campaign we shipped more than 70 production deploys.</p>
+      </div>
+      <div class="zoom plain chart-img reveal" tabindex="0" role="button" aria-label="Expand image" style="margin-top:32px">
+        <img src="images/SHIPROCKED/traffic-chart.jpg" alt="Line chart of daily site visitors from Sep 20 to Nov 20, 2026. Peaks of 210 on Sep 29 when the site went public, 120 on Oct 14 when fundraising opened, and 83 on Nov 8 when the campaign passed $80K." data-caption="Daily site visitors, Sep 20 to Nov 20, 2026, redrawn from Vercel Analytics.">
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="outcome">
+    <div class="container">
+      <span class="label reveal">Outcome</span>
+      <h2 class="title reveal">The goal was met in a day, so they raised it. Then they beat that too.</h2>
+      <div class="cols reveal">
+        <p class="body">The campaign closed on November 13 at $83,193 from 194 supporters. That is 238% of the original goal and 111% of the raised one, with an average pledge of about $429.</p>
+        <p class="body">On the site, 656 people reached the Support page, 43% of all visitors. Analytics can't tie a visit to a pledge on Seed &amp; Spark, but the site was where every campaign post pointed, and traffic peaked at every big campaign moment.</p>
+      </div>
+      <div class="results reveal">
+        <div><b>$83,193</b><span>raised</span></div>
+        <div><b>194</b><span>supporters</span></div>
+        <div><b>$429</b><span>average pledge</span></div>
+        <div><b>43%</b><span>reached Support</span></div>
+        <div><b>70+</b><span>production deploys</span></div>
+      </div>
+      <div class="breakdowns reveal">
+        <div class="card"><span class="tag">Top pages</span>
+          <div class="bars">
+            <div class="bar-row"><div class="top"><span>Home</span><span>985</span></div><div class="track"><div class="fill" data-w="100"></div></div></div>
+            <div class="bar-row"><div class="top"><span>Support</span><span>656</span></div><div class="track"><div class="fill hi" data-w="66.6"></div></div></div>
+            <div class="bar-row"><div class="top"><span>Contact</span><span>286</span></div><div class="track"><div class="fill" data-w="29"></div></div></div>
+            <div class="bar-row"><div class="top"><span>About</span><span>214</span></div><div class="track"><div class="fill" data-w="21.7"></div></div></div>
+          </div>
+        </div>
+        <div class="card"><span class="tag">Top referrers</span>
+          <div class="bars">
+            <div class="bar-row"><div class="top"><span>Facebook</span><span>327</span></div><div class="track"><div class="fill hi" data-w="100"></div></div></div>
+            <div class="bar-row"><div class="top"><span>Instagram</span><span>55</span></div><div class="track"><div class="fill" data-w="16.8"></div></div></div>
+            <div class="bar-row"><div class="top"><span>Google</span><span>22</span></div><div class="track"><div class="fill" data-w="6.7"></div></div></div>
+            <div class="bar-row"><div class="top"><span>Gmail</span><span>19</span></div><div class="track"><div class="fill" data-w="5.8"></div></div></div>
+          </div>
+        </div>
+        <div class="card devices"><span class="tag">Devices</span>
+          <div class="big"><b>53%</b><span>on mobile</span></div>
+          <div class="stack" aria-hidden="true"><span style="flex:53;background:var(--red)"></span><span style="flex:46;background:#3A3A3A"></span><span style="flex:1.5;background:#777"></span></div>
+          <div class="legend"><span><i style="background:var(--red)"></i>Mobile 53%</span><span><i style="background:#3A3A3A"></i>Desktop 46%</span><span><i style="background:#777"></i>Tablet 1%</span></div>
+        </div>
+      </div>
+      <div class="zoom plain proof-img reveal" tabindex="0" role="button" aria-label="Expand image" style="margin-top:16px">
+        <img src="images/SHIPROCKED/proof.webp" alt="Vercel Analytics showing 1,523 visitors and 3,061 page views, next to the Seed &amp; Spark Green Light result of $83,193 from 194 supporters" data-caption="Vercel Analytics for the campaign site, and the Seed &amp; Spark result. Account details hidden.">
+      </div>
+      <p class="data-note">Vercel Analytics and Seed &amp; Spark data, Sep to Nov 2026. Account details hidden.</p>
+      <blockquote class="quote reveal">
+        <p>"Thank you both! Huge part of this. Absolutely killed it."</p>
+        <cite>The Producer, The Story of ShipRocked</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="chapter" id="reflection">
+    <div class="container">
+      <span class="label reveal">Reflection</span>
+      <h2 class="title reveal">Visits aren't conversions, and that's the first thing I'd fix.</h2>
+      <div class="lead reveal"><p class="body">The site did its job, but our analytics stopped at the edge of Seed &amp; Spark. Next time I'd add click tracking to every pledge button, so we could see which pages and tiers actually drive pledges, not just traffic.</p></div>
+      <ol class="next-steps reveal">
+        <li><span class="n">01</span><div><h3>Automate the live data</h3><p>A lightweight sync would keep the progress bar current without a manual deploy.</p></div></li>
+        <li><span class="n">02</span><div><h3>Test with real fans earlier</h3><p>A few quick sessions with ShipRocked sailors would have validated the tier cards before launch.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="partners" aria-label="Partners">
+    <div class="container">
+      <span class="label">In partnership with</span>
+      <img class="logo-koenig" src="images/SHIPROCKED/KE_LOGO-WHITE.webp" alt="Koenig Entertainment Co.">
+      <img class="logo-ask4" src="images/SHIPROCKED/ask4-entertainment.webp" alt="Ask4 Entertainment">
+    </div>
+  </section>
+
+  <section class="thanks-section">
+    <div class="thanks-inner reveal">
+      <h2 class="thanks-heading">Thanks for reading.</h2>
+      <p class="thanks-body">If you have any questions about this project or want to connect, feel free to reach out.</p>
+    </div>
+  </section>
+
+  <nav class="case-study__next" aria-label="Case study navigation">
+    <a href="work.html" class="case-study__next-link">← Back to Work</a>
+  </nav>
+</main>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" aria-hidden="true">
+  <span class="lb-count" id="lb-count"></span>
+  <figure id="lb-single"><div class="frame" id="lb-frame"><img id="lb-img" alt=""></div><figcaption id="lb-cap"></figcaption></figure>
+  <div class="lb-set" id="lb-set" hidden>
+    <div class="lb-set-head">
+      <div><span class="tag" id="lb-set-tag">Step 1</span><h3 id="lb-set-title">Lo-fi wireframes</h3></div>
+      <div class="lb-tabs" id="lb-tabs" role="tablist" aria-label="Wireframe pages"></div>
+    </div>
+    <div class="lb-stage" id="lb-stage" tabindex="0"><img id="lb-set-img" alt=""></div>
+    <div class="lb-set-foot"><p id="lb-set-cap"></p><span class="lb-hint">Scroll to see the full page · ← → to switch pages</span></div>
+  </div>
+  <button class="lb-btn lb-close" id="lb-close" aria-label="Close">✕</button>
+  <button class="lb-btn lb-prev" id="lb-prev" aria-label="Previous image">←</button>
+  <button class="lb-btn lb-next" id="lb-next" aria-label="Next image">→</button>
+</div>
+</div>
+
+<footer class="contact-footer">
+    <div class="contact-footer__inner">
+      <div class="contact-footer__left">
+        <a href="index.html" class="contact-footer__monogram">YD</a>
+        <p class="contact-footer__tagline">
+          More projects and experiences are always on the way. Let's keep in touch!
+        </p>
+        <p class="contact-footer__copyright">© 2026 Yu Dian Dong</p>
+      </div>
+
+      <div class="contact-footer__right">
+        <div class="contact-footer__col">
+          <h3>Connect</h3>
+          <ul class="contact-footer__links">
+            <li>
+              <button type="button" id="copy-email" class="contact-footer__copy-btn">Copy Email</button>
+            </li>
+            <li>
+              <a href="https://www.linkedin.com/in/yu-dian-dong/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </li>
+          </ul>
+        </div>
+        <div class="contact-footer__col">
+          <h3>About</h3>
+          <ul class="contact-footer__links">
+            <li><a href="about.html">About Me</a></li>
+            <li>
+              <a href="https://drive.google.com/file/d/1kiobH4x5Cl2rX7z3iEvS0YN4FEhfI2Ea/view?usp=sharing" target="_blank" rel="noopener noreferrer">Resume</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+<script>
+
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* reveal on scroll */
+  var io = new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+
+  /* bars grow when visible */
+  var bo = new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.querySelectorAll('.fill').forEach(function(f){f.style.width=f.dataset.w+'%'});bo.unobserve(e.target);}})},{threshold:.3});
+  document.querySelectorAll('.breakdowns').forEach(function(el){bo.observe(el)});
+
+  /* hero count up */
+  var c = document.querySelector('.count');
+  if(c){
+    var to=+c.dataset.to;
+    function lockMax(){
+      c.textContent='$'+to.toLocaleString('en-US');
+      c.classList.add('is-max');
+    }
+    if(reduce){
+      lockMax();
+    }else{
+      var t0=null, dur=1600;
+      c.textContent='$0';
+      requestAnimationFrame(function step(ts){
+        if(!t0) t0=ts; var p=Math.min(1,(ts-t0)/dur); var e=1-Math.pow(1-p,4);
+        if(p<1){
+          c.textContent='$'+Math.round(to*e).toLocaleString('en-US');
+          requestAnimationFrame(step);
+        }else{
+          lockMax();
+        }
+      });
+    }
+  }
+
+  /* Skully progress demo: ride to target, then replay every 4s while in view */
+  document.querySelectorAll('[data-urgency]').forEach(function(root){
+    var raised=+root.dataset.raised||0;
+    var goal=+root.dataset.goal||1;
+    var displayMax=Math.max(goal, raised, 1);
+    var goalPct=(goal/displayMax)*100;
+    var fillPct=raised>0?(raised/displayMax)*100:0;
+    var skullyPct=raised>0?Math.min(fillPct, goalPct):0;
+    var rider=root.querySelector('[data-urgency-rider]');
+    var fill=root.querySelector('[data-urgency-fill]');
+    var marker=root.querySelector('[data-urgency-goal]');
+    var timer=null;
+    if(marker) marker.style.left=goalPct+'%';
+    function setPos(pct, width){
+      if(fill) fill.style.width=width;
+      if(rider) rider.style.left=pct;
+    }
+    function resetInstant(){
+      root.classList.remove('is-animating');
+      if(fill) fill.style.transition='none';
+      if(rider) rider.style.transition='none';
+      setPos('0%','0%');
+      void root.offsetWidth;
+      if(fill) fill.style.transition='';
+      if(rider) rider.style.transition='';
+    }
+    function play(){
+      root.classList.add('is-on','is-animating');
+      setPos(skullyPct+'%', fillPct+'%');
+    }
+    function loop(){
+      resetInstant();
+      requestAnimationFrame(function(){ requestAnimationFrame(play); });
+    }
+    function startLoop(){
+      if(timer) return;
+      loop();
+      timer=setInterval(loop, 4000);
+    }
+    function stopLoop(){
+      if(!timer) return;
+      clearInterval(timer);
+      timer=null;
+    }
+    if(reduce){
+      root.classList.add('is-on');
+      setPos(skullyPct+'%', fillPct+'%');
+      return;
+    }
+    setPos('0%','0%');
+    var obs=new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting) startLoop();
+        else stopLoop();
+      });
+    },{threshold:0.35});
+    obs.observe(root);
+  });
+
+  /* side chapter nav */
+  var toc=document.querySelector('.case-toc'), links=[].slice.call(toc.querySelectorAll('a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function onScroll(){
+    var y=window.scrollY, h=window.innerHeight;
+    var tocEnd=document.querySelector('.thanks-section')||document.querySelector('.partners');
+    toc.classList.toggle('show', y > document.getElementById('overview').offsetTop - h*0.5 && tocEnd && y < tocEnd.offsetTop - h*0.72);
+    var cur=0; secs.forEach(function(s,i){ if(s && s.getBoundingClientRect().top < h*0.35) cur=i; });
+    links.forEach(function(a,i){a.classList.toggle('active',i===cur)});
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  /* chart */
+  var v=[0,0,2,25,47,47,18,20,140,210,65,33,32,37,20,26,10,18,63,47,18,7,17,8,120,42,14,18,12,15,13,20,18,31,9,20,8,5,3,13,7,5,2,5,8,10,8,13,30,83,33,18,20,4,7,6,4,4,4,3,5,4];
+  var start=new Date(2026,8,20), W=950, H=300, PL=36, PR=10, PT=44, PB=28, PW=W-PL-PR, PH=H-PT-PB, YM=220;
+  var X=function(i){return PL+i*PW/(v.length-1)}, Y=function(n){return PT+PH-(n/YM)*PH};
+  var line=v.map(function(n,i){return (i?'L':'M')+X(i).toFixed(1)+' '+Y(n).toFixed(1)}).join(' ');
+  var area=line+' L'+X(v.length-1).toFixed(1)+' '+Y(0)+' L'+X(0)+' '+Y(0)+' Z';
+  var fmt=function(i){var d=new Date(start);d.setDate(d.getDate()+i);return d.toLocaleDateString('en-US',{month:'short',day:'numeric'})};
+  var s='<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D21F1F" stop-opacity=".35"/><stop offset="1" stop-color="#D21F1F" stop-opacity="0"/></linearGradient></defs>';
+  [0,100,200].forEach(function(g){s+='<line x1="'+PL+'" x2="'+(W-PR)+'" y1="'+Y(g)+'" y2="'+Y(g)+'" stroke="#fff" stroke-opacity=".08"/><text x="0" y="'+(Y(g)+4)+'" fill="#fff" fill-opacity=".4" font-size="11">'+g+'</text>'});
+  [[0,'Sep 20'],[11,'Oct 1'],[25,'Oct 15'],[42,'Nov 1'],[56,'Nov 15']].forEach(function(t){s+='<text x="'+X(t[0])+'" y="'+(H-6)+'" fill="#fff" fill-opacity=".4" font-size="11" text-anchor="middle">'+t[1]+'</text>'});
+  s+='<path d="'+area+'" fill="url(#g)"/><path id="ln" d="'+line+'" fill="none" stroke="#D21F1F" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+  [[9,'Sep 29','Site goes public'],[24,'Oct 14','Fundraising opens'],[49,'Nov 8','Passes $80K']].forEach(function(m){var x=X(m[0]),y=Y(v[m[0]]);s+='<circle cx="'+x+'" cy="'+y+'" r="4.5" fill="#fff" stroke="#D21F1F" stroke-width="2"/><text x="'+(x+10)+'" y="'+(y-14)+'" fill="#fff" font-size="12" font-weight="600">'+m[1]+'</text><text x="'+(x+10)+'" y="'+(y)+'" fill="#fff" fill-opacity=".55" font-size="11">'+m[2]+' · '+v[m[0]]+'</text>'});
+  s+='<line id="cx" x1="0" x2="0" y1="'+PT+'" y2="'+(PT+PH)+'" stroke="#fff" stroke-opacity=".25" stroke-dasharray="3 3" opacity="0"/><circle id="cd" r="5" fill="#D21F1F" stroke="#0D0D0D" stroke-width="2" opacity="0"/><rect x="'+PL+'" y="0" width="'+PW+'" height="'+H+'" fill="transparent" id="hit"/></svg>';
+  var chart=document.getElementById('chart'), tip=document.getElementById('tip');
+  if(chart){
+  chart.insertAdjacentHTML('afterbegin',s);
+  var svg=chart.querySelector('svg'), cx=svg.querySelector('#cx'), cd=svg.querySelector('#cd'), hit=svg.querySelector('#hit');
+  function move(ev){
+    var r=svg.getBoundingClientRect(), px=((ev.touches?ev.touches[0].clientX:ev.clientX)-r.left)*W/r.width;
+    var i=Math.max(0,Math.min(v.length-1,Math.round((px-PL)/(PW/(v.length-1))))), x=X(i), y=Y(v[i]);
+    cx.setAttribute('x1',x);cx.setAttribute('x2',x);cx.setAttribute('opacity',1);cd.setAttribute('cx',x);cd.setAttribute('cy',y);cd.setAttribute('opacity',1);
+    tip.innerHTML='<b>'+v[i]+' visitors</b><span>'+fmt(i)+'</span>';tip.style.left=(x*r.width/W)+'px';tip.style.top=(y*r.height/H)+'px';tip.style.opacity=1;
+  }
+  function leave(){cx.setAttribute('opacity',0);cd.setAttribute('opacity',0);tip.style.opacity=0}
+  hit.addEventListener('mousemove',move);hit.addEventListener('touchmove',move,{passive:true});hit.addEventListener('mouseleave',leave);hit.addEventListener('touchend',leave);
+  if(!reduce){var ln=svg.querySelector('#ln'),L=ln.getTotalLength();ln.style.strokeDasharray=L;ln.style.strokeDashoffset=L;
+    new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){ln.style.transition='stroke-dashoffset 1.8s cubic-bezier(.2,.7,.2,1)';ln.style.strokeDashoffset=0;o.disconnect();}})},{threshold:.4}).observe(chart);}
+  }
+
+  /* lightbox: every content image is expandable */
+  var imgs=[].slice.call(document.querySelectorAll('main .zoom img, main .zoomable img, main .live-card .thumb img'));
+  imgs=imgs.filter(function(im){return !im.closest('.live-card')});
+  var META={lofi:{tag:'Step 1',title:'Lo-fi wireframes',kind:'Lo-fi wireframe',bg:'#f4f4f4'},hifi:{tag:'Step 2',title:'Hi-fi in Figma',kind:'Hi-fi design',bg:'#0D0D0D'}};
+  var SETS={lofi:[
+    {t:'Home A',src:'images/SHIPROCKED/lofi/home-v1.jpg',cap:'Homepage, option A: a full-bleed hero with the film title, Watch trailer and Donate, then the synopsis, three key selling points and a live progress bar.'},
+    {t:'Home B',src:'images/SHIPROCKED/lofi/home-v2.jpg',cap:'Homepage, option B: a shorter, left-aligned hero that gets visitors to the story and the progress bar faster.'},
+    {t:'About',src:'images/SHIPROCKED/lofi/about.jpg',cap:'About: what the film is, the production timeline, meet the crew, meet the characters and a budget breakdown to build donor trust.'},
+    {t:'Donate',src:'images/SHIPROCKED/lofi/donate.jpg',cap:'Donate: progress and deadline up top, seven tiers with a Most popular tag, the cabin as a standalone top reward, and a Seed & Spark trust section.'},
+    {t:'Contact',src:'images/SHIPROCKED/lofi/contact.jpg',cap:'Contact: who to reach for what, a short message form, socials and the mailing list.'}
+  ],hifi:[
+    {t:'Home',src:'images/SHIPROCKED/hifi/home.jpg',cap:'Home: the samurai hero with Watch trailer and Donate, a floating-world intro, Welcome to the family cards and the campaign progress bar.'},
+    {t:'About',src:'images/SHIPROCKED/hifi/about.jpg',cap:'About: 30 terabytes and counting, the production timeline from dock to deadline, the crew, the characters and where the money goes.'},
+    {t:'Donate',src:'images/SHIPROCKED/hifi/donate.jpg',cap:'Donate: Fund the final voyage, seven tiers with Most claimed and Coming soon states, the $6,000 cabin as the top reward, and Seed & Spark trust.'},
+    {t:'Contact',src:'images/SHIPROCKED/hifi/contact.jpg',cap:'Contact: marketing and general inquiry cards, a Drop us a line form and links to follow the voyage.'}
+  ]};
+  var lbSingle=document.getElementById('lb-single'), lbSet=document.getElementById('lb-set'), lbTabs=document.getElementById('lb-tabs'), lbStage=document.getElementById('lb-stage'), lbSetImg=document.getElementById('lb-set-img'), lbSetCap=document.getElementById('lb-set-cap'), curSet=null, setIdx=0;
+  function showSetFrame(j){
+    var s=SETS[curSet]; setIdx=(j+s.length)%s.length; var f=s[setIdx];
+    lbSetImg.classList.add('fade');
+    var pre=new Image(); pre.onload=function(){lbSetImg.src=f.src;lbSetImg.alt=META[curSet].kind+': '+f.t;lbStage.scrollTop=0;requestAnimationFrame(function(){lbSetImg.classList.remove('fade')});}; pre.src=f.src;
+    lbSetCap.textContent=f.cap;
+    [].forEach.call(lbTabs.children,function(b,k){b.setAttribute('aria-selected',k===setIdx?'true':'false');b.tabIndex=k===setIdx?0:-1});
+    lbCount.textContent='Page '+(setIdx+1)+' of '+s.length;
+  }
+  function openSet(name,atEnd){
+    curSet=name; lbSingle.hidden=true; lbSet.hidden=false; navVisible(true);
+    document.getElementById('lb-set-tag').textContent=META[name].tag; document.getElementById('lb-set-title').textContent=META[name].title; lbStage.style.background=META[name].bg;
+    lbTabs.innerHTML=SETS[name].map(function(f,k){return '<button type="button" role="tab"><span>0'+(k+1)+'</span>'+f.t+'</button>'}).join('');
+    [].forEach.call(lbTabs.children,function(b,k){b.addEventListener('click',function(){showSetFrame(k)})});
+    SETS[name].forEach(function(f){var i=new Image();i.src=f.src});
+    showSetFrame(atEnd?SETS[name].length-1:0);
+  }
+  var lb=document.getElementById('lightbox'), lbImg=document.getElementById('lb-img'), lbCap=document.getElementById('lb-cap'), lbCount=document.getElementById('lb-count'), lbFrame=document.getElementById('lb-frame'), idx=0, lastFocus=null;
+  function show(i,atEnd){
+    idx=(i+imgs.length)%imgs.length; var im=imgs[idx];
+    if(im.dataset.set){openSet(im.dataset.set,atEnd);return;}
+    curSet=null; lbSingle.hidden=false; lbSet.hidden=true; navVisible(false);
+    lbImg.src=im.currentSrc||im.src; lbImg.alt=im.alt; lbCap.textContent=im.dataset.caption||im.alt;
+    lbFrame.classList.toggle('tall', im.hasAttribute('data-tall')); lbFrame.scrollTop=0;
+  }
+  function next(){ if(curSet) showSetFrame(setIdx+1); }
+  function prev(){ if(curSet) showSetFrame(setIdx-1); }
+  function navVisible(on){ ['lb-prev','lb-next'].forEach(function(id){document.getElementById(id).hidden=!on}); lbCount.hidden=!on; }
+  function open(i){lastFocus=document.activeElement;show(i);lb.classList.add('open');lb.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';document.getElementById('lb-close').focus();}
+  function close(){curSet=null;lb.classList.remove('open');lb.setAttribute('aria-hidden','true');document.body.style.overflow='';if(lastFocus)lastFocus.focus();}
+  imgs.forEach(function(im,i){
+    var t=im.closest('.zoom')||im.closest('.zoomable')||im;
+    t.style.cursor='zoom-in';
+    t.addEventListener('click',function(){open(i)});
+    t.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(i)}});
+  });
+  document.getElementById('lb-close').addEventListener('click',close);
+  document.getElementById('lb-prev').addEventListener('click',prev);
+  document.getElementById('lb-next').addEventListener('click',next);
+  lb.addEventListener('click',function(e){if(e.target===lb||e.target===lbSingle)close()});
+  document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft')prev();});
+})();
+
+</script>
+<script src="js/main.js"></script>
+</body>
+</html>

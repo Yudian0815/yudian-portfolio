@@ -218,11 +218,11 @@
           <span class="tag">Step 1</span><h3>Lo-fi wireframes</h3>
         </div>
         <div>
-          <div class="zoom" tabindex="0" role="button" aria-label="Expand image"><img src="images/SHIPROCKED/step-2.jpg" alt="Hi-fi designs in Figma" data-caption="Step 2 · Hi-fi in Figma." data-set="hifi"></div>
+          <div class="zoom" tabindex="0" role="button" aria-label="Expand image"><img src="images/SHIPROCKED/step-2.jpg" alt="Hi-fi designs in Figma" data-caption="Step 2 · Hi-fi in Figma." data-full="images/SHIPROCKED/hifi.png"></div>
           <span class="tag">Step 2</span><h3>Hi-fi in Figma</h3>
         </div>
         <div>
-          <div class="zoom" tabindex="0" role="button" aria-label="Expand image"><img src="images/SHIPROCKED/step-3.jpg" alt="Early Donate page design with seven tiers" data-caption="Step 3 · The early Donate page with seven tiers, before stakeholder rounds turned it into Support with six."></div>
+          <div class="zoom" tabindex="0" role="button" aria-label="Expand image"><img src="images/SHIPROCKED/step-3.jpg" alt="Early Donate page beside director feedback notes" data-caption="Step 3 · Director feedback from one of several stakeholder rounds." data-full="images/SHIPROCKED/step-3-expanded.jpg"></div>
           <span class="tag">Step 3</span><h3>Stakeholder rounds</h3>
         </div>
         <div>
@@ -613,18 +613,13 @@
   /* lightbox: every content image is expandable */
   var imgs=[].slice.call(document.querySelectorAll('main .zoom img, main .zoomable img, main .live-card .thumb img'));
   imgs=imgs.filter(function(im){return !im.closest('.live-card')});
-  var META={lofi:{tag:'Step 1',title:'Lo-fi wireframes',kind:'Lo-fi wireframe',bg:'#f4f4f4'},hifi:{tag:'Step 2',title:'Hi-fi in Figma',kind:'Hi-fi design',bg:'#0D0D0D'}};
+  var META={lofi:{tag:'Step 1',title:'Lo-fi wireframes',kind:'Lo-fi wireframe',bg:'#f4f4f4'}};
   var SETS={lofi:[
     {t:'Home A',src:'images/SHIPROCKED/lofi/home-v1.jpg',cap:'Homepage, option A: a full-bleed hero with the film title, Watch trailer and Donate, then the synopsis, three key selling points and a live progress bar.'},
     {t:'Home B',src:'images/SHIPROCKED/lofi/home-v2.jpg',cap:'Homepage, option B: a shorter, left-aligned hero that gets visitors to the story and the progress bar faster.'},
     {t:'About',src:'images/SHIPROCKED/lofi/about.jpg',cap:'About: what the film is, the production timeline, meet the crew, meet the characters and a budget breakdown to build donor trust.'},
     {t:'Donate',src:'images/SHIPROCKED/lofi/donate.jpg',cap:'Donate: progress and deadline up top, seven tiers with a Most popular tag, the cabin as a standalone top reward, and a Seed & Spark trust section.'},
     {t:'Contact',src:'images/SHIPROCKED/lofi/contact.jpg',cap:'Contact: who to reach for what, a short message form, socials and the mailing list.'}
-  ],hifi:[
-    {t:'Home',src:'images/SHIPROCKED/hifi/home.jpg',cap:'Home: the samurai hero with Watch trailer and Donate, a floating-world intro, Welcome to the family cards and the campaign progress bar.'},
-    {t:'About',src:'images/SHIPROCKED/hifi/about.jpg',cap:'About: 30 terabytes and counting, the production timeline from dock to deadline, the crew, the characters and where the money goes.'},
-    {t:'Donate',src:'images/SHIPROCKED/hifi/donate.jpg',cap:'Donate: Fund the final voyage, seven tiers with Most claimed and Coming soon states, the $6,000 cabin as the top reward, and Seed & Spark trust.'},
-    {t:'Contact',src:'images/SHIPROCKED/hifi/contact.jpg',cap:'Contact: marketing and general inquiry cards, a Drop us a line form and links to follow the voyage.'}
   ]};
   var lbSingle=document.getElementById('lb-single'), lbSet=document.getElementById('lb-set'), lbTabs=document.getElementById('lb-tabs'), lbStage=document.getElementById('lb-stage'), lbSetImg=document.getElementById('lb-set-img'), lbSetCap=document.getElementById('lb-set-cap'), curSet=null, setIdx=0;
   function showSetFrame(j){
@@ -650,7 +645,7 @@
     if(im.dataset.set){openSet(im.dataset.set,atEnd);return;}
     curSet=null; lbSingle.hidden=false; lbSet.hidden=true; navVisible(false);
     lbSetImg.removeAttribute('src'); lbSetImg.alt=''; lbSetCap.textContent=''; lbTabs.innerHTML='';
-    lbImg.src=im.currentSrc||im.src; lbImg.alt=im.alt; lbCap.textContent=im.dataset.caption||im.alt;
+    lbImg.src=im.dataset.full||im.currentSrc||im.src; lbImg.alt=im.alt; lbCap.textContent=im.dataset.caption||im.alt;
     lbFrame.classList.toggle('tall', im.hasAttribute('data-tall')); lbFrame.scrollTop=0;
   }
   function next(){ if(curSet) showSetFrame(setIdx+1); }

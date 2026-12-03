@@ -712,6 +712,53 @@
     window.addEventListener('scroll', onFinraChromeScroll, { passive: true });
     window.addEventListener('resize', onFinraChromeScroll);
     updateFinraChrome();
+
+    /* Research comparator flip cards */
+    (function initFinraFlips() {
+      var row = document.querySelector('[data-finra-flips]');
+      if (!row) return;
+      var cards = Array.prototype.slice.call(row.querySelectorAll('[data-finra-flip]'));
+      if (!cards.length) return;
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function setFlipped(card, on) {
+        card.classList.toggle('is-flipped', on);
+        card.setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+
+      cards.forEach(function (card) {
+        /* Click/tap only — no hover peek. Scroll moves the card under a
+           stationary cursor and would otherwise flip them back. */
+        card.addEventListener('click', function () {
+          setFlipped(card, !card.classList.contains('is-flipped'));
+        });
+      });
+
+      if (reduceMotion) {
+        cards.forEach(function (card) {
+          setFlipped(card, true);
+        });
+        return;
+      }
+
+      var flippedIn = false;
+      var flipObserver = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting || flippedIn) return;
+            flippedIn = true;
+            flipObserver.disconnect();
+            cards.forEach(function (card, i) {
+              window.setTimeout(function () {
+                setFlipped(card, true);
+              }, 520 + i * 140);
+            });
+          });
+        },
+        { threshold: 0.45, rootMargin: '0px 0px -8% 0px' }
+      );
+      flipObserver.observe(row);
+    })();
   }
 
   /* Case study sticky TOC + scrollspy */

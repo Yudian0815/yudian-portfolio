@@ -173,12 +173,11 @@
 
           <a href="case-study-gadget-holder.html" class="case-card case-card--link">
             <div class="case-card__media">
-              <img
-                src="images/gadget%20holder/gadgetthumbnail.JPG"
-                alt="Gadget Holder project thumbnail"
-                loading="lazy"
-                decoding="async"
-              >
+              <picture>
+                <source type="image/avif" srcset="images/opt/gadget-thumbnail-400w.avif 400w, images/opt/gadget-thumbnail-600w.avif 600w, images/opt/gadget-thumbnail-800w.avif 800w" sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw">
+                <source type="image/webp" srcset="images/opt/gadget-thumbnail-400w.webp 400w, images/opt/gadget-thumbnail-600w.webp 600w, images/opt/gadget-thumbnail-800w.webp 800w" sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw">
+                <img src="images/opt/gadget-thumbnail-400w.webp" alt="Gadget Holder project thumbnail" loading="lazy" decoding="async">
+              </picture>
             </div>
             <div class="case-card__body">
               <p class="case-card__title-line">

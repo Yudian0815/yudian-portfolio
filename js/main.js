@@ -114,6 +114,8 @@
         svg.classList.add('is-flash');
         var hero = document.getElementById('hero');
         if (hero) hero.classList.add('is-settle');
+        var pill = document.querySelector('.hero-pill');
+        if (pill) pill.classList.add('is-sheen');
         setTimeout(function () {
           if (key) key.classList.add('lit');
         }, 480);

@@ -692,8 +692,11 @@ body.nav-open {
 }
 
 .hero-pill {
+  position: relative;
   display: inline-flex;
   align-items: center;
+  overflow: hidden;
+  isolation: isolate;
   border: 1.5px solid #007fff;
   border-radius: 100px;
   padding: 10px 24px;
@@ -708,6 +711,46 @@ body.nav-open {
 
 .hero-pill:hover {
   background: rgba(0, 127, 255, 0.12);
+}
+
+.hero-pill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    105deg,
+    transparent 32%,
+    rgba(255, 255, 255, 0.18) 44%,
+    rgba(255, 255, 255, 0.5) 50%,
+    rgba(255, 255, 255, 0.18) 56%,
+    transparent 68%
+  );
+  transform: translateX(-130%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-pill.is-sheen::after {
+  animation: hero-pill-sheen 0.62s var(--hero-ease) forwards;
+}
+
+@keyframes hero-pill-sheen {
+  0% {
+    transform: translateX(-130%);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(130%);
+    opacity: 0;
+  }
 }
 
 @keyframes hero-rise {
@@ -755,7 +798,8 @@ body.nav-open {
     transform: none;
   }
 
-  .hero-thread.is-flash .hero-thread__glint {
+  .hero-thread.is-flash .hero-thread__glint,
+  .hero-pill.is-sheen::after {
     animation: none;
   }
 }

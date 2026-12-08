@@ -2012,7 +2012,7 @@ body.nest-expand-open {
   margin-bottom: 0;
 }
 
-/* Next project nav */
+/* Next project nav (legacy; prefer thanks-end) */
 .case-study__next {
   border-top: 0;
   border-bottom: 0;
@@ -2036,451 +2036,673 @@ body.nest-expand-open {
   color: #007FFF;
 }
 
-/* Thanks for reading */
+/* Thanks / end of case study */
 .thanks-section {
-  padding: var(--space-32) 0 var(--space-24);
-  text-align: center;
-  border-top: 1px solid var(--color-border);
+  padding: var(--space-64) 0 var(--space-48);
+  text-align: left;
+  border-top: 0;
 }
 
-.thanks-label {
+.thanks-end {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-16) var(--space-24);
+  align-items: start;
+}
+
+.thanks-end__left {
+  min-width: 0;
+}
+
+.thanks-end__kicker {
+  margin: 0 0 var(--space-16);
   font-family: 'Inter', system-ui, sans-serif;
-  font-size: var(--font-tiny);
-  font-weight: 400;
-  letter-spacing: 0.12em;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #00AA55;
-  margin-bottom: var(--space-16);
+  color: rgba(255, 255, 255, 0.45);
 }
 
 .thanks-heading,
 .case-study-page .thanks-heading,
 .case-study .thanks-heading {
-  font-family: 'Fraunces', 'Times New Roman', serif;
+  font-family: 'Inter', system-ui, sans-serif;
   font-weight: 600;
-  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-size: clamp(1.75rem, 3.2vw, 2.25rem);
   color: white;
-  line-height: 1.22;
-  margin-bottom: var(--space-16);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 0;
+  text-align: left;
+  white-space: nowrap;
 }
 
-.thanks-body {
+.thanks-end__right {
+  display: flex;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.thanks-end__all {
   font-family: 'Inter', system-ui, sans-serif;
-  font-size: 1rem;
+  font-size: 0.9375rem;
   font-weight: 400;
-  color: white;
-  line-height: 1.7;
-  max-width: 400px;
-  margin: 0 auto;
-}
-
-.thanks-link {
-  display: inline-block;
-  border: 1.5px solid rgba(255, 255, 255, 0.4);
-  color: white;
-  padding: 10px 28px;
-  border-radius: 100px;
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: 0.9rem;
-  font-weight: 500;
+  color: rgba(255, 255, 255, 0.55);
   text-decoration: none;
-  transition: var(--transition-base);
+  white-space: nowrap;
+  transition: color 0.2s ease;
 }
 
-.thanks-link:hover,
-.thanks-link:focus-visible {
-  border-color: white;
-  background: rgba(255, 255, 255, 0.06);
+.thanks-end__all:hover,
+.thanks-end__all:focus-visible {
+  color: #fff;
+  outline: none;
+}
+
+@media (min-width: 860px) {
+  .thanks-end__right {
+    padding-top: calc(0.6875rem + var(--space-16));
+  }
 }
 
 /* ━━━ DELOITTE CASE STUDY STYLES ━━━ */
 
-.case-study-deloitte .deloitte-hero {
-  width: 100%;
-  margin-top: 72px;
-  margin-bottom: var(--space-48);
-  border-radius: 16px;
-  overflow: hidden;
+.case-study-deloitte {
+  --dlt-accent: #007FFF;
+  --dlt-green: #86bc25;
+  --dlt-muted: rgba(255, 255, 255, 0.72);
+  --dlt-faint: rgba(255, 255, 255, 0.4);
+  --dlt-line: rgba(255, 255, 255, 0.12);
+  --dlt-card: rgba(255, 255, 255, 0.04);
+  --dlt-prose: 38rem;
 }
 
-.case-study-deloitte .deloitte-hero img {
+.case-study-deloitte .site-nav {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: 1px solid transparent;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    backdrop-filter 0.25s ease,
+    -webkit-backdrop-filter 0.25s ease;
+}
+
+.case-study-deloitte .site-nav.is-solid {
+  background: rgba(13, 13, 13, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom-color: var(--color-border);
+}
+
+.case-study-deloitte .page-progress {
+  top: 60px;
+  opacity: 1;
+}
+
+@media (min-width: 768px) {
+  .case-study-deloitte .page-progress {
+    top: 72px;
+  }
+}
+
+.case-study-deloitte .dlt-hero {
+  position: relative;
   width: 100%;
-  max-height: 580px;
+  height: 100svh;
+  min-height: 100svh;
+  overflow: hidden;
+  background: #04070f;
+}
+
+.case-study-deloitte .dlt-hero img {
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   object-position: center center;
-  display: block;
-  border-radius: 16px;
-}
-
-/* Section 1: Overview */
-.case-study-deloitte .deloitte-overview {
-  padding-top: var(--space-32);
-  padding-bottom: var(--space-48);
-  text-align: center;
-}
-
-.case-study-deloitte .deloitte-eyebrow {
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: 1.125rem;
-  font-weight: 400;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #00AA55;
-  margin-bottom: var(--space-24);
-  text-align: center;
-  display: block;
-  width: 100%;
-}
-
-.case-study-deloitte .deloitte-title {
-  font-family: 'Inter', system-ui, sans-serif;
-  font-weight: 600;
-  font-size: clamp(2.2rem, 5vw, 3.5rem);
-  color: white;
-  line-height: 1.05;
-  margin-bottom: var(--space-48);
-}
-
-.case-study-deloitte .deloitte-meta-grid {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: var(--space-24);
-  width: 100%;
-  padding: var(--space-32) 0;
-  text-align: center;
 }
 
 @media (max-width: 767px) {
-  .case-study-deloitte .deloitte-meta-grid {
-    grid-template-columns: 1fr 1fr;
+  .case-study-deloitte .dlt-hero {
+    height: auto;
+    min-height: 0;
+    padding-top: calc(60px + 0.75rem);
+  }
+
+  .case-study-deloitte .dlt-hero img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    object-position: center center;
   }
 }
 
-.case-study-deloitte .deloitte-meta-cell {
-  display: flex;
-  flex-direction: column;
-}
-
-.case-study-deloitte .deloitte-meta-label {
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: var(--font-tiny);
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: white;
-  margin-bottom: var(--space-8);
-}
-
-.case-study-deloitte .deloitte-meta-value {
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: 1rem;
-  font-weight: 600;
-  color: white;
-  line-height: 1.6;
-}
-
-.case-study-deloitte .deloitte-rule {
-  border: none;
-  border-top: 1px solid var(--color-border);
-  margin: var(--space-32) 0;
-}
-
-.case-study-deloitte .deloitte-heading {
-  font-family: 'Inter', system-ui, sans-serif;
-  font-weight: 600;
-  font-size: var(--font-h2);
-  color: white;
-  margin-bottom: var(--space-32);
-}
-
-.case-study-deloitte .deloitte-overview .deloitte-heading {
-  margin-bottom: var(--space-32);
-}
-
-.case-study-deloitte .deloitte-overview-title {
-  font-family: 'Inter', system-ui, sans-serif;
-  font-weight: 600;
-  font-size: clamp(2.5rem, 5.5vw, 4.5rem);
-  color: #00AA55;
-  text-align: center;
-  margin-bottom: var(--space-32);
-}
-
-.case-study-deloitte .deloitte-overview-p1 {
-  max-width: 720px;
-  margin-left: auto;
-  margin-right: auto;
-  margin-bottom: var(--space-24);
-}
-
-.case-study-deloitte .deloitte-overview-p2 {
-  max-width: 720px;
-  margin-left: auto;
-  margin-right: auto;
-  margin-bottom: 0;
-}
-
-.case-study-deloitte .deloitte-body {
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: 1rem;
-  font-weight: 400;
-  color: white;
-  line-height: 1.8;
-}
-
-/* Section 2: NDA Restriction */
-.case-study-deloitte .deloitte-nda {
-  border-top: 1px solid var(--color-border);
-  padding: var(--space-48) 0;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.case-study-deloitte .deloitte-nda > * {
-  width: 100%;
-}
-
-.case-study-deloitte .deloitte-nda-heading {
-  margin-bottom: var(--space-24);
-}
-
-.case-study-deloitte .deloitte-nda-body {
-  max-width: 580px;
-  margin-left: auto;
-  margin-right: auto;
-  margin-bottom: 0;
-}
-
-/* FINRA: NDA section mirror with blue accent */
-.case-study-finra .deloitte-nda {
-  border-top: 1px solid var(--color-border);
-  padding: var(--space-32) 0;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.case-study-finra .deloitte-nda > * {
-  width: 100%;
-}
-
-.case-study-finra .deloitte-nda-heading {
-  margin-bottom: var(--space-24);
-}
-
-.case-study-finra .deloitte-nda-body {
-  max-width: 580px;
-  margin-left: auto;
-  margin-right: auto;
-  margin-bottom: 0;
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: 1.125rem;
-  font-weight: 400;
-  color: white;
-  line-height: 1.8;
-}
-
-.case-study-deloitte .deloitte-cta {
-  display: inline-block;
-  border: 1.5px solid rgba(255, 255, 255, 0.4);
-  background: transparent;
-  color: white;
-  padding: 10px 28px;
-  border-radius: 100px;
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: 0.9rem;
-  font-weight: 500;
-  text-decoration: none;
-  transition: var(--transition-base);
-}
-
-.case-study-deloitte .deloitte-cta:hover,
-.case-study-deloitte .deloitte-cta:focus-visible {
-  border-color: white;
-  background: rgba(255, 255, 255, 0.06);
-}
-
-/* Section 4: Behind the Scenes */
-.case-study-deloitte .deloitte-behind {
-  border-top: 1px solid var(--color-border);
-  padding: var(--space-48) 0;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.case-study-deloitte .deloitte-behind > * {
-  width: 100%;
-}
-
-.case-study-deloitte .deloitte-behind .deloitte-eyebrow {
-  text-align: center;
-}
-
-.case-study-deloitte .deloitte-behind .deloitte-heading {
-  margin-bottom: var(--space-16);
-}
-
-.case-study-deloitte .deloitte-subtext {
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: 1rem;
-  font-weight: 400;
-  color: white;
-  line-height: 1.7;
-  max-width: 720px;
-  margin: 0 auto var(--space-48);
-  text-align: center !important;
-}
-
-.case-study-deloitte .deloitte-two-img,
-.case-study-deloitte .deloitte-action-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-16);
-  margin-bottom: 0;
-}
-
-.case-study-deloitte .deloitte-action-stack {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-16);
-}
-
-@media (min-width: 768px) {
-  .case-study-deloitte .deloitte-two-img {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-@media (min-width: 900px) {
-  .case-study-deloitte .deloitte-action-grid {
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-    align-items: stretch;
-  }
-
-  .case-study-deloitte .deloitte-action-stack {
-    height: 100%;
-  }
-
-  .case-study-deloitte .deloitte-fig--portrait {
-    height: 100%;
-  }
-
-  .case-study-deloitte .deloitte-fig--portrait picture,
-  .case-study-deloitte .deloitte-fig--portrait img {
-    height: 100%;
-  }
-
-  .case-study-deloitte .deloitte-fig--portrait img {
-    aspect-ratio: auto;
-    min-height: 100%;
-  }
-}
-
-.case-study-deloitte .deloitte-fig {
-  margin: 0;
-}
-
-.case-study-deloitte .deloitte-fig img {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  border-radius: 12px;
-  display: block;
-}
-
-.case-study-deloitte .deloitte-fig--portrait img {
-  aspect-ratio: 3 / 4;
-  object-position: 12% 22%;
-}
-
-.case-study-deloitte .deloitte-caption {
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: var(--font-tiny);
-  font-weight: 400;
-  color: white;
-  margin-top: var(--space-12);
-  text-align: center;
-}
-
-/* Section 5: Reflection */
-.case-study-deloitte .deloitte-reflection {
-  border-top: 1px solid var(--color-border);
-  margin-top: 0;
+.case-study-deloitte .case-study {
   padding-top: var(--space-48);
-  padding-bottom: var(--space-48);
-  text-align: center;
+  padding-bottom: var(--space-64);
+}
+
+.case-study-deloitte .dlt-title-row {
   display: flex;
-  flex-direction: column;
-  align-items: center;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-32);
+  flex-wrap: wrap;
+  padding: 0 0 var(--space-32);
+  border-bottom: 1px solid var(--dlt-line);
+  margin: 0 0 var(--space-8);
 }
 
-.case-study-deloitte .deloitte-reflection > * {
+.case-study-deloitte .dlt-title-row__name {
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #fff;
+}
+
+.case-study-deloitte .dlt-title-row__kind {
+  margin: 4px 0 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.9375rem;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.case-study-deloitte .dlt-meta {
+  display: flex;
+  gap: clamp(1.5rem, 3vw, 2.75rem);
+  margin: 0;
+  padding: 0;
+}
+
+.case-study-deloitte .dlt-meta dt {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.875rem;
+  color: var(--dlt-muted);
+}
+
+.case-study-deloitte .dlt-meta dd {
+  margin: 2px 0 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.case-study-deloitte .dlt-intro {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-32);
+  padding: var(--space-32) 0 var(--space-24);
+}
+
+@media (min-width: 820px) {
+  .case-study-deloitte .dlt-intro {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-40);
+  }
+}
+
+.case-study-deloitte .dlt-intro h2 {
+  margin: 0 0 10px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.case-study-deloitte .dlt-intro p {
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--dlt-muted);
+}
+
+.case-study-deloitte .dlt-intro p + p {
+  margin-top: 12px;
+}
+
+.case-study-deloitte .dlt-chapter {
+  padding: var(--space-56, 3.5rem) 0 var(--space-32);
+  scroll-margin-top: 6.5rem;
+}
+
+.case-study-deloitte .dlt-chapter + .dlt-chapter {
+  padding-top: var(--space-48);
+}
+
+.case-study-deloitte .dlt-kicker {
+  margin: 0 0 14px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dlt-faint);
+}
+
+.case-study-deloitte .dlt-title {
+  margin: 0 0 18px;
+  max-width: var(--dlt-prose);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: clamp(1.5rem, 3vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.case-study-deloitte .dlt-prose {
+  max-width: var(--dlt-prose);
+}
+
+.case-study-deloitte .dlt-prose p {
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--dlt-muted);
+}
+
+.case-study-deloitte .dlt-prose p + p {
+  margin-top: 14px;
+}
+
+.case-study-deloitte .dlt-prose strong {
+  color: #fff;
+  font-weight: 600;
+}
+
+.case-study-deloitte .dlt-prose--follow {
+  margin-top: 24px;
+}
+
+.case-study-deloitte .dlt-fig {
+  margin: var(--space-28) 0 0;
+  padding: 0;
+}
+
+.case-study-deloitte .dlt-fig--intro {
   width: 100%;
+  max-width: none;
+  margin: var(--space-28) 0 0;
 }
 
-.case-study-deloitte .deloitte-reflection .deloitte-eyebrow {
-  text-align: center;
+.case-study-deloitte .dlt-fig .nest-expand {
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #161616;
+  border: 1px solid var(--dlt-line);
 }
 
-.case-study-deloitte .deloitte-reflection .deloitte-heading {
-  margin-bottom: var(--space-32);
+.case-study-deloitte .dlt-fig .nest-expand img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
-.case-study-deloitte .deloitte-cards {
+.case-study-deloitte .dlt-fig .nest-expand--pad {
+  padding: 20px;
+  background: #f4f4f2;
+}
+
+.case-study-deloitte .dlt-fig .nest-expand--pad img {
+  border-radius: 4px;
+}
+
+.case-study-deloitte .dlt-caption {
+  margin: 12px 0 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--dlt-muted);
+}
+
+.case-study-deloitte .dlt-grid-2 {
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--space-24);
+  margin-top: var(--space-28);
+  align-items: start;
 }
 
-@media (min-width: 768px) {
-  .case-study-deloitte .deloitte-cards {
-    grid-template-columns: repeat(3, 1fr);
+.case-study-deloitte .dlt-grid-2 .dlt-fig {
+  margin-top: 0;
+}
+
+@media (min-width: 760px) {
+  .case-study-deloitte .dlt-grid-2 {
+    grid-template-columns: 1fr 1fr;
   }
 }
 
-.case-study-deloitte .deloitte-card {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: 16px;
-  padding: var(--space-32);
-  text-align: center;
+.case-study-deloitte .dlt-grid-2--equal .nest-expand {
+  aspect-ratio: 4 / 3;
 }
 
-.case-study-deloitte .deloitte-card-title {
+.case-study-deloitte .dlt-grid-2--equal .nest-expand img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.case-study-deloitte .dlt-grid-2--equal .nest-expand--pad {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 3;
+}
+
+.case-study-deloitte .dlt-grid-2--equal .nest-expand--pad img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+  object-position: center;
+}
+
+.case-study-deloitte .dlt-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 40px;
+  margin-top: var(--space-24);
+}
+
+.case-study-deloitte .dlt-stat b {
+  display: block;
   font-family: 'Inter', system-ui, sans-serif;
-  font-size: 1rem;
+  font-size: 1.875rem;
   font-weight: 600;
-  color: white;
-  margin-bottom: var(--space-12);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: #fff;
 }
 
-.case-study-deloitte .deloitte-card-body {
+.case-study-deloitte .dlt-stat span {
   font-family: 'Inter', system-ui, sans-serif;
-  font-size: var(--font-small);
-  font-weight: 400;
-  color: white;
-  line-height: 1.8;
-  margin: 0;
+  font-size: 0.84375rem;
+  color: var(--dlt-muted);
 }
 
-/* Deloitte accent overrides (thanks + next nav) */
-.case-study-deloitte .thanks-label {
-  color: #00AA55;
+.case-study-deloitte .dlt-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-top: var(--space-28);
+}
+
+@media (min-width: 640px) {
+  .case-study-deloitte .dlt-cards {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.case-study-deloitte .dlt-card {
+  border: 1px solid var(--dlt-line);
+  background: var(--dlt-card);
+  border-radius: 12px;
+  padding: 22px 22px 24px;
+}
+
+.case-study-deloitte .dlt-card__n {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--dlt-accent);
+}
+
+.case-study-deloitte .dlt-card h3 {
+  margin: 8px 0 6px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #fff;
+}
+
+.case-study-deloitte .dlt-card p {
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.90625rem;
+  line-height: 1.6;
+  color: var(--dlt-muted);
+}
+
+.case-study-deloitte .dlt-takeaway {
+  border-left: 3px solid var(--dlt-accent);
+  padding: 2px 0 2px 22px;
+  margin-top: var(--space-40);
+  max-width: 42rem;
+}
+
+.case-study-deloitte .dlt-takeaway__label {
+  margin: 0 0 6px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dlt-faint);
+}
+
+.case-study-deloitte .dlt-takeaway__text {
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: clamp(1.1875rem, 2.2vw, 1.4rem);
+  font-weight: 600;
+  line-height: 1.4;
+  color: #fff;
+}
+
+.case-study-deloitte .dlt-stages {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+@media (min-width: 640px) {
+  .case-study-deloitte .dlt-stages {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 960px) {
+  .case-study-deloitte .dlt-stages {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.case-study-deloitte .dlt-stage {
+  border-top: 2px solid var(--dlt-green);
+  background: var(--dlt-card);
+  border-radius: 0 0 12px 12px;
+  padding: 18px 18px 20px;
+}
+
+.case-study-deloitte .dlt-stage__age {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 1.625rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.case-study-deloitte .dlt-stage h3 {
+  margin: 4px 0 8px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--dlt-green);
+}
+
+.case-study-deloitte .dlt-stage p {
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--dlt-muted);
+}
+
+.case-study-deloitte .dlt-change {
+  padding-top: var(--space-48);
+}
+
+.case-study-deloitte .dlt-change:first-of-type {
+  padding-top: var(--space-28);
+}
+
+.case-study-deloitte .dlt-change__eyebrow {
+  margin: 0 0 10px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dlt-accent);
+}
+
+.case-study-deloitte .dlt-change__num {
+  color: var(--dlt-accent);
+}
+
+.case-study-deloitte .dlt-change__eyebrow::after {
+  content: none;
+}
+
+.case-study-deloitte .dlt-change h3 {
+  margin: 0 0 12px;
+  max-width: 42.5rem;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: clamp(1.375rem, 2.6vw, 1.85rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.case-study-deloitte .dlt-change > p {
+  margin: 0;
+  max-width: var(--dlt-prose);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--dlt-muted);
+}
+
+.case-study-deloitte .dlt-change > p strong {
+  color: #fff;
+  font-weight: 600;
+}
+
+.case-study-deloitte .dlt-change .dlt-fig--compact {
+  max-width: min(100%, 42rem);
+}
+
+.case-study-deloitte .dlt-pill {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dlt-muted);
+}
+
+.case-study-deloitte .dlt-pill--after {
+  background: rgba(0, 127, 255, 0.16);
+  color: #6db6ff;
+}
+
+.case-study-deloitte .dlt-copy {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-top: var(--space-24);
+  max-width: 51rem;
+}
+
+@media (min-width: 760px) {
+  .case-study-deloitte .dlt-copy {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.case-study-deloitte .dlt-copy__box {
+  border-radius: 12px;
+  padding: 20px 22px;
+  border: 1px solid var(--dlt-line);
+  background: var(--dlt-card);
+}
+
+.case-study-deloitte .dlt-copy__box p {
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 0.96875rem;
+  line-height: 1.55;
+  color: var(--dlt-muted);
+}
+
+.case-study-deloitte .dlt-copy__box--good {
+  border-color: rgba(134, 188, 37, 0.45);
+}
+
+.case-study-deloitte .dlt-copy__box--good p {
+  color: #fff;
+}
+
+.case-study-deloitte .dlt-outcome {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-28);
+  align-items: start;
+  margin-top: 0;
+}
+
+@media (min-width: 900px) {
+  .case-study-deloitte .dlt-outcome {
+    grid-template-columns: 1.1fr 1fr;
+    gap: var(--space-40);
+  }
+}
+
+.case-study-deloitte #outcome > .dlt-title {
+  margin-bottom: var(--space-20);
+}
+
+.case-study-deloitte .dlt-outcome__fig {
+  margin-top: 0;
+  width: 100%;
+}
+
+.case-study-deloitte .dlt-outcome .dlt-fig {
+  margin-top: 0;
+}
+
+.case-study-deloitte .dlt-outcome .dlt-prose {
+  max-width: none;
+}
+
+.case-study-deloitte .thanks-section {
+  padding-bottom: var(--space-24);
 }
 
 .case-study-deloitte .case-study__next-link:hover,
 .case-study-deloitte .case-study__next-link:focus-visible {
-  color: #007FFF;
-}
-
-/* Deloitte: tighten spacing above nav and footer */
-.case-study-deloitte .thanks-section {
-  padding-bottom: var(--space-24);
+  color: var(--dlt-accent);
 }
 
 .case-study-deloitte .contact-footer {
@@ -3384,10 +3606,6 @@ body.nest-expand-open {
   margin: 0;
 }
 
-.case-study-finra .thanks-label {
-  color: #007FFF;
-}
-
 .case-study-finra .case-study__next-link:hover,
 .case-study-finra .case-study__next-link:focus-visible {
   color: #007FFF;
@@ -3434,8 +3652,7 @@ body.nest-expand-open {
 .case-study-slack .slack-validate__title,
 .case-study-slack .slack-value__title,
 .case-study-slack .slack-outcome__title,
-.case-study-slack .slack-project__title,
-.case-study-slack .thanks-heading {
+.case-study-slack .slack-project__title {
   letter-spacing: -0.02em;
   text-wrap: balance;
   max-width: 18em;
@@ -3467,6 +3684,14 @@ body.nest-expand-open {
 
 .case-study-nest .case-study__section#the-problem {
   padding-top: var(--space-40);
+}
+
+.case-study-nest .case-study__section#reflection {
+  padding-bottom: var(--space-32);
+}
+
+.case-study-nest .thanks-section {
+  padding: var(--space-24) 0 var(--space-32);
 }
 
 .slack-my-role__heading {
@@ -4278,10 +4503,6 @@ body.nest-expand-open {
 
 .slack-finding__quote em {
   font-style: italic;
-}
-
-.case-study-slack .thanks-label {
-  color: var(--slack-accent);
 }
 
 .case-study-slack .case-study__next-link:hover,
@@ -5737,7 +5958,8 @@ body.tennis-lightbox-open {
 }
 
 .case-study-slack .case-toc,
-.case-study-finra .case-toc {
+.case-study-finra .case-toc,
+.case-study-deloitte .case-toc {
   --case-toc-accent: #007FFF;
 }
 
@@ -5753,20 +5975,23 @@ body.tennis-lightbox-open {
     transition: opacity 0.35s ease, visibility 0.35s ease;
   }
 
-  .case-study-finra .case-toc {
+  .case-study-finra .case-toc,
+  .case-study-deloitte .case-toc {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
   }
 
-  .case-study-finra .case-toc.is-revealed {
+  .case-study-finra .case-toc.is-revealed,
+  .case-study-deloitte .case-toc.is-revealed {
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
   }
 
   .case-toc.is-ended,
-  .case-study-finra .case-toc.is-revealed.is-ended {
+  .case-study-finra .case-toc.is-revealed.is-ended,
+  .case-study-deloitte .case-toc.is-revealed.is-ended {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;

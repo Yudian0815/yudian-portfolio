@@ -5,7 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Deloitte × SCADpro · Yu Dian Dong</title>
   <meta name="description" content="Helping older adults use federal self-service websites: field research with 30+ seniors, a site audit, a prototype, and a Senior-Enhanced UX Framework for Deloitte.">
-  <link rel="stylesheet" href="css/style.css?v=deloitte-thanks1">
+  <link rel="stylesheet" href="css/style.css?v=deloitte-nda3">
+  <script>
+    try {
+      if (sessionStorage.getItem('yd-deloitte-unlocked') !== '1') {
+        document.documentElement.classList.add('deloitte-locked');
+      }
+    } catch (e) {
+      document.documentElement.classList.add('deloitte-locked');
+    }
+  </script>
 </head>
 <body class="case-study-page case-study-deloitte">
   <header class="site-header">
@@ -74,7 +83,7 @@
     </div>
   </header>
 
-  <div class="page-progress" aria-hidden="true">
+  <div class="page-progress" aria-hidden="true" data-nda-content>
     <div class="page-progress__inner">
       <div class="page-progress__track">
         <div class="page-progress__bar"></div>
@@ -82,7 +91,7 @@
     </div>
   </div>
 
-  <nav class="case-toc" aria-label="Case study sections">
+  <nav class="case-toc" aria-label="Case study sections" data-nda-content>
     <ol class="case-toc__list">
       <li><a href="#research" class="case-toc__link" data-toc-link>Research</a></li>
       <li><a href="#the-finding" class="case-toc__link" data-toc-link>The Finding</a></li>
@@ -92,11 +101,41 @@
     </ol>
   </nav>
 
-  <section class="dlt-hero" aria-label="Deloitte × SCADpro">
+  <div
+    class="nda-gate"
+    id="deloitte-nda-gate"
+    hidden
+    aria-hidden="true"
+  >
+    <div class="nda-gate__panel" role="dialog" aria-modal="true" aria-labelledby="deloitte-nda-title">
+      <div class="nda-gate__icon" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+          <path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+          <rect x="6" y="11" width="12" height="10" rx="2.5" stroke="currentColor" stroke-width="1.75"/>
+          <circle cx="12" cy="16" r="1.25" fill="currentColor"/>
+        </svg>
+      </div>
+      <p class="nda-gate__eyebrow">Protected under NDA</p>
+      <h1 class="nda-gate__title" id="deloitte-nda-title">Enter the 4-digit code</h1>
+      <p class="nda-gate__copy">This case study is confidential. Ask Yu Dian for access.</p>
+      <form class="nda-gate__form" id="deloitte-nda-form" autocomplete="off" novalidate>
+        <div class="nda-gate__pins" data-nda-pins>
+          <input class="nda-gate__pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit 1" autocomplete="one-time-code">
+          <input class="nda-gate__pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit 2" autocomplete="off">
+          <input class="nda-gate__pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit 3" autocomplete="off">
+          <input class="nda-gate__pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit 4" autocomplete="off">
+        </div>
+        <p class="nda-gate__error" data-nda-error hidden>That code doesn’t match. Try again.</p>
+      </form>
+      <a href="work.html" class="nda-gate__back">← Back to work</a>
+    </div>
+  </div>
+
+  <section class="dlt-hero" aria-label="Deloitte × SCADpro" data-nda-content>
     <img src="images/deloitte/hero.webp" width="2400" height="1188" alt="Deloitte × SCADpro" loading="eager" decoding="async" fetchpriority="high">
   </section>
 
-  <main class="case-study">
+  <main class="case-study" data-nda-content>
     <div class="case-study__inner">
       <section class="dlt-title-row reveal">
         <div>
@@ -523,6 +562,6 @@
     </div>
   </div>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=deloitte-nda3"></script>
 </body>
 </html>

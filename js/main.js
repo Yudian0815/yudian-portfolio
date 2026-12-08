@@ -868,6 +868,241 @@
     updateActiveFromScroll();
   }
 
+  /* Deloitte NDA: 4-digit unlock (session) */
+  (function initDeloitteNda() {
+    var STORAGE_KEY = 'yd-deloitte-unlocked';
+    var CODE = '0815';
+    var pageGate = document.getElementById('deloitte-nda-gate');
+    var lockCards = Array.prototype.slice.call(
+      document.querySelectorAll('[data-nda-lock="deloitte"]')
+    );
+
+    function isUnlocked() {
+      try {
+        return sessionStorage.getItem(STORAGE_KEY) === '1';
+      } catch (err) {
+        return false;
+      }
+    }
+
+    function setUnlocked() {
+      try {
+        sessionStorage.setItem(STORAGE_KEY, '1');
+      } catch (err) {}
+      document.documentElement.classList.remove('deloitte-locked');
+    }
+
+    function wirePins(root, onSuccess) {
+      var pinsWrap = root.querySelector('[data-nda-pins]');
+      var pins = Array.prototype.slice.call(
+        root.querySelectorAll('.nda-gate__pin')
+      );
+      var errorEl = root.querySelector('[data-nda-error]');
+      if (!pinsWrap || pins.length !== 4) return;
+
+      function values() {
+        return pins.map(function (pin) {
+          return (pin.value || '').replace(/\D/g, '').slice(0, 1);
+        }).join('');
+      }
+
+      function clearPins(focusFirst) {
+        pins.forEach(function (pin) {
+          pin.value = '';
+        });
+        if (focusFirst !== false) pins[0].focus();
+      }
+
+      function showError() {
+        if (errorEl) errorEl.hidden = false;
+        pinsWrap.classList.remove('is-wrong');
+        void pinsWrap.offsetWidth;
+        pinsWrap.classList.add('is-wrong');
+        clearPins(true);
+      }
+
+      function tryUnlock() {
+        var code = values();
+        if (code.length < 4) return;
+        if (code === CODE) {
+          if (errorEl) errorEl.hidden = true;
+          pinsWrap.classList.remove('is-wrong');
+          setUnlocked();
+          onSuccess();
+          return;
+        }
+        showError();
+      }
+
+      pins.forEach(function (pin, index) {
+        pin.addEventListener('input', function () {
+          var digit = (pin.value || '').replace(/\D/g, '').slice(-1);
+          pin.value = digit;
+          if (errorEl) errorEl.hidden = true;
+          pinsWrap.classList.remove('is-wrong');
+          if (digit && index < pins.length - 1) {
+            pins[index + 1].focus();
+          }
+          if (values().length === 4) tryUnlock();
+        });
+
+        pin.addEventListener('keydown', function (event) {
+          if (event.key === 'Backspace' && !pin.value && index > 0) {
+            pins[index - 1].focus();
+            pins[index - 1].value = '';
+            event.preventDefault();
+          }
+          if (event.key === 'ArrowLeft' && index > 0) {
+            pins[index - 1].focus();
+            event.preventDefault();
+          }
+          if (event.key === 'ArrowRight' && index < pins.length - 1) {
+            pins[index + 1].focus();
+            event.preventDefault();
+          }
+          if (event.key === 'Enter') tryUnlock();
+        });
+
+        pin.addEventListener('paste', function (event) {
+          var text = (event.clipboardData || window.clipboardData).getData('text') || '';
+          var digits = text.replace(/\D/g, '').slice(0, 4).split('');
+          if (!digits.length) return;
+          event.preventDefault();
+          pins.forEach(function (p, i) {
+            p.value = digits[i] || '';
+          });
+          if (digits.length === 4) {
+            tryUnlock();
+          } else {
+            pins[Math.min(digits.length, pins.length - 1)].focus();
+          }
+        });
+
+        pin.addEventListener('focus', function () {
+          pin.select();
+        });
+      });
+
+      return {
+        focus: function () {
+          pins[0].focus();
+        },
+        reset: function () {
+          if (errorEl) errorEl.hidden = true;
+          pinsWrap.classList.remove('is-wrong');
+          clearPins(false);
+        }
+      };
+    }
+
+    function ensureModal() {
+      var existing = document.getElementById('deloitte-nda-modal');
+      if (existing) return existing;
+
+      var modal = document.createElement('div');
+      modal.id = 'deloitte-nda-modal';
+      modal.className = 'nda-gate nda-gate--modal';
+      modal.hidden = true;
+      modal.setAttribute('aria-hidden', 'true');
+      modal.innerHTML =
+        '<div class="nda-gate__panel" role="dialog" aria-modal="true" aria-labelledby="deloitte-nda-modal-title">' +
+        '<button type="button" class="nda-gate__dismiss" data-nda-dismiss aria-label="Close">×</button>' +
+        '<div class="nda-gate__icon" aria-hidden="true">' +
+        '<svg width="28" height="28" viewBox="0 0 24 24" fill="none">' +
+        '<path d="M8 11V8a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>' +
+        '<rect x="6" y="11" width="12" height="10" rx="2.5" stroke="currentColor" stroke-width="1.75"/>' +
+        '<circle cx="12" cy="16" r="1.25" fill="currentColor"/>' +
+        '</svg></div>' +
+        '<p class="nda-gate__eyebrow">Protected under NDA</p>' +
+        '<h2 class="nda-gate__title" id="deloitte-nda-modal-title">Enter the 4-digit code</h2>' +
+        '<p class="nda-gate__copy">This case study is confidential. Ask Yu Dian for access.</p>' +
+        '<form class="nda-gate__form" autocomplete="off" novalidate>' +
+        '<div class="nda-gate__pins" data-nda-pins>' +
+        '<input class="nda-gate__pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit 1" autocomplete="one-time-code">' +
+        '<input class="nda-gate__pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit 2" autocomplete="off">' +
+        '<input class="nda-gate__pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit 3" autocomplete="off">' +
+        '<input class="nda-gate__pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit 4" autocomplete="off">' +
+        '</div>' +
+        '<p class="nda-gate__error" data-nda-error hidden>That code doesn’t match. Try again.</p>' +
+        '</form></div>';
+      document.body.appendChild(modal);
+      return modal;
+    }
+
+    if (isUnlocked()) {
+      document.documentElement.classList.remove('deloitte-locked');
+    }
+
+    if (pageGate) {
+      var pageControls = wirePins(pageGate, function () {
+        pageGate.hidden = true;
+        pageGate.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      });
+
+      if (!isUnlocked()) {
+        pageGate.hidden = false;
+        pageGate.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        window.setTimeout(function () {
+          if (pageControls) pageControls.focus();
+        }, 30);
+      } else {
+        pageGate.hidden = true;
+        pageGate.setAttribute('aria-hidden', 'true');
+      }
+    }
+
+    if (lockCards.length) {
+      var modal = ensureModal();
+      var pendingHref = 'case-study-deloitte.html';
+      var modalControls = wirePins(modal, function () {
+        closeModal();
+        window.location.href = pendingHref;
+      });
+
+      function openModal(href) {
+        pendingHref = href || 'case-study-deloitte.html';
+        if (modalControls) modalControls.reset();
+        modal.hidden = false;
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        window.setTimeout(function () {
+          if (modalControls) modalControls.focus();
+        }, 30);
+      }
+
+      function closeModal() {
+        modal.hidden = true;
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      modal.addEventListener('click', function (event) {
+        if (event.target === modal || event.target.hasAttribute('data-nda-dismiss')) {
+          closeModal();
+        }
+      });
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && !modal.hidden) closeModal();
+      });
+
+      lockCards.forEach(function (card) {
+        card.addEventListener(
+          'click',
+          function (event) {
+            if (isUnlocked()) return;
+            event.preventDefault();
+            event.stopPropagation();
+            openModal(card.getAttribute('data-nda-href') || card.getAttribute('href'));
+          },
+          true
+        );
+      });
+    }
+  })();
+
   /* About hero: departure-board flaps */
   (function initAboutHero() {
     var hero = document.querySelector('.about-hero');

@@ -678,11 +678,16 @@
     );
   }
 
-  /* FINRA: solid nav + reveal TOC after hero */
-  if (document.body.classList.contains('case-study-finra')) {
+  /* FINRA / Deloitte: solid nav + reveal TOC after hero */
+  if (
+    document.body.classList.contains('case-study-finra') ||
+    document.body.classList.contains('case-study-deloitte')
+  ) {
     var finraNav = document.querySelector('.site-nav');
     var finraToc = document.querySelector('.case-toc');
-    var finraHero = document.querySelector('.finra-hero');
+    var finraHero =
+      document.querySelector('.finra-hero') ||
+      document.querySelector('.dlt-hero');
     var finraChromeTicking = false;
 
     function updateFinraChrome() {

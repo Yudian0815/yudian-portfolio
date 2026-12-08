@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Deloitte X SCADpro · Yu Dian Dong</title>
-  <meta name="description" content="Inclusive government apps for aging populations. Deloitte × SCADpro case study by Yu Dian Dong.">
-  <link rel="stylesheet" href="css/style.css">
+  <title>Deloitte × SCADpro · Yu Dian Dong</title>
+  <meta name="description" content="Helping older adults use federal self-service websites: field research with 30+ seniors, a site audit, a prototype, and a Senior-Enhanced UX Framework for Deloitte.">
+  <link rel="stylesheet" href="css/style.css?v=deloitte-thanks1">
 </head>
 <body class="case-study-page case-study-deloitte">
   <header class="site-header">
@@ -20,10 +20,10 @@
           >
             <span class="site-nav__avatar-wrap">
               <picture>
-  <source type="image/avif" srcset="images/opt/hero-portrait-80w.avif 80w, images/opt/hero-portrait-160w.avif 160w, images/opt/hero-portrait-320w.avif 320w, images/opt/hero-portrait-640w.avif 640w, images/opt/hero-portrait-960w.avif 960w" sizes="40px">
-  <source type="image/webp" srcset="images/opt/hero-portrait-80w.webp 80w, images/opt/hero-portrait-160w.webp 160w, images/opt/hero-portrait-320w.webp 320w, images/opt/hero-portrait-640w.webp 640w, images/opt/hero-portrait-960w.webp 960w" sizes="40px">
-  <img src="images/opt/hero-portrait-80w.webp" class="site-nav__avatar" width="40" height="40" alt="" loading="eager" decoding="async" fetchpriority="high" data-lightbox-src="images/opt/hero-portrait-960w-lightbox.webp">
-</picture>
+                <source type="image/avif" srcset="images/opt/hero-portrait-80w.avif 80w, images/opt/hero-portrait-160w.avif 160w, images/opt/hero-portrait-320w.avif 320w, images/opt/hero-portrait-640w.avif 640w, images/opt/hero-portrait-960w.avif 960w" sizes="40px">
+                <source type="image/webp" srcset="images/opt/hero-portrait-80w.webp 80w, images/opt/hero-portrait-160w.webp 160w, images/opt/hero-portrait-320w.webp 320w, images/opt/hero-portrait-640w.webp 640w, images/opt/hero-portrait-960w.webp 960w" sizes="40px">
+                <img src="images/opt/hero-portrait-80w.webp" class="site-nav__avatar" width="40" height="40" alt="" loading="eager" decoding="async" fetchpriority="high" data-lightbox-src="images/opt/hero-portrait-960w-lightbox.webp">
+              </picture>
               <span class="site-nav__pulse" aria-hidden="true"></span>
             </span>
           </button>
@@ -84,187 +84,423 @@
 
   <nav class="case-toc" aria-label="Case study sections">
     <ol class="case-toc__list">
-      <li>
-        <a href="#overview" class="case-toc__link" data-toc-link>Overview</a>
-      </li>
-      <li>
-        <a href="#nda-restriction" class="case-toc__link" data-toc-link>NDA Restriction</a>
-      </li>
-      <li>
-        <a href="#behind-the-scenes" class="case-toc__link" data-toc-link>Behind the Scenes</a>
-      </li>
+      <li><a href="#research" class="case-toc__link" data-toc-link>Research</a></li>
+      <li><a href="#the-finding" class="case-toc__link" data-toc-link>The Finding</a></li>
+      <li><a href="#client-pivot" class="case-toc__link" data-toc-link>Client pivot</a></li>
+      <li><a href="#what-we-changed" class="case-toc__link" data-toc-link>What We Changed</a></li>
+      <li><a href="#outcome" class="case-toc__link" data-toc-link>Outcome</a></li>
     </ol>
   </nav>
 
+  <section class="dlt-hero" aria-label="Deloitte × SCADpro">
+    <img src="images/deloitte/hero.webp" width="2400" height="1188" alt="Deloitte × SCADpro" loading="eager" decoding="async" fetchpriority="high">
+  </section>
+
   <main class="case-study">
     <div class="case-study__inner">
-      <!-- Hero image -->
-      <div class="deloitte-hero">
-        <picture>
-  <source type="image/avif" srcset="images/opt/header-640w.avif 640w, images/opt/header-960w.avif 960w, images/opt/header-1200w.avif 1200w, images/opt/header-1600w.avif 1600w" sizes="100vw">
-  <source type="image/webp" srcset="images/opt/header-640w.webp 640w, images/opt/header-960w.webp 960w, images/opt/header-1200w.webp 1200w, images/opt/header-1600w.webp 1600w" sizes="100vw">
-  <img src="images/opt/header-640w.webp" width="1200" height="auto" alt="Deloitte × SCADpro project header" loading="eager" decoding="async">
-</picture>
-      </div>
-
-      <!-- Meta (title left; Year + Duration right, CBS-style spacing) -->
-      <div
-        class="deloitte-meta-simple reveal"
-        style="
-          display: flex;
-          justify-content: space-between;
-          align-items: flex-start;
-          flex-wrap: wrap;
-          gap: var(--space-64);
-        "
-      >
+      <section class="dlt-title-row reveal">
         <div>
-          <p
-            style="
-              font-family: 'Inter', system-ui, sans-serif;
-              font-size: 2rem;
-              font-weight: 600;
-              color: white;
-              line-height: 1.15;
-              margin: 0;
-            "
-          >
-            Deloitte X SCADpro
-          </p>
-          <p
-            style="
-              font-family: 'Inter', system-ui, sans-serif;
-              font-size: 1.125rem;
-              font-weight: 400;
-              color: var(--color-text-muted);
-              line-height: 1.2;
-              margin: 0.2em 0 0;
-            "
-          >
-            Industry Collaboration
-          </p>
+          <h1 class="dlt-title-row__name">Deloitte × SCADpro</h1>
+          <p class="dlt-title-row__kind">Industry Collaboration</p>
         </div>
-        <div
-          style="
-            display: flex;
-            gap: var(--space-48);
-            align-items: flex-start;
-          "
+        <dl class="dlt-meta">
+          <div>
+            <dt>Year</dt>
+            <dd>2025</dd>
+          </div>
+          <div>
+            <dt>Duration</dt>
+            <dd>10 weeks</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="dlt-intro reveal" id="overview">
+        <div>
+          <h2>Overview</h2>
+          <p>Federal agencies that serve retirees want them to use self-service websites, but most elderly people still call or mail paper forms. Only 17% of adults over 55 use government digital platforms. In a ten-week SCADpro collaboration with Deloitte, we set out to find what was stopping them, and to give Deloitte a framework it could apply across agencies.</p>
+        </div>
+        <div>
+          <h2>My Role</h2>
+          <p>I audited federal sites, ran usability tests and interviews with elderly people, and prototyped fixes with two teammates. In Week 10 I presented our final findings to Deloitte's stakeholders.</p>
+          <p>The team was 18 students from 10 majors. The research and the framework were shared work.</p>
+        </div>
+      </section>
+
+      <figure class="dlt-fig dlt-fig--intro reveal">
+        <button
+          type="button"
+          class="nest-expand"
+          data-expand-src="images/deloitte/team-final.webp"
+          data-expand-alt="The 18-person SCADpro team with their professor in front of the Deloitte × SCADpro title slide after the final presentation"
+          aria-label="Expand team photo"
         >
-          <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 0.2em;">
-            <p
-              style="
-                font-family: 'Inter', system-ui, sans-serif;
-                font-size: 1rem;
-                font-weight: 400;
-                color: var(--color-text-muted);
-                margin: 0;
-              "
+          <img src="images/deloitte/team-final.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="The 18-person SCADpro team with their professor in front of the Deloitte × SCADpro title slide after the final presentation">
+          <span class="nest-expand__chip" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Expand
+          </span>
+        </button>
+      </figure>
+
+      <section class="dlt-chapter" id="research">
+        <p class="dlt-kicker">Research</p>
+        <h2 class="dlt-title">Seniors could find the page. They couldn't tell whether it had worked.</h2>
+        <div class="dlt-prose">
+          <p>We took testing to where older adults already were. Over 30 people aged 55 to 75 tried real tasks on six federal sites in Forsyth Park: get a Social Security estimate, find Medicare plans, look up VA health care. We noted completion, time and difficulty for every task, then interviewed each person about how confident they felt.</p>
+        </div>
+
+        <div class="dlt-stats">
+          <div class="dlt-stat"><b>30+</b><span>seniors tested</span></div>
+          <div class="dlt-stat"><b>6</b><span>federal sites</span></div>
+          <div class="dlt-stat"><b>55–75</b><span>age range</span></div>
+        </div>
+
+        <div class="dlt-grid-2 dlt-grid-2--equal">
+          <figure class="dlt-fig">
+            <button
+              type="button"
+              class="nest-expand"
+              data-expand-src="images/deloitte/testing-session.webp"
+              data-expand-alt="Yu Dian and a teammate talking two older adults through a federal website task at a table in Forsyth Park"
+              aria-label="Expand usability session photo"
             >
-              Year
-            </p>
-            <p
-              style="
-                font-family: 'Inter', system-ui, sans-serif;
-                font-size: 1rem;
-                font-weight: 600;
-                color: white;
-                margin: 0;
-              "
+              <img src="images/deloitte/testing-session.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Yu Dian and a teammate talking two older adults through a federal website task at a table in Forsyth Park">
+              <span class="nest-expand__chip" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Expand
+              </span>
+            </button>
+            <figcaption class="dlt-caption finra-shot__caption">Running usability tests</figcaption>
+          </figure>
+          <figure class="dlt-fig">
+            <button
+              type="button"
+              class="nest-expand nest-expand--pad"
+              data-expand-src="images/deloitte/observation-sheet.webp"
+              data-expand-alt="Usability testing notes sheet with fields for site tested, task completion, time taken, difficulty and specific difficulties"
+              aria-label="Expand observation sheet"
             >
-              2025
-            </p>
+              <img src="images/deloitte/observation-sheet.webp" width="1400" height="1812" loading="lazy" decoding="async" alt="Usability testing notes sheet with fields for site tested, task completion, time taken, difficulty and specific difficulties">
+              <span class="nest-expand__chip" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Expand
+              </span>
+            </button>
+            <figcaption class="dlt-caption finra-shot__caption">The observation sheet we filled in during every session.</figcaption>
+          </figure>
+        </div>
+
+        <div class="dlt-cards">
+          <div class="dlt-card">
+            <span class="dlt-card__n">01</span>
+            <h3>No confirmation</h3>
+            <p>People finished a step and didn't know it had gone through, so they entered their details again.</p>
           </div>
-          <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 0.2em;">
-            <p
-              style="
-                font-family: 'Inter', system-ui, sans-serif;
-                font-size: 1rem;
-                font-weight: 400;
-                color: var(--color-text-muted);
-                margin: 0;
-              "
-            >
-              Duration
-            </p>
-            <p
-              style="
-                font-family: 'Inter', system-ui, sans-serif;
-                font-size: 1rem;
-                font-weight: 600;
-                color: white;
-                margin: 0;
-              "
-            >
-              10 weeks
-            </p>
+          <div class="dlt-card">
+            <span class="dlt-card__n">02</span>
+            <h3>Lost in multi-step flows</h3>
+            <p>With no breadcrumbs or clear exits, one wrong click meant starting the whole task over.</p>
+          </div>
+          <div class="dlt-card">
+            <span class="dlt-card__n">03</span>
+            <h3>Locked out at login</h3>
+            <p>Password recovery and verification codes stopped people before the task had even started.</p>
+          </div>
+          <div class="dlt-card">
+            <span class="dlt-card__n">04</span>
+            <h3>Too much on the page</h3>
+            <p>Dense text and inconsistent layouts tired out even the participants who were confident with technology.</p>
           </div>
         </div>
-      </div>
 
-      <hr class="deloitte-rule">
-
-      <!-- Section 1: Overview -->
-      <section id="overview" class="deloitte-overview">
-        <div class="deloitte-overview-block reveal">
-          <h2 class="deloitte-overview-title">Overview</h2>
-          <p class="deloitte-body deloitte-overview-p1">In collaboration with Deloitte, myself and 14 other students reimagined how government digital services could better serve aging users. We focused on improving the accessibility, usability, and trustworthiness of public sector platforms for seniors navigating essential services online.</p>
-          <p class="deloitte-body deloitte-overview-p2">Using accessibility audits, stakeholder interviews, and rapid prototyping, we uncovered pain points across key government touchpoints. Through iterative design and testing, we proposed UX improvements aligned with WCAG and Section 508 standards, ensuring inclusive, age-friendly experiences for all users.</p>
+        <div class="dlt-takeaway">
+          <p class="dlt-takeaway__label">Takeaway</p>
+          <p class="dlt-takeaway__text">The sites weren't impossible to use. They were hard to trust.</p>
         </div>
       </section>
 
-      <!-- Section 2: NDA Restriction -->
-      <section id="nda-restriction" class="deloitte-nda">
-        <p class="deloitte-eyebrow deloitte-nda-eyebrow">NDA RESTRICTION</p>
-        <div class="reveal">
-          <h2 class="deloitte-heading deloitte-nda-heading">That's all for now.</h2>
-          <p class="deloitte-body deloitte-nda-body">Due to NDA restrictions with Deloitte, I can only share a high-level overview of this project. That said, I would love to walk you through my process and learnings in a conversation or interview setting.</p>
+      <section class="dlt-chapter" id="the-finding">
+        <p class="dlt-kicker">The Finding</p>
+        <h2 class="dlt-title">Age wasn't the right lens. Life stage was.</h2>
+        <div class="dlt-prose">
+          <p>Our first personas sorted people by how comfortable they were with technology. But everyone we met would need these services eventually. What changed was <strong>when</strong> they needed them and <strong>how much help</strong> they had. So we regrouped users into four overlapping stages.</p>
+        </div>
+        <div class="dlt-stages">
+          <div class="dlt-stage">
+            <div class="dlt-stage__age">50–60</div>
+            <h3>Retirement in sight</h3>
+            <p>Still working and starting to research benefits. Reach them early, through platforms they already trust.</p>
+          </div>
+          <div class="dlt-stage">
+            <div class="dlt-stage__age">55–65</div>
+            <h3>Entry point</h3>
+            <p>Deciding when to claim benefits. The most active stage online, and the most afraid of costly mistakes.</p>
+          </div>
+          <div class="dlt-stage">
+            <div class="dlt-stage__age">60–70</div>
+            <h3>Actively aging</h3>
+            <p>Managing benefits and health day to day. They want independence and consistency.</p>
+          </div>
+          <div class="dlt-stage">
+            <div class="dlt-stage__age">70–80</div>
+            <h3>Needing support</h3>
+            <p>Relying on family or caregivers. Design for shared access, not just the individual.</p>
+          </div>
+        </div>
+        <div class="dlt-prose dlt-prose--follow">
+          <p>The overlap is deliberate. Each stage hands off to the next, so nobody meets a federal site for the first time when they can least afford a mistake.</p>
         </div>
       </section>
 
-      <!-- Section 3: Behind the Scenes -->
-      <section id="behind-the-scenes" class="deloitte-behind">
-        <p class="deloitte-eyebrow">BEHIND THE SCENES</p>
-        <h2 class="deloitte-heading">The Work in Action</h2>
-        <p class="deloitte-subtext">A glimpse into the real moments from research, collaboration, and the final client presentation.</p>
+      <section class="dlt-chapter" id="client-pivot">
+        <p class="dlt-kicker">Client pivot</p>
+        <h2 class="dlt-title">Deloitte asked a better question than we had.</h2>
+        <div class="dlt-prose">
+          <p>At our first check-in we showed that older adults were willing to use these sites. Deloitte pushed back: <strong>even if they want to, are they able to?</strong> That split the problem into trust and ability. By Week 7 it had moved the work away from more research and toward a framework Deloitte could take into client work.</p>
+          <p>A Lotus Blossom session gave us 271 ideas across 64 focus areas. To rank them, we sketched a pyramid in class. I presented it to Deloitte at our third check-in, and it became the structure of the final strategy.</p>
+        </div>
 
-        <div class="deloitte-action-grid reveal">
-          <div class="deloitte-action-stack">
-            <figure class="deloitte-fig">
-              <picture>
-                <source type="image/avif" srcset="images/opt/presentation-photo-480w.avif 480w, images/opt/presentation-photo-800w.avif 800w, images/opt/presentation-photo-1200w.avif 1200w" sizes="(min-width: 900px) 42vw, 100vw">
-                <source type="image/webp" srcset="images/opt/presentation-photo-480w.webp 480w, images/opt/presentation-photo-800w.webp 800w, images/opt/presentation-photo-1200w.webp 1200w" sizes="(min-width: 900px) 42vw, 100vw">
-                <img src="images/opt/presentation-photo-800w.webp" width="800" height="500" alt="Presenting to Deloitte clients" loading="lazy" decoding="async">
-              </picture>
+        <div class="dlt-grid-2">
+          <figure class="dlt-fig">
+            <button
+              type="button"
+              class="nest-expand"
+              data-expand-src="images/deloitte/lotus-session.webp"
+              data-expand-alt="Yu Dian holding up a sticky note at a table covered in Lotus Blossom ideation sheets, with a teammate giving a thumbs up"
+              aria-label="Expand Lotus Blossom session photo"
+            >
+              <img src="images/deloitte/lotus-session.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Yu Dian holding up a sticky note at a table covered in Lotus Blossom ideation sheets, with a teammate giving a thumbs up">
+              <span class="nest-expand__chip" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Expand
+              </span>
+            </button>
+            <figcaption class="dlt-caption finra-shot__caption">Lotus Blossom ideation in the studio.</figcaption>
+          </figure>
+          <figure class="dlt-fig">
+            <button
+              type="button"
+              class="nest-expand"
+              data-expand-src="images/deloitte/pyramid-sketch.webp"
+              data-expand-alt="Marker sketches on paper showing the Lotus Blossom grid, a layered pyramid and a screen layout"
+              aria-label="Expand pyramid sketch photo"
+            >
+              <img src="images/deloitte/pyramid-sketch.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Marker sketches on paper showing the Lotus Blossom grid, a layered pyramid and a screen layout">
+              <span class="nest-expand__chip" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Expand
+              </span>
+            </button>
+            <figcaption class="dlt-caption finra-shot__caption">The pyramid started as a marker sketch.</figcaption>
+          </figure>
+        </div>
+
+        <figure class="dlt-fig">
+          <button
+            type="button"
+            class="nest-expand"
+            data-expand-src="images/deloitte/pyramid.webp"
+            data-expand-alt="Strategic Priority Pyramid: Understanding Seniors at the base, then Current UX Best Practices and Accessibility, then Senior-Enhanced UX Framework, Personalized AI Implementation, and Marketing and Communications at the top"
+            aria-label="Expand strategic priority pyramid"
+          >
+            <img src="images/deloitte/pyramid.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Strategic Priority Pyramid: Understanding Seniors at the base, then Current UX Best Practices and Accessibility, then Senior-Enhanced UX Framework, Personalized AI Implementation, and Marketing and Communications at the top">
+            <span class="nest-expand__chip" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Expand
+            </span>
+          </button>
+          <figcaption class="dlt-caption finra-shot__caption">Best practices and accessibility sit near the bottom. Even full compliance doesn't solve what aging adds, so the levels above it are specific to seniors.</figcaption>
+        </figure>
+      </section>
+
+      <section class="dlt-chapter" id="what-we-changed">
+        <p class="dlt-kicker">What We Changed</p>
+        <h2 class="dlt-title">Four changes, from audit to prototype.</h2>
+
+        <article class="dlt-change">
+          <p class="dlt-change__eyebrow"><span class="dlt-change__num">01</span> From the audit</p>
+          <h3>The IRS progress bar became a way back.</h3>
+          <p>On IRS Direct File, the progress bar only showed where you were. You couldn't click it to go back and fix a mistake, and there was no way to compare deduction options. We made it navigable and added a forecast-and-compare view.</p>
+          <figure class="dlt-fig dlt-fig--compact">
+            <button
+              type="button"
+              class="nest-expand nest-expand--pad"
+              data-expand-src="images/deloitte/audit-irs-lightbox.webp"
+              data-expand-alt="Audit slide: the IRS Direct File progress bar annotated as unable to click back or jump, next to an improved wireframe with a navigable progress bar and a forecast and compare feature"
+              aria-label="Expand IRS audit slide"
+            >
+              <img src="images/deloitte/audit-irs.webp" width="1600" height="1144" loading="lazy" decoding="async" alt="Audit slide: the IRS Direct File progress bar annotated as unable to click back or jump, next to an improved wireframe with a navigable progress bar and a forecast and compare feature">
+              <span class="nest-expand__chip" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Expand
+              </span>
+            </button>
+            <figcaption class="dlt-caption finra-shot__caption">From the audit: what the live site does, and the fix.</figcaption>
+          </figure>
+        </article>
+
+        <article class="dlt-change">
+          <p class="dlt-change__eyebrow"><span class="dlt-change__num">02</span> From testing</p>
+          <h3>General best practices weren't enough, so we rewrote them for seniors.</h3>
+          <p>Our first list of eight was good advice for any government site. Testing kept pointing to the same gaps, so four general rules were folded into broader ones. That made room for <strong>accessibility to AAA, step-by-step guidance, error prevention and personalization</strong>.</p>
+          <div class="dlt-grid-2">
+            <figure class="dlt-fig">
+              <span class="dlt-pill">Before</span>
+              <button
+                type="button"
+                class="nest-expand"
+                data-expand-src="images/deloitte/principles-v1-lightbox.webp"
+                data-expand-alt="First version: eight UX best practices for government websites"
+                aria-label="Expand principles version 1"
+              >
+                <img src="images/deloitte/principles-v1.webp" width="1200" height="1600" loading="lazy" decoding="async" alt="First version: eight UX best practices for government websites">
+                <span class="nest-expand__chip" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  Expand
+                </span>
+              </button>
+              <figcaption class="dlt-caption finra-shot__caption">Version 1: best practices for any user.</figcaption>
             </figure>
-            <figure class="deloitte-fig">
-              <picture>
-                <source type="image/avif" srcset="images/opt/team-photo-480w.avif 480w, images/opt/team-photo-800w.avif 800w, images/opt/team-photo-1200w.avif 1200w" sizes="(min-width: 900px) 42vw, 100vw">
-                <source type="image/webp" srcset="images/opt/team-photo-480w.webp 480w, images/opt/team-photo-800w.webp 800w, images/opt/team-photo-1200w.webp 1200w" sizes="(min-width: 900px) 42vw, 100vw">
-                <img src="images/opt/team-photo-800w.webp" width="800" height="500" alt="The SCADpro UX team" loading="lazy" decoding="async">
-              </picture>
+            <figure class="dlt-fig">
+              <span class="dlt-pill dlt-pill--after">After</span>
+              <button
+                type="button"
+                class="nest-expand"
+                data-expand-src="images/deloitte/principles-v2-lightbox.webp"
+                data-expand-alt="Second version: eight UX best practices for seniors, including accessibility rating, clear guidance, error prevention and personalization"
+                aria-label="Expand principles version 2"
+              >
+                <img src="images/deloitte/principles-v2.webp" width="1200" height="1600" loading="lazy" decoding="async" alt="Second version: eight UX best practices for seniors, including accessibility rating, clear guidance, error prevention and personalization">
+                <span class="nest-expand__chip" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  Expand
+                </span>
+              </button>
+              <figcaption class="dlt-caption finra-shot__caption">Version 2: best practices for seniors.</figcaption>
             </figure>
           </div>
-          <figure class="deloitte-fig deloitte-fig--portrait">
-            <picture>
-              <source type="image/webp" srcset="images/opt/life-at-scad-working-480w.webp 480w, images/opt/life-at-scad-working-800w.webp 800w, images/opt/life-at-scad-working-1200w.webp 1200w" sizes="(min-width: 900px) 28vw, 100vw">
-              <img src="images/opt/life-at-scad-working-800w.webp" width="800" height="1067" alt="Working at SCAD" loading="lazy" decoding="async">
-            </picture>
+        </article>
+
+        <article class="dlt-change">
+          <p class="dlt-change__eyebrow"><span class="dlt-change__num">03</span> From interviews</p>
+          <h3>Practice before it counts.</h3>
+          <p>People told us they wanted to try a form before typing in real information. As a UX team we prototyped a practice mode for Direct File: sample data, help without leaving the flow, and Save and Exit always in reach.</p>
+          <figure class="dlt-fig">
+            <button
+              type="button"
+              class="nest-expand"
+              data-expand-src="images/deloitte/prototype-practice.webp"
+              data-expand-alt="Prototype of IRS Direct File with a dialog asking Would you like to start with a practice form, and a Save and Exit button"
+              aria-label="Expand practice mode prototype"
+            >
+              <img src="images/deloitte/prototype-practice.webp" width="1600" height="1138" loading="lazy" decoding="async" alt="Prototype of IRS Direct File with a dialog asking Would you like to start with a practice form, and a Save and Exit button">
+              <span class="nest-expand__chip" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Expand
+              </span>
+            </button>
+            <figcaption class="dlt-caption finra-shot__caption">Prototype: an optional practice run with sample data.</figcaption>
+          </figure>
+        </article>
+
+        <article class="dlt-change">
+          <p class="dlt-change__eyebrow"><span class="dlt-change__num">04</span> From behavioral research</p>
+          <h3>Reassurance is a feature.</h3>
+          <p>62% of older users report making mistakes that are hard to fix, and many blame themselves. So the framework treats reassurance as a requirement: address people by name, confirm every step, and write errors in plain language that says what to do next.</p>
+          <div class="dlt-copy">
+            <div class="dlt-copy__box dlt-copy__box--bad">
+              <span class="dlt-pill">Before</span>
+              <p>Authentication failed due to mismatched credentials.</p>
+            </div>
+            <div class="dlt-copy__box dlt-copy__box--good">
+              <span class="dlt-pill dlt-pill--after">After</span>
+              <p>The username or password you entered doesn't match our records. Please check and try again, or reset your password.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="dlt-chapter" id="outcome">
+        <p class="dlt-kicker">Outcome</p>
+        <h2 class="dlt-title">Deloitte wants to take it further.</h2>
+        <div class="dlt-outcome">
+          <div class="dlt-prose">
+            <p>In Week 10 I presented our final findings to Deloitte's stakeholders, with the framework booklet, research booklet, service blueprint and marketing package laid out as interactive stations. The response was enthusiastic. Their team expressed strong interest in adopting the Senior-Enhanced UX Framework and planned to share it with senior leadership.</p>
+            <p>What I can claim: the audits, the usability sessions, the prototype and the final presentation. What I can't claim yet is impact on a live federal site. Next, I would test the framework on one real flow and measure task completion and repeat calls to support.</p>
+          </div>
+          <figure class="dlt-fig dlt-outcome__fig">
+            <button
+              type="button"
+              class="nest-expand"
+              data-expand-src="images/deloitte/final-presentation.webp"
+              data-expand-alt="Yu Dian presenting with a microphone beside a teammate, in front of a screen showing the prototype on a laptop"
+              aria-label="Expand final presentation photo"
+            >
+              <img src="images/deloitte/final-presentation.webp" width="1200" height="899" loading="lazy" decoding="async" alt="Yu Dian presenting with a microphone beside a teammate, in front of a screen showing the prototype on a laptop">
+              <span class="nest-expand__chip" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Expand
+              </span>
+            </button>
           </figure>
         </div>
       </section>
 
-      <section class="thanks-section">
-        <div class="thanks-inner reveal">
-          <h2 class="thanks-heading">Thanks for reading.</h2>
-          <p class="thanks-body">If you have any questions about this project or want to connect, feel free to reach out.</p>
+      <section class="thanks-section thanks-section--split">
+        <div class="thanks-split reveal">
+          <div class="thanks-split__copy">
+            <h2 class="thanks-heading">Thanks for reading.</h2>
+            <p class="thanks-body">Questions? My details are in the footer below.</p>
+          </div>
+
+          <nav class="thanks-adjacent" aria-label="More case studies">
+            <a href="case-study-gadget-holder.html" class="thanks-adjacent__card">
+              <span class="thanks-adjacent__thumb">
+                <img src="images/opt/gadget-thumbnail-400w.webp" width="72" height="72" alt="" loading="lazy" decoding="async">
+              </span>
+              <span class="thanks-adjacent__text">
+                <span class="thanks-adjacent__label">Next</span>
+                <span class="thanks-adjacent__title">Gadget Holder</span>
+              </span>
+              <span class="thanks-adjacent__arrow" aria-hidden="true">→</span>
+            </a>
+
+            <a href="case-study-nest.html" class="thanks-adjacent__card">
+              <span class="thanks-adjacent__thumb">
+                <img src="images/opt/nest-thermostat-thumbnail-400w.webp" width="72" height="72" alt="" loading="lazy" decoding="async">
+              </span>
+              <span class="thanks-adjacent__text">
+                <span class="thanks-adjacent__label">Previous</span>
+                <span class="thanks-adjacent__title">Nest Thermostat Redesign</span>
+              </span>
+              <span class="thanks-adjacent__arrow" aria-hidden="true">→</span>
+            </a>
+          </nav>
         </div>
       </section>
-
-      <nav class="case-study__next" aria-label="Case study navigation">
-        <a href="work.html" class="case-study__next-link">← Back to Work</a>
-        <a href="case-study-gadget-holder.html" class="case-study__next-link">Next: Gadget Holder →</a>
-      </nav>
     </div>
   </main>
 
@@ -283,6 +519,30 @@
       </nav>
     </div>
   </footer>
+
+  <div
+    id="nest-expand-lightbox"
+    class="nest-expand-lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-label="Expanded image"
+  >
+    <div class="nest-expand-lightbox__backdrop" data-expand-close tabindex="-1"></div>
+    <button
+      type="button"
+      class="nest-expand-lightbox__close"
+      id="nest-expand-close"
+      data-expand-close
+      aria-label="Tap to close"
+    >Tap to close</button>
+    <div class="nest-expand-lightbox__stage">
+      <div class="nest-expand-lightbox__frame">
+        <img id="nest-expand-img" src="" alt="" class="nest-expand-lightbox__img" decoding="async" />
+        <p id="nest-expand-caption" class="nest-expand-lightbox__caption" hidden></p>
+      </div>
+    </div>
+  </div>
 
   <script src="js/main.js"></script>
 </body>

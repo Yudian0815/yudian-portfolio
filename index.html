@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Yu Dian Dong</title>
   <meta name="description" content="UX Designer who makes complex things feel simple.">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=nda-always1">
 </head>
 <body>
   <header class="site-header">
@@ -151,21 +151,36 @@
             </div>
           </a>
 
-          <a href="case-study-nest.html" class="case-card case-card--link">
-            <div class="case-card__media case-card__media--nest">
+          <a
+            href="case-study-deloitte.html"
+            class="case-card case-card--link case-card--nda"
+            data-nda-lock="deloitte"
+            data-nda-href="case-study-deloitte.html"
+            aria-label="Deloitte × SCADpro, locked under NDA. Enter code to open."
+          >
+            <div class="case-card__media case-card__media--deloitte">
               <picture>
-  <source type="image/avif" srcset="images/opt/nest-thermostat-thumbnail-400w.avif 400w, images/opt/nest-thermostat-thumbnail-600w.avif 600w, images/opt/nest-thermostat-thumbnail-800w.avif 800w" sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw">
-  <source type="image/webp" srcset="images/opt/nest-thermostat-thumbnail-400w.webp 400w, images/opt/nest-thermostat-thumbnail-600w.webp 600w, images/opt/nest-thermostat-thumbnail-800w.webp 800w" sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw">
-  <img src="images/opt/nest-thermostat-thumbnail-400w.webp" alt="Nest Thermostat Redesign project thumbnail" loading="lazy" decoding="async">
-</picture>
+                <source type="image/avif" srcset="images/opt/deloitte-thumbnail-400w.avif 400w, images/opt/deloitte-thumbnail-600w.avif 600w, images/opt/deloitte-thumbnail-800w.avif 800w" sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw">
+                <source type="image/webp" srcset="images/opt/deloitte-thumbnail-400w.webp 400w, images/opt/deloitte-thumbnail-600w.webp 600w, images/opt/deloitte-thumbnail-800w.webp 800w" sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw">
+                <img src="images/opt/deloitte-thumbnail-400w.webp" alt="" loading="lazy" decoding="async">
+              </picture>
+              <span class="case-card__scrim" aria-hidden="true"></span>
+              <span class="case-card__lock" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path d="M7.75 11V7.75a4.25 4.25 0 0 1 8.5 0V11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  <rect x="5.75" y="11" width="12.5" height="9.5" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M12 14.25v2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span class="case-card__status case-card__status--nda">NDA</span>
             </div>
             <div class="case-card__body">
               <p class="case-card__title-line">
-                <span class="case-card__title">Nest Thermostat Redesign</span>
+                <span class="case-card__title">Deloitte × SCADpro</span>
               </p>
               <p class="case-card__desc">
-                Redesigning Nest for eco-conscious users through a more sustainable and
-                accessible interface.
+                Designing inclusive digital solutions for aging users to improve trust and usability
+                in government service apps.
               </p>
             </div>
           </a>
@@ -221,6 +236,6 @@
     </div>
   </div>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=nda-always1"></script>
 </body>
 </html>

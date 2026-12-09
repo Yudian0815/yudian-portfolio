@@ -877,59 +877,46 @@
     updateActiveFromScroll();
   }
 
-  /* Deloitte NDA: 4-digit unlock (code 0815, persists across visits) */
+  /* Deloitte NDA: always require code 0815 to enter */
   (function initDeloitteNda() {
-    var STORAGE_KEY = 'yd-deloitte-unlocked';
+    var HANDOFF_KEY = 'yd-deloitte-handoff';
+    var LEGACY_KEY = 'yd-deloitte-unlocked';
     var CODE = '0815';
     var pageGate = document.getElementById('deloitte-nda-gate');
     var lockCards = Array.prototype.slice.call(
       document.querySelectorAll('[data-nda-lock="deloitte"]')
     );
 
-    function readStore(store) {
-      try {
-        return store.getItem(STORAGE_KEY) === '1';
-      } catch (err) {
-        return false;
-      }
-    }
+    /* Drop old forever-unlock keys so prior visits don't skip the gate. */
+    try {
+      localStorage.removeItem(LEGACY_KEY);
+      sessionStorage.removeItem(LEGACY_KEY);
+    } catch (err) {}
 
-    function isUnlocked() {
-      if (readStore(localStorage)) return true;
-      if (readStore(sessionStorage)) {
-        try {
-          localStorage.setItem(STORAGE_KEY, '1');
-        } catch (err) {}
-        return true;
-      }
+    function consumeHandoff() {
+      try {
+        if (sessionStorage.getItem(HANDOFF_KEY) === '1') {
+          sessionStorage.removeItem(HANDOFF_KEY);
+          return true;
+        }
+      } catch (err) {}
       return false;
     }
 
-    function syncUnlockedUi() {
-      var unlocked = isUnlocked();
-      document.documentElement.classList.toggle('deloitte-unlocked', unlocked);
-      if (unlocked) {
-        document.documentElement.classList.remove('deloitte-locked');
-      }
-      lockCards.forEach(function (card) {
-        card.classList.toggle('is-unlocked', unlocked);
-        card.setAttribute(
-          'aria-label',
-          unlocked
-            ? 'Deloitte × SCADpro'
-            : 'Deloitte × SCADpro, locked under NDA. Enter code to open.'
-        );
-      });
+    function setHandoff() {
+      try {
+        sessionStorage.setItem(HANDOFF_KEY, '1');
+      } catch (err) {}
     }
 
-    function setUnlocked() {
-      try {
-        localStorage.setItem(STORAGE_KEY, '1');
-      } catch (err) {}
-      try {
-        sessionStorage.setItem(STORAGE_KEY, '1');
-      } catch (err) {}
-      syncUnlockedUi();
+    function unlockPage() {
+      document.documentElement.classList.remove('deloitte-locked');
+      document.documentElement.classList.remove('deloitte-unlocked');
+      if (pageGate) {
+        pageGate.hidden = true;
+        pageGate.setAttribute('aria-hidden', 'true');
+      }
+      document.body.style.overflow = '';
     }
 
     function wirePins(root, onSuccess) {
@@ -967,7 +954,6 @@
         if (code === CODE) {
           if (errorEl) errorEl.hidden = true;
           pinsWrap.classList.remove('is-wrong');
-          setUnlocked();
           onSuccess();
           return;
         }
@@ -1069,25 +1055,31 @@
       return modal;
     }
 
-    syncUnlockedUi();
+    document.documentElement.classList.remove('deloitte-unlocked');
+    lockCards.forEach(function (card) {
+      card.classList.remove('is-unlocked');
+      card.setAttribute(
+        'aria-label',
+        'Deloitte × SCADpro, locked under NDA. Enter code to open.'
+      );
+    });
 
     if (pageGate) {
+      var handedOff = consumeHandoff();
       var pageControls = wirePins(pageGate, function () {
-        pageGate.hidden = true;
-        pageGate.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
+        unlockPage();
       });
 
-      if (!isUnlocked()) {
+      if (handedOff) {
+        unlockPage();
+      } else {
+        document.documentElement.classList.add('deloitte-locked');
         pageGate.hidden = false;
         pageGate.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
         window.setTimeout(function () {
           if (pageControls) pageControls.focus();
         }, 30);
-      } else {
-        pageGate.hidden = true;
-        pageGate.setAttribute('aria-hidden', 'true');
       }
     }
 
@@ -1095,7 +1087,7 @@
       var modal = ensureModal();
       var pendingHref = 'case-study-deloitte.html';
       var modalControls = wirePins(modal, function () {
-        syncUnlockedUi();
+        setHandoff();
         closeModal();
         window.location.href = pendingHref;
       });
@@ -1131,7 +1123,6 @@
         card.addEventListener(
           'click',
           function (event) {
-            if (isUnlocked()) return;
             event.preventDefault();
             event.stopPropagation();
             openModal(card.getAttribute('data-nda-href') || card.getAttribute('href'));

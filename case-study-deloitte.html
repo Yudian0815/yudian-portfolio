@@ -5,16 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Deloitte × SCADpro · Yu Dian Dong</title>
   <meta name="description" content="Helping older adults use federal self-service websites: field research with 30+ seniors, a site audit, a prototype, and a Senior-Enhanced UX Framework for Deloitte.">
-  <link rel="stylesheet" href="css/style.css?v=nda-passcode1">
+  <link rel="stylesheet" href="css/style.css?v=nda-always1">
   <script>
     try {
-      if (
-        localStorage.getItem('yd-deloitte-unlocked') !== '1' &&
-        sessionStorage.getItem('yd-deloitte-unlocked') !== '1'
-      ) {
+      localStorage.removeItem('yd-deloitte-unlocked');
+      sessionStorage.removeItem('yd-deloitte-unlocked');
+      if (sessionStorage.getItem('yd-deloitte-handoff') !== '1') {
         document.documentElement.classList.add('deloitte-locked');
-      } else {
-        document.documentElement.classList.add('deloitte-unlocked');
       }
     } catch (e) {
       document.documentElement.classList.add('deloitte-locked');
@@ -638,6 +635,6 @@
     </div>
   </div>
 
-  <script src="js/main.js?v=nda-passcode1"></script>
+  <script src="js/main.js?v=nda-always1"></script>
 </body>
 </html>

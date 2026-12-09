@@ -821,6 +821,15 @@
         }
       }
 
+      /* When TOC is visible but the first section hasn't pinned yet, light it. */
+      if (
+        !activeId &&
+        tocRoot.classList.contains('is-revealed') &&
+        !tocRoot.classList.contains('is-ended')
+      ) {
+        activeId = tocSections[0].id;
+      }
+
       /*
        * Short last sections (e.g. FINRA Try It) often never pin under the
        * nav before thanks/footer. Light the last TOC item once that section
@@ -868,7 +877,7 @@
     updateActiveFromScroll();
   }
 
-  /* Deloitte NDA: 4-digit unlock (session) */
+  /* Deloitte NDA: 4-digit unlock (code 0815, persists across visits) */
   (function initDeloitteNda() {
     var STORAGE_KEY = 'yd-deloitte-unlocked';
     var CODE = '0815';
@@ -877,19 +886,50 @@
       document.querySelectorAll('[data-nda-lock="deloitte"]')
     );
 
-    function isUnlocked() {
+    function readStore(store) {
       try {
-        return sessionStorage.getItem(STORAGE_KEY) === '1';
+        return store.getItem(STORAGE_KEY) === '1';
       } catch (err) {
         return false;
       }
     }
 
+    function isUnlocked() {
+      if (readStore(localStorage)) return true;
+      if (readStore(sessionStorage)) {
+        try {
+          localStorage.setItem(STORAGE_KEY, '1');
+        } catch (err) {}
+        return true;
+      }
+      return false;
+    }
+
+    function syncUnlockedUi() {
+      var unlocked = isUnlocked();
+      document.documentElement.classList.toggle('deloitte-unlocked', unlocked);
+      if (unlocked) {
+        document.documentElement.classList.remove('deloitte-locked');
+      }
+      lockCards.forEach(function (card) {
+        card.classList.toggle('is-unlocked', unlocked);
+        card.setAttribute(
+          'aria-label',
+          unlocked
+            ? 'Deloitte × SCADpro'
+            : 'Deloitte × SCADpro, locked under NDA. Enter code to open.'
+        );
+      });
+    }
+
     function setUnlocked() {
+      try {
+        localStorage.setItem(STORAGE_KEY, '1');
+      } catch (err) {}
       try {
         sessionStorage.setItem(STORAGE_KEY, '1');
       } catch (err) {}
-      document.documentElement.classList.remove('deloitte-locked');
+      syncUnlockedUi();
     }
 
     function wirePins(root, onSuccess) {
@@ -1029,9 +1069,7 @@
       return modal;
     }
 
-    if (isUnlocked()) {
-      document.documentElement.classList.remove('deloitte-locked');
-    }
+    syncUnlockedUi();
 
     if (pageGate) {
       var pageControls = wirePins(pageGate, function () {
@@ -1057,6 +1095,7 @@
       var modal = ensureModal();
       var pendingHref = 'case-study-deloitte.html';
       var modalControls = wirePins(modal, function () {
+        syncUnlockedUi();
         closeModal();
         window.location.href = pendingHref;
       });

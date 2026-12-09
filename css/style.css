@@ -1195,6 +1195,24 @@ html:not(.deloitte-locked) .nda-gate[hidden],
   color: rgba(255, 255, 255, 0.55);
 }
 
+.nda-gate__ask {
+  display: inline-block;
+  margin-left: 0.25em;
+  color: rgba(255, 255, 255, 0.4);
+  text-decoration: none;
+  font-size: 0.95em;
+  line-height: 1;
+  vertical-align: 0.05em;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.nda-gate__ask:hover,
+.nda-gate__ask:focus-visible {
+  color: rgba(134, 188, 37, 0.7);
+  outline: none;
+  transform: translate(1px, -1px);
+}
+
 .nda-gate__form {
   margin: 0;
 }

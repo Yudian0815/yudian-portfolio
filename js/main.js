@@ -1041,7 +1041,8 @@
         '</svg></div>' +
         '<p class="nda-gate__eyebrow">Protected under NDA</p>' +
         '<h2 class="nda-gate__title" id="deloitte-nda-modal-title">Enter the 4-digit code</h2>' +
-        '<p class="nda-gate__copy">This case study is confidential. Ask Yu Dian for access.</p>' +
+        '<p class="nda-gate__copy">Please ask Yu Dian for access ' +
+        '<a class="nda-gate__ask" href="https://www.linkedin.com/in/yu-dian-dong/" target="_blank" rel="noopener noreferrer" aria-label="Message Yu Dian on LinkedIn">↗</a></p>' +
         '<form class="nda-gate__form" autocomplete="off" novalidate>' +
         '<div class="nda-gate__pins" data-nda-pins>' +
         '<input class="nda-gate__pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Digit 1" autocomplete="one-time-code">' +

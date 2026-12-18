@@ -6407,8 +6407,7 @@ body.tennis-lightbox-open {
 .case-study-finra .finra-chapter,
 .case-study-deloitte .deloitte-overview,
 .case-study-deloitte .deloitte-nda,
-.case-study-deloitte .deloitte-behind,
-.case-study-gadget .case-study__section {
+.case-study-deloitte .deloitte-behind {
   scroll-margin-top: 6.5rem;
 }
 
